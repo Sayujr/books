@@ -16,17 +16,11 @@ def card(img,t,a,des,note,src,w=150):
   if src:s+='<p style="margin:4px 0 0;font-size:12px"><a href="%s">%s</a></p>'%(e(src),site(src))
   return s+'</div>'
 row='<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start">'
-years=sorted({x['year'] for x in d['years']},reverse=True)
-o=[]
-nav=['<a href="#c2026">2026</a>']+['<a href="#c%d">%d</a>'%(y,y) for y in years]+['<a href="#went">Covers with a twist</a>']
-o.append('<h2 id="covers">Judging books by their covers</h2><p style="font-size:15px;line-height:2">'+' · '.join(nav)+'</p>')
-S26=[('offseason','Offseason','"Surreal."'),('dog-days','Dog Days','"Deeply witchy and weird."'),('fallow','Fallow','"Glad such an absurd cover got approved."'),('minihorror','Minihorror','"Like a distressing Disney rave poster."'),('baron',"Baron Wenckheim's Homecoming",'"Not sure how this made it past marketing."'),('true-grit','True Grit (deluxe edition)','Bullet holes through the whole book.'),('rabbi','My Lover, The Rabbi (UK)','"I want to look away but I can\'t."'),('new-world','The Names of the New World','"Bleeding colors and matchstick letters."'),('end','The End of Everything','')]
-o.append('<h2 id="c2026">2026 shortlist</h2>'+row+''.join(card('s26-%s.jpg'%f,t,None,None,e(q),'https://lithub.com/' if f!='end' else None,130) for f,t,q in S26)+'</div>')
-for y in years:
-  xs=[x for x in d['years'] if x['year']==y]
-  xs.sort(key=lambda x:x['role']!='most-cited')
-  o.append('<h2 id="c%d">%d</h2>'%(y,y)+row+''.join(card(x['file'],x['title'],x['author'],x.get('designer'),'<strong>Most praised</strong>' if x['role']=='most-cited' else '<strong>Boldest</strong>',x['source']) for x in xs)+'</div>')
-w=sorted(d['went_through_something'],key=lambda x:-x['year'])
-o.append('<h2 id="went">Covers with a twist</h2>'+row+''.join(card(x['file'],'%s (%d)'%(x['title'],x['year']),x['author'],x.get('designer'),e(x['what_happened']),x['source'],130) for x in w)+'</div>')
-
+o=['<h2 id="covers">Judging books by their covers</h2>']
+win=sorted([x for x in d['years'] if x['role']=='most-cited'],key=lambda x:-x['year'])
+seen=set();win=[x for x in win if not (x['year'] in seen or seen.add(x['year']))]
+o.append('<h3>Best cover of the year</h3>'+row+''.join(card(x['file'],'%d: %s'%(x['year'],x['title']),x['author'],x.get('designer'),None,None,130) for x in win)+'</div>')
+AT=['Nineteen Eighty-Four','Watergate','Egg','Hurricane Season','Natural Beauty']
+at=[x for t in AT for x in d['went_through_something'] if x['title']==t]
+o.append('<h3>Best covers of all time</h3>'+row+''.join(card(x['file'],x['title'],x['author'],x.get('designer'),None,None,130) for x in at)+'</div>')
 open('../drafts/covers-section.html','w').write('\n'.join(o))

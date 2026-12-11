@@ -82,15 +82,21 @@ footer a{font-weight:500;margin-right:18px}
 .tr{display:flex;margin-bottom:8px;min-height:84px}.tl{width:64px;flex:none;display:flex;align-items:center;justify-content:center;font:800 30px Arial;color:#141311;border-radius:8px 0 0 8px}.tz{flex:1;background:var(--pane,#f6f2ea);border-radius:0 8px 8px 0;display:flex;flex-wrap:wrap;gap:6px;padding:6px}
 .tc{position:relative;width:52px}.tc img{width:52px;height:78px;object-fit:cover;border-radius:3px;display:block}.tg{position:absolute;left:-2px;bottom:-2px;background:#e9c46a;color:#141311;font:700 8px Arial;padding:1px 4px;border-radius:4px;white-space:nowrap}
 .go2{display:inline-block;margin-top:16px;font-weight:600;color:var(--red);text-decoration:none}
+.allbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}#gch a{display:inline-block;padding:6px 12px;margin:0 6px 8px 0;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer;text-decoration:none}#gch a.on{background:#e9c46a;border-color:#e9c46a;color:#141311}#aq{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:14px Inter,sans-serif;min-width:220px}
+.akey{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--soft);margin:4px 0 6px}.akey i{display:inline-block;width:11px;height:16px;border-radius:2px;background:var(--line);vertical-align:middle;margin-right:6px}
+.ay{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.ay h3{font:500 24px/1 Newsreader,Georgia,serif;margin:0}.ay small{color:var(--soft);font-size:12px}.ac{display:flex;flex-wrap:wrap;gap:5px}
+.ac img{width:34px;height:51px;object-fit:cover;border-radius:2px;cursor:pointer;background:var(--line);transition:opacity .2s}.ac img.r5{box-shadow:0 0 0 2px #e9c46a}.ac img.r4{box-shadow:0 0 0 1.5px #b8bcc4}.ac img.lo{opacity:.3}.ac img.off{opacity:.12}.ac img.hit{outline:3px solid var(--red);outline-offset:2px;opacity:1}
+#apop{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:5;max-width:90vw;font-size:14px}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav><a class="nm" href="https://www.goodreads.com/user/show/1651956">Riku Sayuj</a><a href="#y2025">2025</a><a href="#y2024">2024</a><a href="#y2023">2023</a><a href="#y2022">2022</a><a href="#y2021">2021</a><a href="#y2020">2020</a><a class="wm" href="https://wanderingmirages.com">More book reviews</a></nav></div></header>
 <main class="wrap">
 <h1>My yearly top picks</h1>
-<nav class="tabs" aria-label="Views"><a href="#picks" data-p="picks" class="on">Top picks by year</a><a href="#awards" data-p="awards">Special Awards</a><a href="#tiers" data-p="tiers">All-time favourites: tier list</a></nav>
+<nav class="tabs" aria-label="Views"><a href="#picks" data-p="picks" class="on">Top picks by year</a><a href="#awards" data-p="awards">Special Awards</a><a href="#tiers" data-p="tiers">All-time favourites: tier list</a><a href="#all" data-p="all">Everything I've read</a></nav>
 <div class="pane on" id="p-picks"><div id="years"></div></div>
 <div class="pane" id="p-awards"><div class="yp" id="awy"></div><div class="aw" id="aw"></div><a class="go2" href="#picks">Back to the top picks</a></div>
+<div class="pane" id="p-all"><div class="allbar"><div id="gch"></div><input id="aq" type="search" placeholder="Search title or author" aria-label="Search title or author"></div><div class="akey"><span><i style="box-shadow:0 0 0 2px #e9c46a"></i>5 stars</span><span><i style="box-shadow:0 0 0 1.5px #b8bcc4"></i>4 stars</span><span><i></i>3 stars</span><span><i style="opacity:.3"></i>1 or 2 stars</span></div><p class="sub" id="acount"></p><div id="arows"></div><div id="apop" hidden></div></div>
 <div class="pane" id="p-tiers"><p class="sub">My best books ever, ranked against each other. Tags mark yearly top picks and Special Award winners.</p><div id="tl"></div></div>
 </main>
 <footer><div class="wrap"><a href="https://wanderingmirages.com">Wandering Mirages</a><a href="https://x.com/rikusayuj">Twitter</a><a href="https://www.goodreads.com/user/show/1651956">Goodreads</a><a href="https://www.instagram.com/wanderingmirages/">Instagram</a><a href="https://linktr.ee/RikuSayuj">All my links</a></div></footer>
@@ -159,8 +165,8 @@ document.getElementById("years").addEventListener("keydown",e=>{const el=e.targe
 </script>
 <script>
 (()=>{const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const show=p=>{p=["picks","awards","tiers"].includes(p)?p:"picks";document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));};
-const route=()=>{const h=location.hash.slice(1);if(h==="awards"||h==="tiers")show(h);else show("picks");};
+const show=p=>{p=["picks","awards","tiers","all"].includes(p)?p:"picks";document.querySelectorAll(".pane").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.p===p));};
+const route=()=>{const h=location.hash.slice(1);if(h==="awards"||h==="tiers"||h==="all")show(h);else show("picks");};
 addEventListener("hashchange",route);route();
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"");
 Promise.all([fetch("special.json").then(r=>r.json()),fetch("tier.json").then(r=>r.json())]).then(([SP,T])=>{
@@ -174,6 +180,20 @@ Promise.all([fetch("special.json").then(r=>r.json()),fetch("tier.json").then(r=>
  document.getElementById("tl").innerHTML="SABCD".split("").map(k=>`<div class="tr"><div class="tl" style="background:${COL[k]}">${k}</div><div class="tz">${T.filter(x=>x[0]===k).map(([_,t,c])=>{const n=norm(t),tg=top[n]?"TOP "+top[n]:won.has(n)?"AWARD":"";return `<div class="tc" title="${E(t)}"><img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/${c}._SY180_.jpg" alt="${E(t)}" loading="lazy">${tg?`<span class="tg">${tg}</span>`:""}</div>`}).join("")}</div></div>`).join("");
 });
 document.querySelectorAll(".year").length;})();
+</script>
+<script>
+(()=>{const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let D=null;
+const G=[["All",null],["History",s=>/^(history|pop-history|india-history)/.test(s)],["Philosophy",s=>/^(philosophy|direct-phil|pop-phil|history-of-thought|great-philosophers|plato)$/.test(s)],["India",s=>/^(india|india-history|indian-fiction)$/.test(s)],["Literature",s=>/^(lit|lit-fic|classics|nobel-winners|plays|shakespeare|poetry|epic-stuff)$/.test(s)],["Sci-fi and genre",s=>/^(sci-fi|genre-fiction)$/.test(s)],["Translated",s=>s==="translated"],["Science",s=>/^(science-|pop-science|evolution|ecology)/.test(s)],["Society and economics",s=>/^(economics|pop-eco|sociology-|politics|democracy|geo-politix)/.test(s)],["Myth and religion",s=>/^(myth-religion|religion|spiritual|sociology-religion)$/.test(s)],["Running and sport",s=>/^(running|sports)$/.test(s)],["Books about books",s=>/^(books-about-books|lit-crit|writing-related|literary-theory)$/.test(s)]];
+let g=0,q="";const ok=b=>!G[g][1]||b[6].some(i=>G[g][1](D.shelves[i]));
+const paint=()=>{const qq=q.trim().toLowerCase();let n=0;document.querySelectorAll("#arows img").forEach(im=>{const b=D.books[+im.dataset.i];const on=ok(b);const hit=qq&&(b[0]+" "+b[1]).toLowerCase().includes(qq);im.classList.toggle("off",!on&&!hit);im.classList.toggle("hit",!!hit);if(on)n++;});document.getElementById("acount").textContent=(g?G[g][0]+": "+n+" of ":"")+D.books.length+" books, by the year I read them";};
+const build=()=>{const by={};D.books.forEach((b,i)=>{const y=b[3]||"Undated";(by[y]=by[y]||[]).push(i)});const ys=Object.keys(by).sort((a,b)=>a==="Undated"?1:b==="Undated"?-1:b-a);
+document.getElementById("arows").innerHTML=ys.map(y=>`<section class="ay"><div><h3>${y}</h3><small>${by[y].length} books</small></div><div class="ac">${by[y].map(i=>{const b=D.books[i];const cl=b[2]===5?"r5":b[2]===4?"r4":(b[2]>0&&b[2]<=2)?"lo":"";return b[4]?`<img loading="lazy" class="${cl}" data-i="${i}" alt="${E(b[0])}" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/${b[4]}._SY120_.jpg">`:`<img loading="lazy" class="${cl}" data-i="${i}" alt="${E(b[0])}" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">`}).join("")}</div></section>`).join("");
+document.getElementById("gch").innerHTML=G.map((x,i)=>`<a data-g="${i}" class="${i===g?"on":""}">${x[0]}</a>`).join("");paint();};
+document.getElementById("gch").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;g=+a.dataset.g;document.querySelectorAll("#gch a").forEach(x=>x.classList.toggle("on",+x.dataset.g===g));paint();});
+document.getElementById("aq").addEventListener("input",e=>{q=e.target.value;paint();const h=document.querySelector("#arows img.hit");if(h&&q.length>2)h.scrollIntoView({block:"center"});});
+const pop=document.getElementById("apop");document.getElementById("arows").addEventListener("click",e=>{const im=e.target.closest("img");if(!im)return;const b=D.books[+im.dataset.i];pop.innerHTML=`<b>${E(b[0])}</b><br><span style="color:var(--soft)">${E(b[1])}</span><br>${b[2]?"★".repeat(b[2])+"☆".repeat(5-b[2]):"Not rated"}${b[5]>1?" · read "+b[5]+" times":""}${b[3]?" · read in "+b[3]:""}`;pop.hidden=false;clearTimeout(pop.t);pop.t=setTimeout(()=>pop.hidden=true,4000);});
+let started=false;const go=()=>{if(started||location.hash!=="#all")return;started=true;fetch("all-books.json").then(r=>r.json()).then(d=>{D=d;build();});};addEventListener("hashchange",go);go();
+})();
 </script>
 </body>
 </html>

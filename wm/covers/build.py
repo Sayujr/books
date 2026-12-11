@@ -15,10 +15,15 @@ def card(img,t,a,des,note,src,w=150):
   if note:s+='<p style="margin:4px 0 0;font-size:12px;line-height:1.35">%s</p>'%note
   if src:s+='<p style="margin:4px 0 0;font-size:12px"><a href="%s">%s</a></p>'%(e(src),site(src))
   return s+'</div>'
-row='<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start">'
+row='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:stretch">'
 o=['<h2 id="covers">Judging books by their covers</h2>']
-def aw(name,x,w=130):
-  return '<div style="width:%dpx"><p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#b5651d;text-transform:uppercase;letter-spacing:.04em">%s</p>'%(w,e(name))+card(x['file'],x['title'],x['author'],x.get('designer'),None,None,w)[len('<div style="width:%dpx">'%w):]
+def aw(name,x,w=150):
+  im='<img src="%s" alt="%s" style="width:%dpx;height:%dpx;object-fit:cover;border-radius:3px;display:block;margin:0 auto"/>'%(B+x['file'],e(x['title']),w-24,int((w-24)*1.5)) if x.get('file') else ''
+  return ('<div style="width:%dpx;background:#fff;border:1px solid #e8e6e2;border-radius:10px;padding:12px;box-sizing:border-box;text-align:center">'
+   '<p style="margin:0 0 10px;min-height:34px;font-size:13px;font-weight:700;line-height:1.3;color:#1d1b19">%s</p>%s'
+   '<p style="margin:8px 0 0;font-size:11px;font-weight:700;letter-spacing:.06em;color:#b5651d">WINNER</p>'
+   '<p style="margin:2px 0 0;font-size:13px;font-weight:600;line-height:1.3">%s</p><p style="margin:2px 0 0;font-size:12px;color:#6b665f">%s</p>'
+   '<p style="margin:2px 0 0;font-size:11px;color:#8a857d">%s</p></div>')%(w,e(name),im,e(x['title']),e(x.get('author') or ''),('Cover by '+e(x['designer'])) if x.get('designer') else '')
 CATS=['Best cover','Boldest cover','Stopped me in the shop','No words needed','Made to be held','Type that steals the show','Better than the book']
 TW={'Made to be held':['Watergate','Egg','The Joy of Quiz','Futurability','The World Goes On','The Copenhagen Trilogy','Natural Beauty','Yr Dead','Thirst','Free Therapy','The Dimensions of a Cave'],
     'No words needed':['Nineteen Eighty-Four','Thus Bad Begins','The Book of Disquiet: The Complete Edition','The Longing for Less','As It Turns Out','Blackouts','I Remember',"I Who Have Never Known Men (Collector's Edition)"],
@@ -36,7 +41,8 @@ for y in Y:
     c=[x for x in d['went_through_something'] if x['year']==y and x['title'] in ts and x['title'] not in used][:1]
     if c:win[(y,cat)]=c[0];used.add(c[0]['title'])
 AT={'Best cover':'1Q84','Boldest cover':'Thus Bad Begins','No words needed':'Nineteen Eighty-Four','Made to be held':'Watergate','Type that steals the show':'Hurricane Season'}
-o.append('<p style="font-size:15px;line-height:2"><a href="#callt">All time</a> · '+' · '.join('<a href="#c%d">%d</a>'%(y,y) for y in Y)+'</p>')
+P='<a href="#%s" style="display:inline-block;padding:5px 12px;margin:0 6px 8px 0;border:1px solid #d9d4cb;border-radius:99px;font-size:13px;text-decoration:none;color:#1d1b19">%s</a>'
+o.append('<p>'+P%('callt','All time')+''.join(P%('c%d'%y,y) for y in Y)+'</p>')
 o.append('<h3 id="callt">All time</h3>'+row+''.join(aw(c,pick(AT[c])) for c in CATS if c in AT)+'</div><h3>Year by year</h3>')
 for y in Y:
   o.append('<h4 id="c%d" style="margin:22px 0 8px">%d</h4>'%(y,y)+row+''.join(aw(c,win[(y,c)]) for c in CATS if (y,c) in win)+'</div>')

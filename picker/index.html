@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loved a book? Find what to read next | Wandering Mirages</title>
+<meta name="description" content="Pick a book you loved and get what to read next from Riku Sayuj's 2,000-plus books read since 1992, ranked by his ratings and rereads.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fffdf8;font-family:Inter,sans-serif;color:#1d1b19}
+.w{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;flex-wrap:wrap;gap:8px}
+.top a{color:#1d1b19;text-decoration:none}.top b{font:500 22px Newsreader,serif}
+h1{font:500 44px/1.1 Newsreader,serif;margin:26px 0 14px}h2{font:500 28px Newsreader,serif;margin:30px 0 12px}
+#q{width:100%;box-sizing:border-box;border:2px solid #1d1b19;border-radius:12px;padding:13px 15px;font:inherit;font-size:17px;background:#fff}
+.lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276;margin:16px 0 6px}
+.chip{display:inline-block;padding:7px 13px;margin:0 6px 8px 0;border-radius:99px;font-size:13px;font-weight:600;border:1px solid #d9d4cb;cursor:pointer;background:#fff}
+.chip.on{background:#1d1b19;color:#fff;border-color:#1d1b19}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{display:flex;gap:14px;background:#fff;border:1px solid #e8e6e2;border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+.cv{width:74px;flex:none;aspect-ratio:2/3;object-fit:cover;border-radius:5px;box-shadow:0 6px 12px -6px rgba(0,0,0,.45)}
+.t{font:500 20px/1.2 Newsreader,serif}.m{font-size:12px;color:#6b665f;margin:3px 0 6px}
+.st{color:#b3261e;letter-spacing:2px;font-size:13px}.why{font-size:12px;font-weight:600;color:#6b665f;margin-top:6px}
+.rv{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:#b3261e}
+</style></head><body><div class="w">
+<div class="top"><a href="https://wanderingmirages.wordpress.com/"><b>Wandering Mirages</b></a><span><a href="/">My books</a> · <a href="/#all">My reading life</a> · <a href="/kids/">Children's book picker</a></span></div>
+<h1>Loved a book? Here's what to read next</h1>
+<input id="q" list="titles" placeholder="Type a book you loved" autocomplete="off"><datalist id="titles"></datalist>
+<div class="lab">Or start from a shelf</div><div id="sh"></div>
+<div id="out"></div>
+</div>
+<script>
+let D,M,cur=null,shelf=null;const $=s=>document.querySelector(s);
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cov=b=>b[4]?`https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/${b[4]}._SY180_.jpg`:'';
+const gid=b=>b[4]?b[4].split('/').pop():'';
+const SKIP=/^(to-be-reviewed-soon|single-quote-reviews|yearly-top-picks|sb-|better-read-again|never|on-a-break|kindle|audio|owned|library|abandoned|dnf)/;
+function card(b,why){const r=M[gid(b)];const url=r?r[1]:'https://www.goodreads.com/book/show/'+gid(b);
+ return `<a class="card" href="${url}" target="_blank" rel="noopener"><img class="cv" src="${cov(b)}" alt="${esc(b[0])}" loading="lazy"><div><div class="t">${esc(b[0])}</div><div class="m">${esc(b[1])}</div><div class="st">${'★'.repeat(b[2])}${'☆'.repeat(5-b[2])}</div>${b[5]>1?`<div class="why">Read ${b[5]} times</div>`:''}${why?`<div class="why">${why}</div>`:''}${r?'<span class="rv">Read my review →</span>':''}</div></a>`}
+function render(){
+ let pool=D.books.filter(b=>b[2]>=4&&b!==cur&&b[4]);let rows;
+ if(cur){const cs=new Set(cur[6].filter(i=>!SKIP.test(D.shelves[i])));
+  rows=pool.map(b=>{const sh=b[6].filter(i=>cs.has(i));return{b,sh,s:sh.length*3+b[2]+Math.min(b[5],3)*1.5+(b[1]===cur[1]?2:0)}}).filter(x=>x.sh.length||x.b[1]===cur[1]).sort((a,b)=>b.s-a.s).slice(0,12);
+  $('#out').innerHTML=`<h2>After ${esc(cur[0])}</h2><div class="res">${rows.map(x=>card(x.b,(x.sh.length?'Also on: '+x.sh.map(i=>D.shelves[i]).slice(0,3).join(', '):'')+(x.b[1]===cur[1]?(x.sh.length?' · ':'')+'same author':''))).join('')}</div>`}
+ else if(shelf!==null){rows=pool.filter(b=>b[6].includes(shelf)).sort((a,b)=>(b[2]*2+Math.min(b[5],3))-(a[2]*2+Math.min(a[5],3))).slice(0,24);
+  $('#out').innerHTML=`<h2>Best of ${esc(D.shelves[shelf])}</h2><div class="res">${rows.map(b=>card(b,'')).join('')}</div>`}
+ else $('#out').innerHTML='';
+}
+Promise.all([fetch('/all-books.json').then(r=>r.json()),fetch('/reviews-map.json').then(r=>r.json())]).then(([d,m])=>{D=d;M=m;
+ const seen=new Set();$('#titles').innerHTML=D.books.filter(b=>b[2]>=3&&!seen.has(b[0])&&seen.add(b[0])).map(b=>`<option value="${esc(b[0])}">${esc(b[1])}</option>`).join('');
+ const cnt=D.shelves.map((s,i)=>[s,i,D.books.filter(b=>b[6].includes(i)&&b[2]>=4).length]).filter(x=>!SKIP.test(x[0])&&x[2]>=8).sort((a,b)=>b[2]-a[2]);
+ $('#sh').innerHTML=cnt.map(([s,i])=>`<span class="chip" data-i="${i}">${s.replace(/-/g,' ')}</span>`).join('');
+ const u=new URLSearchParams(location.search).get('book');if(u){$('#q').value=u;pick(u)}
+});
+function pick(t){cur=D.books.find(b=>b[0].toLowerCase()===t.toLowerCase())||null;shelf=null;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));if(cur)history.replaceState(null,'','?book='+encodeURIComponent(cur[0]));render()}
+$('#q').addEventListener('change',e=>pick(e.target.value));
+$('#sh').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;cur=null;$('#q').value='';shelf=+i;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e.target));render()});
+</script></body></html>

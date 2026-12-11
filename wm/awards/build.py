@@ -60,3 +60,5 @@ open('../drafts/my-awards.html','w').write(h)
 k=[x for x in L['awards-kids-2026']['items'] if x.get('title') and x.get('quote')]
 open('../drafts/kids-awards-section.html','w').write('<h3 id="awards">Children\'s Special Awards 2026</h3>'+ROW+''.join(tile(x['award'],x) for x in k)+'</div>')
 print(len(h),{c:sum(1 for k in W if k[0]==c) for c in COLS})
+SP={c:[{'cat':cat,'title':x['title'],'author':x.get('author',''),'cover':cover(x)} for cat in CATS for x in W.get((c,cat),[])] for c in COLS}
+json.dump(SP,open('../../special.json','w'),ensure_ascii=False)

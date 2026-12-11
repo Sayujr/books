@@ -1,3 +1,4 @@
+import re
 import json,html,re
 L={l['id']:l for l in json.load(open('lists.json'))}
 E=html.escape;sl=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
@@ -14,7 +15,11 @@ h+='<p style="color:#cfc8bb;margin:0 0 12px">The 2026 Book Awards look at the wh
 h+='<p>'+''.join(f'<a href="#{a}" style="{CH}">{lab}</a>' for (_,t,a),lab in zip(order,['2026 Book Awards','My 2026','2025','2024','All time']))+'</p>'
 for lid,t,a in order: h+=section(lid,t,a)
 h+='<p style="color:#cfc8bb;margin:20px 0 0">Which book would you give an award to this year, and for what? Tell me in the comments.</p></div>'
-h=h.replace('<!-- /wp:html -->','<p><a href="https://wanderingmirages.wordpress.com/covers/">Judging books by their covers</a>: cover awards from 2010 to now.</p><!-- /wp:html -->',1) if '/covers/' not in h else h
+cs=open('../drafts/covers-section.html').read()
+m=re.search(r'<a href="#y2026"[^>]*>',h)
+if m and 'href="#covers"' not in h:
+  i=h.index('</p>',m.end());h=h[:i]+m.group(0).replace('#y2026','#covers')+'Covers</a>'+h[i:]
+h=h+'<div style="margin-top:28px">'+cs+'</div>'
 open('../drafts/my-awards.html','w').write(h)
 # kids awards section html
 k=[x for x in L['awards-kids-2026']['items'] if x.get('title') and x.get('quote')]

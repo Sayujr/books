@@ -1,0 +1,103 @@
+import json,re,html,io,contextlib
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(open('build.py').read())
+D=json.load(open('../../kids/data.json'));CAT=D['books'];BY={b['t'].lower():b for b in CAT}
+R=json.load(open('/Users/sayuj/projects/wanderingmirages/research/kids-parents-verified.json'))
+G2A={'Animals':['animals'],'Adventure':['adventure'],'Fantasy':['magic'],'Mystery':['mystery'],'Funny':['funny'],'Kindness and feelings':['feelings'],'Myths and folk tales':['folk tale'],'Traditional stories':['folk tale'],'Indian traditional stories':['India'],'True stories':['true story'],'Poetry':['rhyme'],'History':['history'],'Science fiction':['science'],'Achievers':[],'Inspirational stories':[]}
+O2A={'Bedtime':['bedtime calm'],'Group read-aloud':['read-aloud'],'First book to read alone':['first reader'],'Funny':['funny']}
+HUB='https://wanderingmirages.wordpress.com/childrens-books/'
+PICK='https://books.wanderingmirages.com/kids/'
+E=html.escape
+def ccov(b,w='100%'):
+    if b.get('c'):return f'<img src="{b["c"]}" alt="{E(b["t"])}" loading="lazy" style="width:{w};aspect-ratio:2/3;object-fit:cover;border-radius:5px;box-shadow:0 6px 12px -6px rgba(0,0,0,.45);display:block">'
+    return f'<div style="width:{w};aspect-ratio:2/3;border-radius:5px;background:#1f2f4d;color:#fff;font-size:.8em;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box">{E(b["t"])}</div>'
+def agetxt(b):return f'ages {b["age"][0]} to {b["age"][1]}' if b.get('age') else ''
+def card(b,why=''):
+    badges=''.join(f'<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#fff3cf;margin:0 4px 4px 0;display:inline-block">{TL[x]}</span>' for x in b.get('lib',[]))
+    meta=' · '.join(x for x in [E(b['a']),agetxt(b)] if x)
+    return f'<div>{ccov(b)}<p style="margin:8px 0 0;font-weight:600;line-height:1.25">{E(b["t"])}</p><p style="margin:2px 0 0;font-size:.8em;color:#6b665f">{meta}</p>'+(f'<p style="margin:4px 0 0;font-size:.85em;line-height:1.4">{E(b["s"])}</p>' if b.get('s') else '')+(f'<p style="margin:4px 0 0;font-size:.78em;font-weight:600;color:#b3261e">{E(b["aw"])}</p>' if b.get('aw') else '')+(f'<p style="margin:4px 0 0;font-size:.78em;font-weight:600;color:#b3261e">{why}</p>' if why else '')+(f'<div style="margin-top:6px">{badges}</div>' if badges else '')+'</div>'
+def grid(bs,why=lambda b:''):return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;margin:0 0 26px">'+''.join(card(b,why(b)) for b in bs)+'</div>'
+CTA=lambda q='':f'<div style="margin:10px 0 26px;background:#1d1b19;color:#fff;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:1.2em">Loved one of these? Find what to read next</span><a href="{PICK}{q}" style="background:#ffd28a;color:#1d1b19;border-radius:99px;padding:9px 16px;font-weight:700;text-decoration:none">Open the picker</a></div>'
+BANDS=[('0 to 2',0,2),('3 to 5',3,5),('6 to 8',6,8),('9 to 12',9,12)]
+def crumb(*parts):return '<p style="font-size:.85em;color:#6b665f;margin:0 0 14px"><a href="'+HUB+'" style="color:#6b665f">Children\'s books</a> › '+' › '.join(parts)+'</p>'
+def pill(t,href,on=False):return f'<a href="{href}" style="display:inline-block;padding:6px 12px;margin:0 6px 8px 0;border-radius:99px;font-size:.82em;font-weight:600;text-decoration:none;{"background:#1d1b19;color:#fff" if on else "border:1px solid #d9d4cb;color:#1d1b19"}">{t}</a>'
+def by_band(bs):
+    out='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Age</p><p>'+''.join(pill(n,'#age-'+sl(n)) for n,a,z in BANDS if any(b.get('age') and b['age'][0]<=z and b['age'][1]>=a for b in bs))+'</p>'
+    seen=set()
+    for n,a,z in BANDS:
+        sub=[b for b in bs if b.get('age') and b['age'][0]<=z and b['age'][1]>=a and b['t'] not in seen]
+        if not sub:continue
+        seen|={b['t'] for b in sub}
+        out+=f'<h3 id="age-{sl(n)}">Ages {n}</h3>'+grid(sub)
+    rest=[b for b in bs if b['t'] not in seen]
+    if rest:out+='<h3>All ages</h3>'+grid(rest)
+    return out
+P=[]
+def page(slug,title,desc,body):P.append(dict(slug=slug,title=title,desc=desc[:155],html=body))
+# genre and occasion pages
+for g in GEN:
+    bs=[BY[x['t'].lower()] for x in CAT if g in x.get('g',[])]+[b for b in CAT if set(b['ap'])&set(G2A.get(g,[])) and g not in b.get('g',[])]
+    bs=list({b['t']:b for b in bs}.values())
+    others=''.join(pill(x,HUB+sl(x)+'/',x==g) for x in GEN)
+    page(sl(g),f"{g} books for kids",f"Children's {g.lower()} books by age, from picture books to middle grade, with a line on each.",crumb('Genre',g)+f'<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Other genres</p><p>{others}</p>'+by_band(bs)+CTA())
+FILM=[BY[b['title'].lower()] for b in R['before_the_film']]
+for o in OCC:
+    if o=='Before the film':
+        body=crumb('Occasion',o)+'<p>Books coming to cinemas and streaming soon, so children can read them first.</p>'+grid(FILM,lambda b:E(b.get('film','')))+CTA();page('before-the-film','Read it before the film: children\'s books coming to the screen','Children\'s books with films and series on the way, with dates, so kids can read them first.',body);continue
+    bs=[BY[x['t'].lower()] for x in CAT if o in x.get('o',[])]+[b for b in CAT if set(b['ap'])&set(O2A.get(o,[])) and o not in b.get('o',[])]
+    bs=list({b['t']:b for b in bs}.values())
+    others=''.join(pill(x,HUB+sl(x)+'/' if x!='Before the film' else HUB+'before-the-film/',x==o) for x in OCC)
+    page(sl(o) if o!='Funny' else 'funny-reads',f"{o} books for kids" if o not in('Long car trip','Holidays') else f"Children's books for {o.lower()}s" if o=='Long car trip' else "Children's books for the holidays",f"Children's books for {o.lower()}, sorted by age, with a line on each.",crumb('Occasion',o)+f'<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Other occasions</p><p>{others}</p>'+by_band(bs)+CTA())
+# research list pages
+LISTS=[]
+for name,bs in R['age_pages'].items():
+    t=re.sub(r'\s*\(.*?\)','',name);m=re.search(r'\(([^)]*)\)',name);rng=m.group(1) if m else ''
+    s=sl(t)+('-'+sl(rng) if rng and 'any' not in rng else '');LISTS.append((name,s,bs))
+    page(s,name.replace('-',' to ').replace('(','for ages ').replace(')','').replace('for ages any age','for ages'),f"{name}: {len(bs)} children's books with ages and a line on each.",crumb('Lists',E(name))+grid([BY[b['title'].lower()] for b in bs])+CTA())
+# books like pages
+for p in R['pairings']:
+    x=BY[p['x'].lower()];y=BY[p['y'].lower()]
+    pool=[b for b in CAT if b['t'] not in (x['t'],y['t'])]
+    sc=sorted(pool,key=lambda b:-(len(set(b['ap'])&set(x['ap']))*3+(1 if 'fav' in b.get('lib',[]) else 0)))[:4]
+    sc=[b for b in sc if set(b['ap'])&set(x['ap'])]
+    body=crumb('If they loved',E(x['t']))+f'<div style="display:flex;gap:16px;align-items:center;background:#f6f2ea;border-radius:12px;padding:14px;margin:0 0 20px"><div style="width:70px;flex:none">{ccov(x)}</div><p style="margin:0;line-height:1.5">If your child loved <b>{E(x["t"])}</b> by {E(x["a"])}, start with <b>{E(y["t"])}</b>. {E(p["link"])}</p></div>'+grid([y],lambda b:'The closest match')+('<h3>More to try</h3>'+grid(sc,lambda b:'Also: '+', '.join(sorted(set(b['ap'])&set(x['ap'])))) if sc else '')+CTA('?book='+html.escape(x['t']).replace(' ','%20'))
+    page('books-like-'+sl(x['t']),f"Books like {x['t']}",f"Children's books like {x['t']}: what to read next, with the reason for each match.",body)
+TT={'animals':'Animal books for kids','kindness-and-feelings':'Books about kindness and feelings for kids','achievers':'Books about achievers for kids','true-stories':'True stories for kids','myths-and-folk-tales':'Myths and folk tales for kids','poetry':'Poetry for kids','indian-traditional-stories':'Indian traditional stories for kids','traditional-stories':'Traditional stories for kids','inspirational-stories':'Inspirational stories for kids','first-book-to-read-alone':'First books to read alone','group-read-aloud':'Books to read aloud to a group','science-fiction':'Science fiction for kids'}
+P=[dict(p,title=TT.get(p['slug'],p['title'])) for p in P if p['slug']!='funny-reads']
+json.dump(P,open('../drafts/kids-pages.json','w'),ensure_ascii=False)
+# hub
+CARD='flex:1 1 150px;border-radius:14px;padding:12px;text-decoration:none;color:#1d1b19;display:block'
+AGEC=['#ffe8a8','#ffd9c9','#cce3fd','#caecc8','#e4deff','#ffd1e3']
+hub='<h3>Books of the month</h3><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
+hub+=botm('Chapter book',"The Magician's Nephew",'C. S. Lewis','8 to 12 · Fantasy · Before the film',"How Narnia began. Greta Gerwig's film comes out on 12 February 2027.",'#1f2f4d')
+hub+=botm('Picture book','How the Grinch Stole Christmas!','Dr. Seuss','3 to 5 · Funny · Holidays','The Grinch steals the Whos\' presents and learns that Christmas does not depend on gifts.','#7a2a22')
+hub+=botm('New pick','All the Blues in the Sky','Renée Watson','8 to 12 · Kindness and feelings','Sage, 13, joins a grief group after her best friend dies. It won the 2026 Newbery Medal.','#23392d')+'</div>'
+hub+='<h3>By age</h3><div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px">'
+for i,(name,s,bs) in enumerate(LISTS[:6]):
+    st=''.join(f'<div style="width:46px;margin-left:{0 if k==0 else -14}px;transform:rotate({(k-1)*6}deg)">{ccov(BY[b["title"].lower()],"46px")}</div>' for k,b in enumerate([b for b in bs if b.get('cover')][:3]))
+    m=re.search(r'\(([^)]*)\)',name);lab='Ages '+m.group(1).replace('-',' to ') if m else name
+    hub+=f'<a href="{HUB}{s}/" style="{CARD};background:{AGEC[i]}"><div style="display:flex;justify-content:center;height:80px;align-items:flex-end">{st}</div><p style="margin:8px 0 0;text-align:center;font-weight:700;font-size:.9em">{lab}</p><p style="margin:0;text-align:center;font-size:.78em">{E(re.sub(r"\s*\(.*?\)","",name))}</p></a>'
+hub+='</div>'
+hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Genre</p><p>'+''.join(f'<a href="{HUB}{sl(g)}/" style="{CHIP};background:{GC[i]}">{g}</a>' for i,g in enumerate(GEN))+'</p>'
+hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Occasion</p><p>'+''.join(f'<a href="{HUB}{"before-the-film" if o=="Before the film" else sl(o)}/" style="{CHIP};background:#1f2f4d;color:#fff">{o}</a>' for o in OCC)+'</p>'
+hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">More lists</p><p>'+''.join(f'<a href="{HUB}{s}/" style="{CHIP};border:1px solid #d9d4cb;background:#fff">{E(re.sub(r"\s*\(.*?\)","",n))}</a>' for n,s,b in LISTS[6:])+'</p>'
+PAN='flex:1 1 260px;border-radius:14px;padding:14px;text-decoration:none;color:#1d1b19;display:block'
+strip=lambda bs:'<div style="display:flex;gap:8px;margin-top:10px">'+''.join(f'<div style="width:64px">{ccov(b,"64px")}</div>' for b in bs)+'</div>'
+pr=R['pairings'][:2]
+hub+='<div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 24px">'
+hub+=f'<a href="{HUB}before-the-film/" style="{PAN};background:#fff3dc"><b style="font-size:1.2em">Read it before the film</b>{strip(FILM[:3])}</a>'
+hub+=f'<a href="{PICK}" style="{PAN};background:#e7f5ea"><b style="font-size:1.2em">If they loved this, try that</b><div style="display:flex;gap:6px;align-items:center;margin-top:10px">'+'<span>→</span>'.join(f'<div style="width:48px">{ccov(BY[p[k].lower()],"48px")}</div>' for p in pr for k in ('x','y'))+'</div></a>'
+hub+=f'<a href="#read-aloud" style="{PAN};background:#eaf1ff"><b style="font-size:1.2em">Read-aloud diary</b>{strip([BY[t.lower()] for t in ["The Lion, the Witch and the Wardrobe"] if t.lower() in BY])}</a></div>'
+hub+='<h3>If they loved…</h3><p>'+''.join(f'<a href="{HUB}books-like-{sl(p["x"])}/" style="{CHIP};border:1px solid #d9d4cb;background:#fff">{E(p["x"])}</a>' for p in R['pairings'])+'</p>'+CTA()
+hub+=AW
+hub+='<h3>Our shelf</h3>'
+for a,lab,col in AGES:
+    bs=[b for b in B if b[2]==a]
+    if not bs:continue
+    hub+=f'<h4 id="age-{sl(a)}" style="background:{col};border-radius:10px;padding:8px 12px">{a} · {lab}</h4><div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px">'
+    for t,au,ag,gs,os,note,_cv,tg in bs:
+        hub+=f'<div id="b-{sl(t)}" style="flex:0 1 150px;background:#f6f2ea;border-radius:10px;padding:10px">'+cov(t,'100%')+f'<b style="display:block;margin-top:8px;line-height:1.25">{t}</b>{("<span style=\"font-size:.85em\" title=\""+", ".join(TL[x] for x in tg)+"\">"+" ".join(TI[x] for x in tg)+"</span><br>") if tg else ""}<span style="font-size:.8em">{html.escape(au)}</span><br><span style="font-size:.72em;font-weight:600;color:#b3261e">{" · ".join(dict.fromkeys(gs+os))}</span><p style="font-size:.85em;line-height:1.4;margin:6px 0 0">{note}</p></div>'
+    hub+='</div>'
+hub+='<h3 id="read-aloud">Read-aloud diary</h3><div style="display:flex;gap:16px;align-items:flex-start;background:#f6f2ea;border-radius:10px;padding:14px;margin:0 0 14px"><img src="https://covers.openlibrary.org/b/id/10626869-M.jpg" alt="The Lion, the Witch and the Wardrobe" style="width:56px;height:auto;border-radius:3px;flex:none"><div style="line-height:1.45"><b>The Lion, the Witch and the Wardrobe</b><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">The best part: we\'d happily go back to tea with the faun.</p><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">We talked about: why Edmund lets Lucy down.</p></div></div>'
+open('../drafts/kids-hub.html','w').write(hub)
+print(len(P),'pages',len(hub))

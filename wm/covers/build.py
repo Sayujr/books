@@ -19,13 +19,25 @@ row='<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start">'
 o=['<h2 id="covers">Judging books by their covers</h2>']
 def aw(name,x,w=130):
   return '<div style="width:%dpx"><p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#b5651d;text-transform:uppercase;letter-spacing:.04em">%s</p>'%(w,e(name))+card(x['file'],x['title'],x['author'],x.get('designer'),None,None,w)[len('<div style="width:%dpx">'%w):]
-for y in sorted({x['year'] for x in d['years']},reverse=True):
-  xs=[x for x in d['years'] if x['year']==y]
-  best=[x for x in xs if x['role']=='most-cited'][:1]; bold=[x for x in xs if x['role']=='daring'][:1]
-  o.append('<h4 id="c%d" style="margin:22px 0 8px">%d</h4>'%(y,y)+row+''.join([aw('Best cover',x) for x in best]+[aw('Boldest cover',x) for x in bold])+'</div>')
-Y=sorted({x['year'] for x in d['years']},reverse=True)
+CATS=['Best cover','Boldest cover','Stopped me in the shop','No words needed','Made to be held','Type that steals the show','Better than the book']
+TW={'Made to be held':['Watergate','Egg','The Joy of Quiz','Futurability','The World Goes On','The Copenhagen Trilogy','Natural Beauty','Yr Dead','Thirst','Free Therapy','The Dimensions of a Cave'],
+    'No words needed':['Nineteen Eighty-Four','Thus Bad Begins','The Book of Disquiet: The Complete Edition','The Longing for Less','As It Turns Out','Blackouts','I Remember',"I Who Have Never Known Men (Collector's Edition)"],
+    'Type that steals the show':['Hurricane Season','Retrospective','Splinters']}
 allx=d['years']+d['went_through_something']
 pick=lambda t:[x for x in allx if x['title']==t][0]
-o.insert(1,'<h3 id="callt">All time</h3>'+row+aw('Best cover of all time',pick('1Q84'),170)+aw('Boldest cover of all time',pick('Nineteen Eighty-Four'),170)+'</div><h3>Year by year</h3>')
-o.insert(1,'<p style="font-size:15px;line-height:2"><a href="#callt">All time</a> · '+' · '.join('<a href="#c%d">%d</a>'%(y,y) for y in Y)+'</p>')
+Y=sorted({x['year'] for x in d['years']},reverse=True)
+win={}
+for y in Y:
+  xs=[x for x in d['years'] if x['year']==y];used=set()
+  for cat,role in (('Best cover','most-cited'),('Boldest cover','daring')):
+    c=[x for x in xs if x['role']==role and x['title'] not in used][:1]
+    if c:win[(y,cat)]=c[0];used.add(c[0]['title'])
+  for cat,ts in TW.items():
+    c=[x for x in d['went_through_something'] if x['year']==y and x['title'] in ts and x['title'] not in used][:1]
+    if c:win[(y,cat)]=c[0];used.add(c[0]['title'])
+AT={'Best cover':'1Q84','Boldest cover':'Thus Bad Begins','No words needed':'Nineteen Eighty-Four','Made to be held':'Watergate','Type that steals the show':'Hurricane Season'}
+o.append('<p style="font-size:15px;line-height:2"><a href="#callt">All time</a> · '+' · '.join('<a href="#c%d">%d</a>'%(y,y) for y in Y)+'</p>')
+o.append('<h3 id="callt">All time</h3>'+row+''.join(aw(c,pick(AT[c])) for c in CATS if c in AT)+'</div><h3>Year by year</h3>')
+for y in Y:
+  o.append('<h4 id="c%d" style="margin:22px 0 8px">%d</h4>'%(y,y)+row+''.join(aw(c,win[(y,c)]) for c in CATS if (y,c) in win)+'</div>')
 open('../drafts/covers-section.html','w').write('\n'.join(o))

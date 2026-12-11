@@ -136,7 +136,7 @@ const Y=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const XI=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-6.9-6.1 6.9H1.4l7.9-9L1 2.3h6.9l4.8 6.3zm-1.2 17.4h1.9L7.1 4.2H5.1z"/></svg>`,GI=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#553b08"/><text x="12" y="17.5" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#f4f1ea">g</text></svg>`;
 const st=n=>"★".repeat(n)+"☆".repeat(5-n);
-document.getElementById("years").innerHTML=Y.map(x=>`<section class="year" id="y${x.y}"><div><h2>${x.y}</h2>${x.url?`<a class="th" href="${x.url}">Twitter thread</a>`:""}</div><div class="grid">${x.b.map((b,i)=>{
+document.getElementById("years").innerHTML=Y.map(x=>`<section class="year" id="y${x.y}"><div><h2>${x.y}</h2>${x.url?`<a class="th" href="${x.url}">Twitter thread</a>`:""}<a class="th" style="display:block;margin-top:6px" href="https://www.goodreads.com/review/list/1651956?shelf=yearly-top-picks-${x.y}">Goodreads list</a></div><div class="grid">${x.b.map((b,i)=>{
 const [t,a,tag,xt,xid,gid,r,rv,rk]=b;
 if(!xt)return `<article class="b plain"><div class="cv"><img src="covers/${x.y}-${i+1}.jpg" alt="" loading="lazy"><span class="rk">${i+1}</span></div><h3>${esc(t)}</h3><p class="au">${esc(a)}</p><div class="meta"><span class="stars sm" aria-label="${r} of 5 stars">${st(r)}</span><a class="src gl" href="${G+gid}" aria-label="Goodreads">${GI}</a></div></article>`;
 const meta=(r?`<span class="stars sm" aria-label="${r} of 5 stars">${st(r)}</span>`:"")+(rv?`<span class="tagrv">Review</span>`:"");

@@ -21,7 +21,14 @@ for a,lab,col in AGES:
     h+=f'<a href="#age-{sl(a)}" style="flex:1 1 110px;text-align:center;background:{col};border-radius:12px;padding:8px 6px;color:#1d1b19;text-decoration:none;font-size:.85em;line-height:1.3"><b>{a}</b><br>{lab}</a>'
 h+='</div><p style="margin:0 0 6px;font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Genre</p><p>'+''.join(f'<a href="#g-{sl(g)}" style="{CHIP};background:{GC[i]}">{g}</a>' for i,g in enumerate(GEN))+'</p>'
 h+='<p style="margin:0 0 6px;font-size:.8em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Occasion</p><p>'+''.join(f'<a href="#o-{sl(o)}" style="{CHIP};background:#1f2f4d;color:#fff">{o}</a>' for o in OCC)+'</p>'
-h+='<h3>Book of the month</h3><div style="display:flex;gap:16px;align-items:flex-start;background:#1f2f4d;color:#fff;border-radius:12px;padding:16px;margin:0 0 24px"><img src="https://covers.openlibrary.org/b/id/1072931-M.jpg" alt="The Magician\'s Nephew" style="width:84px;height:auto;border-radius:4px;flex:none"><div style="line-height:1.45"><b style="font-size:1.15em">The Magician\'s Nephew</b><br><span style="font-size:.9em">C. S. Lewis</span><br><span style="font-size:.8em;font-weight:600;color:#ffd28a">8 to 12 · Fantasy · Before the film</span><br>How Narnia began. Greta Gerwig\'s film comes out on 12 February 2027.</div></div>'
+def botm(lab,t,au,tags,note,col):
+    return f'<div style="flex:1 1 200px;background:{col};color:#fff;border-radius:12px;padding:14px"><p style="margin:0 0 8px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd28a">{lab}</p><div style="display:flex;gap:12px;align-items:flex-start"><div style="width:70px;flex:none">'+cov(t,'70px')+f'</div><div style="line-height:1.4"><b>{t}</b><br><span style="font-size:.85em">{au}</span><br><span style="font-size:.75em;font-weight:600;color:#ffd28a">{tags}</span><p style="font-size:.85em;margin:6px 0 0">{note}</p></div></div></div>'
+C["The Magician's Nephew"]=1072931
+h+='<h3>Books of the month</h3><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
+h+=botm('Chapter book',"The Magician's Nephew",'C. S. Lewis','8 to 12 · Fantasy · Before the film',"How Narnia began. Greta Gerwig's film comes out on 12 February 2027.",'#1f2f4d')
+h+=botm('Picture book','How the Grinch Stole Christmas!','Dr. Seuss','3 to 5 · Funny · Holidays','The Grinch steals the Whos\' presents and learns that Christmas does not depend on gifts.','#7a2a22')
+h+=botm('New pick','All the Blues in the Sky','Renée Watson','8 to 12 · Kindness and feelings','Sage, 13, joins a grief group after her best friend dies. It won the 2026 Newbery Medal.','#23392d')
+h+='</div>'
 for a,lab,col in AGES:
     bs=[b for b in B if b[2]==a]
     h+=f'<h3 id="age-{sl(a)}" style="background:{col};border-radius:10px;padding:8px 12px">{a} · {lab}</h3><div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px">'

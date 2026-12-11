@@ -27,8 +27,10 @@ C["The Magician's Nephew"]=1072931
 h+='<h3>Books of the month</h3><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
 h+=botm('Chapter book',"The Magician's Nephew",'C. S. Lewis','8 to 12 · Fantasy · Before the film',"How Narnia began. Greta Gerwig's film comes out on 12 February 2027.",'#1f2f4d')
 h+=botm('Picture book','How the Grinch Stole Christmas!','Dr. Seuss','3 to 5 · Funny · Holidays','The Grinch steals the Whos\' presents and learns that Christmas does not depend on gifts.','#7a2a22')
+AW=open('../drafts/kids-awards-section.html').read()
 h+=botm('New pick','All the Blues in the Sky','Renée Watson','8 to 12 · Kindness and feelings','Sage, 13, joins a grief group after her best friend dies. It won the 2026 Newbery Medal.','#23392d')
 h+='</div>'
+h+=AW
 for a,lab,col in AGES:
     bs=[b for b in B if b[2]==a]
     h+=f'<h3 id="age-{sl(a)}" style="background:{col};border-radius:10px;padding:8px 12px">{a} · {lab}</h3><div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px">'

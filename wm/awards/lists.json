@@ -1,7 +1,7 @@
 [
  {
   "id": "awards-2026",
-  "name": "My awards 2026",
+  "name": "Special Awards 2026",
   "kind": "awards",
   "items": [
    {
@@ -36,7 +36,7 @@
  },
  {
   "id": "awards-industry-2026",
-  "name": "2026 Book Awards",
+  "name": "The 2026 Mirage Awards",
   "kind": "awards",
   "items": [
    {
@@ -120,7 +120,7 @@
  },
  {
   "id": "awards-2025",
-  "name": "My awards 2025",
+  "name": "Special Awards 2025",
   "kind": "awards",
   "items": [
    {
@@ -162,7 +162,7 @@
  },
  {
   "id": "awards-2024",
-  "name": "My awards 2024",
+  "name": "Special Awards 2024",
   "kind": "awards",
   "items": [
    {
@@ -197,7 +197,7 @@
  },
  {
   "id": "awards-alltime",
-  "name": "All-time awards",
+  "name": "Special Awards: all time",
   "kind": "awards",
   "items": [
    {
@@ -267,7 +267,7 @@
  },
  {
   "id": "awards-kids-2026",
-  "name": "Children's book awards 2026",
+  "name": "Children's Special Awards 2026",
   "kind": "awards",
   "items": [
    {

@@ -18,7 +18,7 @@ def card(img,t,a,des,note,src,w=150):
 row='<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start">'
 years=sorted({x['year'] for x in d['years']},reverse=True)
 o=[]
-nav=['<a href="#c2026">2026</a>']+['<a href="#c%d">%d</a>'%(y,y) for y in years]+['<a href="#went">Covers with holes, cuts and other tricks</a>']
+nav=['<a href="#c2026">2026</a>']+['<a href="#c%d">%d</a>'%(y,y) for y in years]+['<a href="#went">Covers with a twist</a>']
 o.append('<h2 id="covers">Judging books by their covers</h2><p style="font-size:15px;line-height:2">'+' · '.join(nav)+'</p>')
 S26=[('offseason','Offseason','"Surreal."'),('dog-days','Dog Days','"Deeply witchy and weird."'),('fallow','Fallow','"Glad such an absurd cover got approved."'),('minihorror','Minihorror','"Like a distressing Disney rave poster."'),('baron',"Baron Wenckheim's Homecoming",'"Not sure how this made it past marketing."'),('true-grit','True Grit (deluxe edition)','Bullet holes through the whole book.'),('rabbi','My Lover, The Rabbi (UK)','"I want to look away but I can\'t."'),('new-world','The Names of the New World','"Bleeding colors and matchstick letters."'),('end','The End of Everything','')]
 o.append('<h2 id="c2026">2026 shortlist</h2>'+row+''.join(card('s26-%s.jpg'%f,t,None,None,e(q),'https://lithub.com/' if f!='end' else None,130) for f,t,q in S26)+'</div>')
@@ -27,6 +27,6 @@ for y in years:
   xs.sort(key=lambda x:x['role']!='most-cited')
   o.append('<h2 id="c%d">%d</h2>'%(y,y)+row+''.join(card(x['file'],x['title'],x['author'],x.get('designer'),'<strong>Most praised</strong>' if x['role']=='most-cited' else '<strong>Boldest</strong>',x['source']) for x in xs)+'</div>')
 w=sorted(d['went_through_something'],key=lambda x:-x['year'])
-o.append('<h2 id="went">Covers with holes, cuts and other tricks</h2>'+row+''.join(card(x['file'],'%s (%d)'%(x['title'],x['year']),x['author'],x.get('designer'),e(x['what_happened']),x['source'],130) for x in w)+'</div>')
+o.append('<h2 id="went">Covers with a twist</h2>'+row+''.join(card(x['file'],'%s (%d)'%(x['title'],x['year']),x['author'],x.get('designer'),e(x['what_happened']),x['source'],130) for x in w)+'</div>')
 
 open('../drafts/covers-section.html','w').write('\n'.join(o))

@@ -22,7 +22,7 @@
 "award": "Most charming novel",
 "title": "A Gentleman in Moscow",
 "author": "Amor Towles",
-"quote": "I'm about 50% in and loving it!",
+"quote": "A whole country is remaking itself, and in this one hotel a man still measures it all by the quality of his dinner service.",
 "cover": "https://covers.openlibrary.org/b/id/11326818-M.jpg"
 },
 {
@@ -48,6 +48,13 @@
 },
 {
 "award": "Debut of the year",
+"title": "The Correspondent",
+"author": "Virginia Evans",
+"quote": "A debut told entirely in letters sold over two million copies and won the Women's Prize.",
+"cover": "https://books.wanderingmirages.com/wm/hf/correspondent.jpg"
+},
+{
+"award": "Readers' choice",
 "title": "Yesteryear",
 "author": "Caro Claire Burke",
 "quote": "It won both Fiction and Debut Novel at the Goodreads Choice Awards, with 331,481 votes in Fiction, and Anne Hathaway is set to star in the film.",
@@ -80,13 +87,6 @@
 "author": "Kathryn Stockett",
 "quote": "Her first novel since The Help won Historical Fiction and Audiobook at the Goodreads Choice Awards.",
 "cover": "https://books.wanderingmirages.com/wm/hf/gr-cal.jpg"
-},
-{
-"award": "Word of mouth hit",
-"title": "The Correspondent",
-"author": "Virginia Evans",
-"quote": "A debut told entirely in letters sold over two million copies and won the Women's Prize.",
-"cover": "https://books.wanderingmirages.com/wm/hf/correspondent.jpg"
 },
 {
 "award": "Adaptation to watch",
@@ -291,7 +291,12 @@
 "genres": "Poetry, Kindness and feelings",
 "occasions": "Bedtime",
 "note": "A young rabbit says goodnight to each object in his bedroom before he falls asleep.",
-"cover": "https://covers.openlibrary.org/b/id/35556-M.jpg"
+"cover": "https://covers.openlibrary.org/b/id/35556-M.jpg",
+"tags": [
+"library",
+"reread",
+"fav"
+]
 },
 {
 "title": "Brown Bear, Brown Bear, What Do You See?",
@@ -300,7 +305,11 @@
 "genres": "Animals, Poetry",
 "occasions": "Group read-aloud",
 "note": "A rhyming text asks a series of coloured animals what they see, and so teaches colours and animal names.",
-"cover": "https://covers.openlibrary.org/b/id/12624136-M.jpg"
+"cover": "https://covers.openlibrary.org/b/id/12624136-M.jpg",
+"tags": [
+"library",
+"reread"
+]
 },
 {
 "title": "Moo, Baa, La La La!",
@@ -435,7 +444,10 @@
 "genres": "Fantasy, Adventure",
 "occasions": "Bedtime",
 "note": "Short chapters, a map and lots of tangerines. A boy sets out to rescue a baby dragon.",
-"cover": "https://covers.openlibrary.org/b/id/255052-M.jpg"
+"cover": "https://covers.openlibrary.org/b/id/255052-M.jpg",
+"tags": [
+"read"
+]
 },
 {
 "title": "Charlotte's Web",
@@ -444,7 +456,10 @@
 "genres": "Animals, Kindness and feelings",
 "occasions": "Bedtime, Group read-aloud",
 "note": "Wilbur the pig is saved by his friend Charlotte, a spider who writes words in her web.",
-"cover": "https://covers.openlibrary.org/b/id/8461797-M.jpg"
+"cover": "https://covers.openlibrary.org/b/id/8461797-M.jpg",
+"tags": [
+"read"
+]
 },
 {
 "title": "Matilda",
@@ -489,7 +504,10 @@
 "genres": "Fantasy, Adventure",
 "occasions": "Group read-aloud, Before the film",
 "note": "Four children step through a wardrobe into Narnia. <a href=\"https://wanderingmirages.wordpress.com/?p=2135\">Read my review</a>.",
-"cover": "https://covers.openlibrary.org/b/id/10626869-M.jpg"
+"cover": "https://covers.openlibrary.org/b/id/10626869-M.jpg",
+"tags": [
+"read"
+]
 },
 {
 "title": "The Lightning Thief",

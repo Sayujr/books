@@ -14,6 +14,7 @@ h+='<p style="color:#cfc8bb;margin:0 0 12px">The 2026 Book Awards look at the wh
 h+='<p>'+''.join(f'<a href="#{a}" style="{CH}">{lab}</a>' for (_,t,a),lab in zip(order,['2026 Book Awards','My 2026','2025','2024','All time']))+'</p>'
 for lid,t,a in order: h+=section(lid,t,a)
 h+='<p style="color:#cfc8bb;margin:20px 0 0">Which book would you give an award to this year, and for what? Tell me in the comments.</p></div>'
+h=h.replace('<!-- /wp:html -->','<p><a href="https://wanderingmirages.wordpress.com/covers/">Judging books by their covers</a>: cover awards from 2010 to now.</p><!-- /wp:html -->',1) if '/covers/' not in h else h
 open('../drafts/my-awards.html','w').write(h)
 # kids awards section html
 k=[x for x in L['awards-kids-2026']['items'] if x.get('title') and x.get('quote')]

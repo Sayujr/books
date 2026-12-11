@@ -17,10 +17,14 @@ def card(img,t,a,des,note,src,w=150):
   return s+'</div>'
 row='<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start">'
 o=['<h2 id="covers">Judging books by their covers</h2>']
-win=sorted([x for x in d['years'] if x['role']=='most-cited'],key=lambda x:-x['year'])
-seen=set();win=[x for x in win if not (x['year'] in seen or seen.add(x['year']))]
-o.append('<h3>Best cover of the year</h3>'+row+''.join(card(x['file'],'%d: %s'%(x['year'],x['title']),x['author'],x.get('designer'),None,None,130) for x in win)+'</div>')
-AT=['Nineteen Eighty-Four','Watergate','Egg','Hurricane Season','Natural Beauty']
-at=[x for t in AT for x in d['went_through_something'] if x['title']==t]
-o.append('<h3>Best covers of all time</h3>'+row+''.join(card(x['file'],x['title'],x['author'],x.get('designer'),None,None,130) for x in at)+'</div>')
+def aw(name,x,w=130):
+  return '<div style="width:%dpx"><p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#b5651d;text-transform:uppercase;letter-spacing:.04em">%s</p>'%(w,e(name))+card(x['file'],x['title'],x['author'],x.get('designer'),None,None,w)[len('<div style="width:%dpx">'%w):]
+for y in sorted({x['year'] for x in d['years']},reverse=True):
+  xs=[x for x in d['years'] if x['year']==y]
+  best=[x for x in xs if x['role']=='most-cited'][:1]; bold=[x for x in xs if x['role']=='daring'][:1]
+  o.append('<h3 id="c%d">%d</h3>'%(y,y)+row+''.join([aw('Best cover',x) for x in best]+[aw('Boldest cover',x) for x in bold])+'</div>')
+AT=[('Best cover that hides its own title','Nineteen Eighty-Four'),('Best die-cut','Watergate'),('Best cover you can hold like an object','Egg'),('Best type','Hurricane Season'),('Best use of holes','Natural Beauty')]
+at=[(n,x) for n,t in AT for x in d['went_through_something'] if x['title']==t]
+o.insert(1,'<h3 id="callt">All time</h3>'+row+''.join(aw(n,x) for n,x in at)+'</div>')
+o.insert(1,'<p style="font-size:15px;line-height:2"><a href="#callt">All time</a> · '+' · '.join('<a href="#c%d">%d</a>'%(y,y) for y in sorted({x['year'] for x in d['years']},reverse=True))+'</p>')
 open('../drafts/covers-section.html','w').write('\n'.join(o))

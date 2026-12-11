@@ -8,7 +8,7 @@ AGES=[('0 to 1','Board books','#ffe8a8'),('1 to 3','Toddlers','#ffd9c9'),('3 to 
 GEN=['Animals','Adventure','Fantasy','Science fiction','Mystery','Funny','Kindness and feelings','Myths and folk tales','True stories','Poetry','History','Achievers','Indian traditional stories','Traditional stories','Inspirational stories']
 GC=['#caecc8','#ffd9c9','#e4deff','#cce3fd','#e0e0e0','#ffe8a8','#ffd1e3','#f7d9ca','#bfeee5','#f9dca4','#f6e3c6','#d9f0ff','#ffe0b8','#efe0ff','#e2f5d5']
 OCC=['Bedtime','Group read-aloud','Funny','Long car trip','First book to read alone','Before the film','Holidays']
-TI={'read':'📖','library':'🏠','fav':'⭐','reread':'🔁'};TL={'read':'We read it','library':'In our library','fav':'Favourite','reread':'Reread often'}
+TI={'reading':'🔖','soon':'⏳','read':'📖','library':'🏠','fav':'⭐','reread':'🔁'};TL={'reading':'Reading now','soon':'Up next','read':'We read it','library':'In our library','fav':'Favourite','reread':'Reread often'}
 sl=lambda s:re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
 def cov(t,w):
     c=COV.get(t) or (f'https://covers.openlibrary.org/b/id/{C[t]}-M.jpg' if C.get(t) else '')

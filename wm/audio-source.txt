@@ -1,0 +1,24 @@
+From user's Audible library 2026-12-11 (title | narrator | length | asin | cover):
+The End of Everything | Russ Bain | 3h 50m | B0HDH4ZFV1
+Revisiting Mahabharata with Devdutt Pattanaik | Devdutt Pattanaik (author) | 5h 15m | B0D1GRCFB2
+Great Poems for Children | Alex Jennings, Emilia Fox, Geoffrey Palmer, Julia McKenzie | 1h 9m | B007PSETM0
+Harry Potter and the Sorcerer's Stone (Full-Cast Edition) | Hugh Laurie, Matthew Macfadyen, Riz Ahmed et al | 8h 41m | B0F14RPXHR
+The Running Ground | Nicholas Thompson (author) | 6h 27m | B0DWC4TQS7
+Hamnet | Ell Potter | ~10h (in progress) | 0593212142
+Racing the Rain | Jim Meskimen | 10h 48m | B010N0VSHA
+Alice's Adventures in Wonderland | Scarlett Johansson | 2h 44m | B015D78L0U
+Once a Runner | Patrick Lawlor | 8h 33m | B002V9Z878
+Project Hail Mary | Ray Porter | ? | B08G9PRS1K
+The Year of Magical Thinking | Vanessa Redgrave | 1h 28m (abridged?) | B08DDJ56J2
+All Systems Red | Kevin R. Free | 3h 17m | B076XSGP65
+A Christmas Carol | Tim Curry | 3h 31m | B002ZEEDAW
+The God of Small Things | Sneha Mathan | 11h 45m | B071KWPQTJ
+Anna Karenina | Maggie Gyllenhaal | 35h 35m | B01FN88BHC
+Winnie-the-Pooh | Peter Dennis | 2h 46m | B002V1BPOQ
+Adventures of Huckleberry Finn | Elijah Wood | 10h 10m | B0040J17CW
+American Prometheus | Jeff Cummings | ? | B002V0PYYE
+Outlive | Peter Attia (author) | in progress | B0B6444XS3
+Einstein: His Life and Universe | Edward Herrmann | ? | B002V1A1YQ
+A Little History of the World | Ralph Cosham | ? | B002VA9EC2
+Surely You're Joking, Mr. Feynman! | Raymond Todd | ? | B002V5D7IE
+Cover URL pattern: https://m.media-amazon.com/images/I/<id>._SL500_.jpg (ids in session log)

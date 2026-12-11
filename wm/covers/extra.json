@@ -149,6 +149,61 @@
   }
  },
  "Better than the book": {
+  "2011": {
+   "title": "Palo Alto",
+   "author": "James Franco",
+   "designer": "Miriam Rosenbloom (illustrator; designer not named)",
+   "image": "https://covers.openlibrary.org/b/id/7344010-L.jpg",
+   "source": "https://www.flavorwire.com/243747/the-10-best-book-covers-of-2011",
+   "gr_rating": 2.97,
+   "rating_source": "Goodreads author/book listing snippet via web search (12,413 ratings)",
+   "why": "On Flavorwire's 10 best covers of 2011, yet the story collection sits at 2.97 on Goodreads. Book first published Oct 2010, so the year is by list, not publication.",
+   "file": "x-2011-palo-alto.jpg"
+  },
+  "2012": {
+   "title": "NW",
+   "author": "Zadie Smith",
+   "designer": "Darren Haggar",
+   "image": "https://covers.openlibrary.org/b/id/7254057-L.jpg",
+   "source": "https://www.flavorwire.com/362182/the-best-book-covers-of-2012-as-chosen-by-our-favorite-book-cover-designers",
+   "gr_rating": 3.48,
+   "rating_source": "margins.app (Goodreads data, 43,749 ratings) and Goodreads author page snippet (3.48, 45,650 ratings)",
+   "why": "Chosen by designers on Flavorwire's best covers of 2012; readers rate the novel 3.48.",
+   "file": "x-2012-nw.jpg"
+  },
+  "2013": {
+   "title": "The Dinner",
+   "author": "Herman Koch",
+   "designer": null,
+   "image": null,
+   "source": "https://www.flavorwire.com/430154/the-15-best-book-covers-of-2013",
+   "gr_rating": 3.22,
+   "rating_source": "Goodreads author page snippet via web search (176,142 ratings); Hardcover 3.3",
+   "why": "On Flavorwire's 15 best covers of 2013 (no designers credited); the novel averages 3.22.",
+   "file": null
+  },
+  "2016": {
+   "title": "Today Will Be Different",
+   "author": "Maria Semple",
+   "designer": "Kelly Blair (illustration Geoff McFetridge)",
+   "image": "https://covers.openlibrary.org/b/id/9958655-L.jpg",
+   "source": "https://lithub.com/the-60-best-book-covers-of-2016-as-chosen-by-designers",
+   "gr_rating": 3.16,
+   "rating_source": "Goodreads snippet via web search (71,913 ratings); Hardcover 3.2",
+   "why": "Picked by designers on Lit Hub's 2016 list; readers gave it 3.16.",
+   "file": "x-2016-today-will-be-different.jpg"
+  },
+  "2017": {
+   "title": "The Answers",
+   "author": "Catherine Lacey",
+   "designer": "Rodrigo Corral (illustration Patrick Leger)",
+   "image": "https://covers.openlibrary.org/b/id/8739940-L.jpg",
+   "source": "https://lithub.com/the-64-best-book-covers-of-2017/",
+   "gr_rating": 3.29,
+   "rating_source": "margins.app (Goodreads data) and Goodreads author page snippet (6,188 ratings)",
+   "why": "On Lit Hub's 2017 designer picks; readers rate it 3.29.",
+   "file": "x-2017-the-answers.jpg"
+  },
   "2018": {
    "title": "The Pisces",
    "author": "Melissa Broder",
@@ -158,6 +213,61 @@
    "gr_rating": 3.29,
    "why": "Tied for the most designer votes (12) on Lit Hub's 2018 list, yet the novel sits at 3.29 on Goodreads.",
    "file": "x-2018-the-pisces.jpg"
+  },
+  "2019": {
+   "title": "Grand Union",
+   "author": "Zadie Smith",
+   "designer": "Jon Gray",
+   "image": "https://covers.openlibrary.org/b/id/8981398-L.jpg",
+   "source": "https://lithub.com/the-78-best-book-covers-of-2019/",
+   "gr_rating": 3.25,
+   "rating_source": "margins.app (Goodreads data, 9,723 ratings) and Goodreads author page snippet (3.25, 9,811 ratings)",
+   "why": "On Lit Hub's 2019 list; the story collection averages 3.25.",
+   "file": "x-2019-grand-union.jpg"
+  },
+  "2020": {
+   "title": "Verge",
+   "author": "Lidia Yuknavitch",
+   "designer": "Rachel Willey",
+   "image": null,
+   "source": "https://lithub.com/the-89-best-book-covers-of-2020/",
+   "gr_rating": 3.52,
+   "rating_source": "Goodreads author page snippet via web search (3.52, 2,575 ratings; an older snapshot and margins.app show 3.64)",
+   "why": "Tied for first on Lit Hub's 2020 list (5 votes). Borderline: rating drifted from 3.64 to 3.52.",
+   "file": null
+  },
+  "2021": {
+   "title": "My Year Abroad",
+   "author": "Chang-rae Lee",
+   "designer": "Grace Han",
+   "image": "https://covers.openlibrary.org/b/id/10490838-L.jpg",
+   "source": "https://lithub.com/the-101-best-book-covers-of-2021/",
+   "gr_rating": 3.4,
+   "rating_source": "Goodreads author page snippet via web search (8,293 ratings)",
+   "why": "Tied for third on Lit Hub's 2021 list (5 votes); readers rate it 3.40.",
+   "file": "x-2021-my-year-abroad.jpg"
+  },
+  "2022": {
+   "title": "Pure Colour",
+   "author": "Sheila Heti",
+   "designer": "Na Kim",
+   "image": "https://covers.openlibrary.org/b/id/11149763-L.jpg",
+   "source": "https://lithub.com/the-103-best-book-covers-of-2022",
+   "gr_rating": 3.42,
+   "rating_source": "Goodreads author page snippet via web search (21,331 ratings); LibraryThing 3.35",
+   "why": "Lit Hub 2022 list (6 mentions per Lit Hub decade piece); readers rate it 3.42.",
+   "file": "x-2022-pure-colour.jpg"
+  },
+  "2024": {
+   "title": "All Fours",
+   "author": "Miranda July",
+   "designer": "Helen Yentus",
+   "image": "https://covers.openlibrary.org/b/id/14610346-L.jpg",
+   "source": "https://lithub.com/the-167-best-book-covers-of-2024/",
+   "gr_rating": 3.4,
+   "rating_source": "Goodreads author page snippet via web search (223,999 ratings); margins.app 3.43",
+   "why": "On Lit Hub's 2024 list; readers rate it 3.40.",
+   "file": "x-2024-all-fours.jpg"
   }
  }
 }

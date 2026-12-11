@@ -19,17 +19,10 @@
 "cover": "https://covers.openlibrary.org/b/id/95718-M.jpg"
 },
 {
-"award": "Best first chapter book",
-"title": "My Father's Dragon",
-"author": "Ruth Stiles Gannett",
-"quote": "",
-"cover": "https://covers.openlibrary.org/b/id/255052-M.jpg"
-},
-{
 "award": "Most charming novel",
 "title": "A Gentleman in Moscow",
 "author": "Amor Towles",
-"quote": "",
+"quote": "I'm about 50% in and loving it!",
 "cover": "https://covers.openlibrary.org/b/id/11326818-M.jpg"
 },
 {
@@ -43,7 +36,7 @@
 },
 {
 "id": "awards-industry-2026",
-"name": "Industry awards 2026",
+"name": "2026 Book Awards",
 "kind": "awards",
 "items": [
 {
@@ -262,13 +255,6 @@
 "author": "C. S. Lewis",
 "quote": "It was the first book we read together that felt like a proper novel.",
 "cover": "https://covers.openlibrary.org/b/id/10626869-M.jpg"
-},
-{
-"award": "Best first chapter book",
-"title": "My Father's Dragon",
-"author": "Ruth Stiles Gannett",
-"quote": "",
-"cover": "https://covers.openlibrary.org/b/id/255052-M.jpg"
 },
 {
 "award": "Best pictures of the year",

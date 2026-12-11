@@ -43,7 +43,8 @@ for y in Y:
 AT={'Best cover':'1Q84','Boldest cover':'Thus Bad Begins','No words needed':'Nineteen Eighty-Four','Made to be held':'Watergate','Type that steals the show':'Hurricane Season'}
 P='<a href="#%s" style="display:inline-block;padding:7px 14px;margin:4px;border:1px solid #e9c46a;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.03em;text-decoration:none;color:#e9c46a">%s</a>'
 PA='<a href="#%s" style="display:inline-block;padding:7px 16px;margin:4px;background:#e9c46a;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.03em;text-decoration:none;color:#1d1b19">%s</a>'
-o.append('<div style="background:#1d1b19;border-radius:14px;padding:12px 10px;margin:0 0 20px;text-align:center">'+PA%('callt','All time')+''.join(P%('c%d'%y,y) for y in Y)+'</div>')
+NEW=[y for y in Y if y>=2019];OLD=[y for y in Y if y<2019]
+o.append('<div style="background:#1d1b19;border-radius:14px;padding:12px 10px;margin:0 0 20px;text-align:center">'+PA%('callt','All time')+''.join(P%('c%d'%y,y) for y in NEW)+'<details style="display:inline-block;vertical-align:top;margin:4px"><summary style="display:inline-block;padding:7px 14px;border:1px solid #e9c46a;border-radius:99px;font-size:13px;font-weight:600;color:#e9c46a;cursor:pointer;list-style:none">2018 and earlier ▾</summary><div style="margin-top:6px">'+''.join(P%('c%d'%y,y) for y in OLD)+'</div></details></div>')
 o.append('<h3 id="callt">All time</h3>'+row+''.join(aw(c,pick(AT[c])) for c in CATS if c in AT)+'</div><h3>Year by year</h3>')
 for y in Y:
   o.append('<h4 id="c%d" style="margin:22px 0 8px">%d</h4>'%(y,y)+row+''.join(aw(c,win[(y,c)]) for c in CATS if (y,c) in win)+'</div>')

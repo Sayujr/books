@@ -40,6 +40,10 @@ for y in Y:
   for cat,ts in TW.items():
     c=[x for x in d['went_through_something'] if x['year']==y and x['title'] in ts and x['title'] not in used][:1]
     if c:win[(y,cat)]=c[0];used.add(c[0]['title'])
+X=json.load(open('extra.json'))
+for cat,dd in X.items():
+  for y,x in dd.items():
+    if y.isdigit() and x and x.get('file'):win[(int(y),cat)]=x
 AT={'Best cover':'1Q84','Boldest cover':'Thus Bad Begins','No words needed':'Nineteen Eighty-Four','Made to be held':'Watergate','Type that steals the show':'Hurricane Season'}
 P='<a href="#%s" style="display:inline-block;padding:7px 14px;margin:4px;border:1px solid #e9c46a;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.03em;text-decoration:none;color:#e9c46a">%s</a>'
 PA='<a href="#%s" style="display:inline-block;padding:7px 16px;margin:4px;background:#e9c46a;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.03em;text-decoration:none;color:#1d1b19">%s</a>'

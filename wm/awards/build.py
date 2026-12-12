@@ -37,24 +37,35 @@ def cover(x):
     except Exception as e: print('cover fail',t,e)
   return 'https://cdn.jsdelivr.net/gh/Sayujr/books@%s/wm/awards/%s'%(SHA,f) if os.path.exists(f) else ''
 import math
-def laurel(col,label,w=128):
+def wreath(col):
   lv=''
-  for i in range(8):
-    t=100+i*17;r=math.radians(t);x=64+56*math.cos(r);y=26-21*math.sin(r)
-    for xx,rot in ((x,-t),(128-x,t)):
-      lv+=f'<ellipse cx="{xx:.1f}" cy="{y:.1f}" rx="3" ry="6.5" transform="rotate({rot} {xx:.1f} {y:.1f})" fill="{col}"/>'
-  return (f'<div style="position:relative;width:{w}px;height:48px;margin:8px auto 0"><svg width="{w}" height="48" viewBox="0 0 128 48" style="position:absolute;left:0;top:0">{lv}</svg>'
-   f'<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05"><span style="font-size:10px;font-weight:800;letter-spacing:.12em;color:{col}">{label}</span></div></div>')
-def tile(cat,x,w=150,mode='special'):
-  c=cover(x);im=f'<img src="{E(c)}" alt="{E(x["title"])}" style="width:{w-24}px;height:{int((w-24)*1.5)}px;object-fit:cover;border-radius:3px;display:block;margin:0 auto;box-shadow:0 8px 14px -8px rgba(0,0,0,.55)"/>' if c else ''
+  for side in (1,-1):
+    pts=[]
+    for i in range(11):
+      t=255-i*13;r=math.radians(t);pts.append((105-side*86*math.cos(r),62-52*math.sin(r)))
+    d='M'+' L'.join(f'{x:.1f} {y:.1f}' for x,y in pts)
+    lv+=f'<path d="{d}" stroke="{col}" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    for j in range(1,len(pts)):
+      (x0,y0),(x1,y1)=pts[j-1],pts[j]
+      dirn=math.degrees(math.atan2(y1-y0,x1-x0))+90
+      for o in (-38,38):
+        lv+=f'<ellipse cx="0" cy="-6" rx="2.4" ry="6" transform="translate({x1:.1f} {y1:.1f}) rotate({dirn+o:.0f})" fill="{col}"/>'
+  return f'<svg width="184" height="105" viewBox="0 0 210 120" style="position:absolute;left:-2px;top:0">{lv}</svg>'
+YR={}
+def tile(cat,x,w=196,mode='special',yr=''):
   dark=mode=='mirage'
   bg,bd,fg,sub,lc=(('#14213d','#14213d','#fff','#c9cfdc','#f2c14e') if dark else ('#fffaf0','#ead9b5','#1d1b19','#6b665f','#b5651d'))
-  lab='MIRAGE<br>AWARD' if dark else 'SPECIAL<br>AWARD'
+  tag=(yr+' ' if yr else '')+('MIRAGE AWARD' if dark else 'SPECIAL AWARD')
+  c=cover(x)
+  seal=f'<div style="position:absolute;right:-12px;top:-12px;width:50px;height:50px;border-radius:50%;background:#f2c14e;box-shadow:inset 0 0 0 3px #fff8,0 4px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;text-align:center;font:800 7.5px/1.15 sans-serif;letter-spacing:.05em;color:#1d1b19">★<br>WINNER</div>'
+  im=f'<div style="position:relative;width:118px;margin:8px auto 0"><img src="{E(c)}" alt="{E(x["title"])}" style="width:118px;height:177px;object-fit:cover;border-radius:3px;display:block;box-shadow:0 8px 14px -8px rgba(0,0,0,.55)"/></div>' if c else ''
   q=f'<p style="margin:6px 0 0;font-size:11px;line-height:1.35;color:{sub};font-style:italic">{E(x["quote"])}</p>' if x.get('quote') else ''
-  return (f'<div style="width:{w}px;background:{bg};border:1px solid {bd};border-radius:10px;padding:12px;box-sizing:border-box;text-align:center;color:{fg}">'
-   f'<p title="{E(DEF.get(cat,str()))}" style="margin:0 0 10px;min-height:34px;font-size:13px;font-weight:700;line-height:1.3">{E(cat)}</p>{im}'
-   f'{laurel(lc,lab)}'
-   f'<p style="margin:4px 0 0;font-size:13px;font-weight:600;line-height:1.3">{E(x["title"])}</p><p style="margin:2px 0 0;font-size:12px;color:{sub}">{E(x.get("author") or "")}</p>{q}</div>')
+  head=(f'<div title="{E(DEF.get(cat,str()))}" style="position:relative;width:180px;height:103px;margin:0 auto">{wreath(lc)}'
+   f'<div style="position:absolute;inset:12px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center">'
+   f'<div style="font-size:7.5px;font-weight:800;letter-spacing:.13em;color:{lc}">{E(tag)}</div>'
+   f'<div style="font-family:Georgia,\'Newsreader\',serif;font-weight:700;font-size:{15 if len(cat)<18 else 13}px;line-height:1.08;margin-top:4px">{E(cat)}</div></div></div>')
+  return (f'<div style="width:{w}px;background:{bg};border:1px solid {bd};border-radius:12px;padding:12px 8px 14px;box-sizing:border-box;text-align:center;color:{fg}">'
+   f'{head}{im}<p style="margin:10px 0 0;font-size:13px;font-weight:700;line-height:1.3">{E(x["title"])}</p><p style="margin:2px 0 0;font-size:12px;color:{sub}">{E(x.get("author") or "")}</p>{q}</div>')
 ROW='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:0 0 8px">'
 P='<a href="#%s" style="display:inline-block;padding:7px 14px;margin:4px;border:1px solid #e9c46a;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.03em;text-decoration:none;color:#e9c46a">%s</a>'
 PA=P.replace('border:1px solid #e9c46a;','background:#e9c46a;').replace('color:#e9c46a','color:#1d1b19')
@@ -73,10 +84,10 @@ if hx:
 h=hero+'<h2 id="mine">Top Picks: Special Awards</h2>'
 h+='<div style="background:#1d1b19;border-radius:14px;padding:12px 10px;margin:0 0 20px;text-align:center">'+''.join((PA if i==0 else P)%(aid(c),c) for i,c in enumerate(COLS))+P%('y2026','Mirage Awards')+P%('covers','Covers')+P%('categories','Categories')+'</div>'
 for c in COLS:
-  ts=[tile(cat,x) for cat in CATS for x in W.get((c,cat),[])]
+  ts=[tile(cat,x,yr=('' if c=='All time' else c)) for cat in CATS for x in W.get((c,cat),[])]
   if ts: h+=f'<h3 id="{aid(c)}" style="margin:22px 0 10px">{E(c)}</h3>'+ROW+''.join(ts)+'</div>'
 ind=[x for x in L['awards-industry-2026']['items'] if x.get('title') and x.get('quote')]
-h+='<h2 id="y2026" style="margin-top:34px">The 2026 Mirage Awards</h2>'+'<p style="margin:0 0 12px"><a href="https://wanderingmirages.wordpress.com/my-awards/vote/" style="display:inline-block;background:#ffd28a;color:#1d1b19;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.9em;text-decoration:none">Vote in the 2026 Mirage Awards →</a></p>'+ROW+''.join(tile(x['award'],x,mode='mirage') for x in ind)+'</div>'
+h+='<h2 id="y2026" style="margin-top:34px">The 2026 Mirage Awards</h2>'+'<p style="margin:0 0 12px"><a href="https://wanderingmirages.wordpress.com/my-awards/vote/" style="display:inline-block;background:#ffd28a;color:#1d1b19;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.9em;text-decoration:none">Vote in the 2026 Mirage Awards →</a></p>'+ROW+''.join(tile(x['award'],x,mode='mirage',yr='2026') for x in ind)+'</div>'
 h+='<div style="margin-top:28px">'+open('../drafts/covers-section.html').read()+'</div>'
 dl=lambda cs:''.join(f'<p style="margin:0 0 8px"><b>{E(c)}</b>: {E(DEF[c])}</p>' for c in cs if c in DEF)
 h+=('<h2 id="categories" style="margin-top:34px">The categories</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">'

@@ -10,7 +10,7 @@ PICK='https://books.wanderingmirages.com/kids/'
 E=html.escape
 def ccov(b,w='100%'):
     if b.get('c'):return f'<img src="{b["c"]}" alt="{E(b["t"])}" loading="lazy" style="width:{w};aspect-ratio:2/3;object-fit:cover;border-radius:5px;box-shadow:0 6px 12px -6px rgba(0,0,0,.45);display:block">'
-    return f'<div style="width:{w};aspect-ratio:2/3;border-radius:5px;background:#1f2f4d;color:#fff;font-size:.8em;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;box-sizing:border-box">{E(b["t"])}</div>'
+    return f'<div style="width:{w};aspect-ratio:2/3;border-radius:5px;background:#1f2f4d;color:#fff;font-size:{".55em" if w.endswith("px") and int(w[:-2])<80 else ".8em"};font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;box-sizing:border-box;overflow:hidden;line-height:1.15">{E(re.sub(r"\s*\(.*?\)","",b["t"]))}</div>'
 def agetxt(b):return f'ages {b["age"][0]} to {b["age"][1]}' if b.get('age') else ''
 def card(b,why=''):
     badges=''.join(f'<span style="font-size:11px;padding:2px 8px;border-radius:99px;background:#fff3cf;margin:0 4px 4px 0;display:inline-block">{TL[x]}</span>' for x in b.get('lib',[]))
@@ -66,17 +66,20 @@ TT={'animals':'Animal books for kids','kindness-and-feelings':'Books about kindn
 P=[dict(p,title=TT.get(p['slug'],p['title'])) for p in P if p['slug']!='funny-reads']
 json.dump(P,open('../drafts/kids-pages.json','w'),ensure_ascii=False)
 # hub
+H2='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">'
 CARD='flex:1 1 150px;border-radius:14px;padding:12px;text-decoration:none;color:#1d1b19;display:block'
 AGEC=['#ffe8a8','#ffd9c9','#cce3fd','#caecc8','#e4deff','#ffd1e3']
-hub='<h3>Books of the month</h3><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
+hub='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Books of the month</h2><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
 hub+=botm('Chapter book',"The Magician's Nephew",'C. S. Lewis','8 to 12 · Fantasy · Before the film',"How Narnia began. Greta Gerwig's film comes out on 12 February 2027.",'#1f2f4d')
 hub+=botm('Picture book','How the Grinch Stole Christmas!','Dr. Seuss','3 to 5 · Funny · Holidays','The Grinch steals the Whos\' presents and learns that Christmas does not depend on gifts.','#7a2a22')
 hub+=botm('New pick','All the Blues in the Sky','Renée Watson','8 to 12 · Kindness and feelings','Sage, 13, joins a grief group after her best friend dies. It won the 2026 Newbery Medal.','#23392d')+'</div>'
-hub+='<h3>By age</h3><div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px">'
+hub+=AW.replace('<h3','<h2').replace('</h3>','</h2>')
+hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">By age</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px">'
 for i,(name,s,bs) in enumerate(LISTS[:6]):
     st=''.join(f'<div style="width:46px;margin-left:{0 if k==0 else -14}px;transform:rotate({(k-1)*6}deg)">{ccov(BY[b["title"].lower()],"46px")}</div>' for k,b in enumerate([b for b in bs if b.get('cover')][:3]))
-    m=re.search(r'\(([^)]*)\)',name);lab='Ages '+m.group(1).replace('-',' to ') if m else name
-    hub+=f'<a href="{HUB}{s}/" style="{CARD};background:{AGEC[i]}"><div style="display:flex;justify-content:center;height:80px;align-items:flex-end">{st}</div><p style="margin:8px 0 0;text-align:center;font-weight:700;font-size:.9em">{lab}</p><p style="margin:0;text-align:center;font-size:.78em">{E(re.sub(r"\s*\(.*?\)","",name))}</p></a>'
+    m=re.search(r'(\d+)\s*-\s*(\d+)',name);lab=f'Ages {m.group(1)} to {m.group(2)}' if m else name
+    kind=re.sub(r'\s*(for|to read aloud)?\s*(babies|\d+-\d+ year olds|\(\d+-\d+\)|\d+-\d+)\s*','',name).strip() or name
+    hub+=f'<a href="{HUB}{s}/" style="{CARD};background:{AGEC[i]}"><div style="display:flex;justify-content:center;height:80px;align-items:flex-end">{st}</div><p style="margin:8px 0 0;text-align:center;font-weight:700">{lab}</p><p style="margin:0;text-align:center;font-size:.82em">{E(kind)}</p></a>'
 hub+='</div>'
 hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Genre</p><p>'+''.join(f'<a href="{HUB}{sl(g)}/" style="{CHIP};background:{GC[i]}">{g}</a>' for i,g in enumerate(GEN))+'</p>'
 hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Occasion</p><p>'+''.join(f'<a href="{HUB}{"before-the-film" if o=="Before the film" else sl(o)}/" style="{CHIP};background:#1f2f4d;color:#fff">{o}</a>' for o in OCC)+'</p>'
@@ -86,11 +89,9 @@ strip=lambda bs:'<div style="display:flex;gap:8px;margin-top:10px">'+''.join(f'<
 pr=R['pairings'][:2]
 hub+='<div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 24px">'
 hub+=f'<a href="{HUB}before-the-film/" style="{PAN};background:#fff3dc"><b style="font-size:1.2em">Read it before the film</b>{strip(FILM[:3])}</a>'
-hub+=f'<a href="{PICK}" style="{PAN};background:#e7f5ea"><b style="font-size:1.2em">If they loved this, try that</b><div style="display:flex;gap:6px;align-items:center;margin-top:10px">'+'<span>→</span>'.join(f'<div style="width:48px">{ccov(BY[p[k].lower()],"48px")}</div>' for p in pr for k in ('x','y'))+'</div></a>'
-hub+=f'<a href="#read-aloud" style="{PAN};background:#eaf1ff"><b style="font-size:1.2em">Read-aloud diary</b>{strip([BY[t.lower()] for t in ["The Lion, the Witch and the Wardrobe"] if t.lower() in BY])}</a></div>'
-hub+='<h3>If they loved…</h3><p>'+''.join(f'<a href="{HUB}books-like-{sl(p["x"])}/" style="{CHIP};border:1px solid #d9d4cb;background:#fff">{E(p["x"])}</a>' for p in R['pairings'])+'</p>'+CTA()
-hub+=AW
-hub+='<h3>Our shelf</h3>'
+hub+=f'<a href="{PICK}" style="{PAN};background:#e7f5ea"><b style="font-size:1.2em">If they loved this, try that</b><div style="display:flex;gap:6px;align-items:center;margin-top:10px">'+'<span>→</span>'.join(f'<div style="width:48px">{ccov(BY[p[k].lower()],"48px")}</div>' for p in pr for k in ('x','y'))+'</div></a></div>'
+hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">If they loved…</h2><p>'+''.join(f'<a href="{HUB}books-like-{sl(p["x"])}/" style="{CHIP};border:1px solid #d9d4cb;background:#fff">{E(p["x"])}</a>' for p in R['pairings'])+'</p>'+CTA()
+hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Our shelf</h2>'
 for a,lab,col in AGES:
     bs=[b for b in B if b[2]==a]
     if not bs:continue
@@ -98,6 +99,6 @@ for a,lab,col in AGES:
     for t,au,ag,gs,os,note,_cv,tg in bs:
         hub+=f'<div id="b-{sl(t)}" style="flex:0 1 150px;background:#f6f2ea;border-radius:10px;padding:10px">'+cov(t,'100%')+f'<b style="display:block;margin-top:8px;line-height:1.25">{t}</b>{("<span style=\"font-size:.85em\" title=\""+", ".join(TL[x] for x in tg)+"\">"+" ".join(TI[x] for x in tg)+"</span><br>") if tg else ""}<span style="font-size:.8em">{html.escape(au)}</span><br><span style="font-size:.72em;font-weight:600;color:#b3261e">{" · ".join(dict.fromkeys(gs+os))}</span><p style="font-size:.85em;line-height:1.4;margin:6px 0 0">{note}</p></div>'
     hub+='</div>'
-hub+='<h3 id="read-aloud">Read-aloud diary</h3><div style="display:flex;gap:16px;align-items:flex-start;background:#f6f2ea;border-radius:10px;padding:14px;margin:0 0 14px"><img src="https://covers.openlibrary.org/b/id/10626869-M.jpg" alt="The Lion, the Witch and the Wardrobe" style="width:56px;height:auto;border-radius:3px;flex:none"><div style="line-height:1.45"><b>The Lion, the Witch and the Wardrobe</b><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">The best part: we\'d happily go back to tea with the faun.</p><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">We talked about: why Edmund lets Lucy down.</p></div></div>'
+hub+=H2.replace('<h2','<h2 id="read-aloud"')+'Read-aloud diary</h2><div style="display:flex;gap:16px;align-items:flex-start;background:#f6f2ea;border-radius:10px;padding:14px;margin:0 0 14px"><img src="https://covers.openlibrary.org/b/id/10626869-M.jpg" alt="The Lion, the Witch and the Wardrobe" style="width:56px;height:auto;border-radius:3px;flex:none"><div style="line-height:1.45"><b>The Lion, the Witch and the Wardrobe</b><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">The best part: we\'d happily go back to tea with the faun.</p><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">We talked about: why Edmund lets Lucy down.</p></div></div>'
 open('../drafts/kids-hub.html','w').write(hub)
 print(len(P),'pages',len(hub))

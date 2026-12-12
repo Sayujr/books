@@ -17,7 +17,7 @@ def card(b,why=''):
     meta=' · '.join(x for x in [E(b['a']),agetxt(b)] if x)
     return f'<div>{ccov(b)}<p style="margin:8px 0 0;font-weight:600;line-height:1.25">{E(b["t"])}</p><p style="margin:2px 0 0;font-size:.8em;color:#6b665f">{meta}</p>'+(f'<p style="margin:4px 0 0;font-size:.85em;line-height:1.4">{E(b["s"])}</p>' if b.get('s') else '')+(f'<p style="margin:4px 0 0;font-size:.78em;font-weight:600;color:#b3261e">{E(b["aw"])}</p>' if b.get('aw') else '')+(f'<p style="margin:4px 0 0;font-size:.78em;font-weight:600;color:#b3261e">{why}</p>' if why else '')+(f'<div style="margin-top:6px">{badges}</div>' if badges else '')+'</div>'
 def grid(bs,why=lambda b:''):return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px;margin:0 0 26px">'+''.join(card(b,why(b)) for b in bs)+'</div>'
-CTA=lambda q='':f'<div style="margin:10px 0 26px;background:#1d1b19;color:#fff;border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:1.2em">Loved one of these? Find what to read next</span><a href="{PICK}{q}" style="background:#ffd28a;color:#1d1b19;border-radius:99px;padding:9px 16px;font-weight:700;text-decoration:none">Open the picker</a></div>'
+CTA=lambda q='':f'<p style="text-align:center;margin:18px 0 28px"><a href="{PICK}{q}" style="display:inline-block;background:#ffd28a;color:#1d1b19;border-radius:99px;padding:12px 26px;font-weight:700;text-decoration:none;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)">Loved one of these? Find the next book →</a></p>'
 BANDS=[('0 to 2',0,2),('3 to 5',3,5),('6 to 8',6,8),('9 to 12',9,12)]
 def crumb(*parts):return '<p style="font-size:.85em;color:#6b665f;margin:0 0 14px"><a href="'+HUB+'" style="color:#6b665f">Children\'s books</a> › '+' › '.join(parts)+'</p>'
 def pill(t,href,on=False):return f'<a href="{href}" style="display:inline-block;padding:6px 12px;margin:0 6px 8px 0;border-radius:99px;font-size:.82em;font-weight:600;text-decoration:none;{"background:#1d1b19;color:#fff" if on else "border:1px solid #d9d4cb;color:#1d1b19"}">{t}</a>'
@@ -73,7 +73,6 @@ hub='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Books of the month</h2><div
 hub+=botm('Chapter book',"The Magician's Nephew",'C. S. Lewis','8 to 12 · Fantasy · Before the film',"How Narnia began. Greta Gerwig's film comes out on 12 February 2027.",'#1f2f4d')
 hub+=botm('Picture book','How the Grinch Stole Christmas!','Dr. Seuss','3 to 5 · Funny · Holidays','The Grinch steals the Whos\' presents and learns that Christmas does not depend on gifts.','#7a2a22')
 hub+=botm('New pick','All the Blues in the Sky','Renée Watson','8 to 12 · Kindness and feelings','Sage, 13, joins a grief group after her best friend dies. It won the 2026 Newbery Medal.','#23392d')+'</div>'
-hub+=AW.replace('<h3','<h2').replace('</h3>','</h2>')
 hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">By age</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px">'
 for i,(name,s,bs) in enumerate(LISTS[:6]):
     st=''.join(f'<div style="width:46px;margin-left:{0 if k==0 else -14}px;transform:rotate({(k-1)*6}deg)">{ccov(BY[b["title"].lower()],"46px")}</div>' for k,b in enumerate([b for b in bs if b.get('cover')][:3]))
@@ -81,6 +80,7 @@ for i,(name,s,bs) in enumerate(LISTS[:6]):
     kind=re.sub(r'\s*(for|to read aloud)?\s*(babies|\d+-\d+ year olds|\(\d+-\d+\)|\d+-\d+)\s*','',name).strip() or name
     hub+=f'<a href="{HUB}{s}/" style="{CARD};background:{AGEC[i]}"><div style="display:flex;justify-content:center;height:80px;align-items:flex-end">{st}</div><p style="margin:8px 0 0;text-align:center;font-weight:700">{lab}</p><p style="margin:0;text-align:center;font-size:.82em">{E(kind)}</p></a>'
 hub+='</div>'
+hub+=AW.replace('<h3','<h2').replace('</h3>','</h2>')
 hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Genre</p><p>'+''.join(f'<a href="{HUB}{sl(g)}/" style="{CHIP};background:{GC[i]}">{g}</a>' for i,g in enumerate(GEN))+'</p>'
 hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Occasion</p><p>'+''.join(f'<a href="{HUB}{"before-the-film" if o=="Before the film" else sl(o)}/" style="{CHIP};background:#1f2f4d;color:#fff">{o}</a>' for o in OCC)+'</p>'
 hub+='<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">More lists</p><p>'+''.join(f'<a href="{HUB}{s}/" style="{CHIP};border:1px solid #d9d4cb;background:#fff">{E(re.sub(r"\s*\(.*?\)","",n))}</a>' for n,s,b in LISTS[6:])+'</p>'
@@ -90,15 +90,16 @@ pr=R['pairings'][:2]
 hub+='<div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 24px">'
 hub+=f'<a href="{HUB}before-the-film/" style="{PAN};background:#fff3dc"><b style="font-size:1.2em">Read it before the film</b>{strip(FILM[:3])}</a>'
 hub+=f'<a href="{PICK}" style="{PAN};background:#e7f5ea"><b style="font-size:1.2em">If they loved this, try that</b><div style="display:flex;gap:6px;align-items:center;margin-top:10px">'+'<span>→</span>'.join(f'<div style="width:48px">{ccov(BY[p[k].lower()],"48px")}</div>' for p in pr for k in ('x','y'))+'</div></a></div>'
-hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">If they loved…</h2><p>'+''.join(f'<a href="{HUB}books-like-{sl(p["x"])}/" style="{CHIP};border:1px solid #d9d4cb;background:#fff">{E(p["x"])}</a>' for p in R['pairings'])+'</p>'+CTA()
+PC=['#ffe8a8','#ffd9c9','#cce3fd','#caecc8','#e4deff','#ffd1e3']
+hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">If they loved…</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 8px">'+''.join(f'<a href="{HUB}books-like-{sl(p["x"])}/" style="display:flex;align-items:center;gap:10px;background:{PC[n%6]};border-radius:16px;padding:10px 12px;text-decoration:none;color:#1d1b19"><div style="width:52px;flex:none">{ccov(BY[p["x"].lower()],"52px")}</div><span style="font-size:1.3em">→</span><div style="width:52px;flex:none">{ccov(BY[p["y"].lower()],"52px")}</div><span style="font-size:.85em;line-height:1.3">Loved <b>{E(p["x"])}</b>? Try <b>{E(p["y"])}</b></span></a>' for n,p in enumerate(R['pairings']))+'</div>'+CTA()
 hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Our shelf</h2>'
 for a,lab,col in AGES:
     bs=[b for b in B if b[2]==a]
     if not bs:continue
-    hub+=f'<h4 id="age-{sl(a)}" style="background:{col};border-radius:10px;padding:8px 12px">{a} · {lab}</h4><div style="display:flex;flex-wrap:wrap;gap:14px;margin:0 0 22px">'
+    hub+=f'<details id="age-{sl(a)}" style="margin:0 0 10px"{" open" if a==AGES[0][0] else ""}><summary style="cursor:pointer;display:inline-block;background:{col};border-radius:99px;padding:8px 16px;font-weight:700;list-style:none">{a} · {lab} ({len(bs)})</summary><div style="display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 18px">'
     for t,au,ag,gs,os,note,_cv,tg in bs:
         hub+=f'<div id="b-{sl(t)}" style="flex:0 1 150px;background:#f6f2ea;border-radius:10px;padding:10px">'+cov(t,'100%')+f'<b style="display:block;margin-top:8px;line-height:1.25">{t}</b>{("<span style=\"font-size:.85em\" title=\""+", ".join(TL[x] for x in tg)+"\">"+" ".join(TI[x] for x in tg)+"</span><br>") if tg else ""}<span style="font-size:.8em">{html.escape(au)}</span><br><span style="font-size:.72em;font-weight:600;color:#b3261e">{" · ".join(dict.fromkeys(gs+os))}</span><p style="font-size:.85em;line-height:1.4;margin:6px 0 0">{note}</p></div>'
-    hub+='</div>'
+    hub+='</div></details>'
 hub+=H2.replace('<h2','<h2 id="read-aloud"')+'Read-aloud diary</h2><div style="display:flex;gap:16px;align-items:flex-start;background:#f6f2ea;border-radius:10px;padding:14px;margin:0 0 14px"><img src="https://covers.openlibrary.org/b/id/10626869-M.jpg" alt="The Lion, the Witch and the Wardrobe" style="width:56px;height:auto;border-radius:3px;flex:none"><div style="line-height:1.45"><b>The Lion, the Witch and the Wardrobe</b><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">The best part: we\'d happily go back to tea with the faun.</p><p style="margin:8px 0;border-left:3px solid #b3261e;padding-left:10px">We talked about: why Edmund lets Lucy down.</p></div></div>'
 open('../drafts/kids-hub.html','w').write(hub)
 print(len(P),'pages',len(hub))

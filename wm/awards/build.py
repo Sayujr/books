@@ -47,13 +47,13 @@ P='<a href="#%s" style="display:inline-block;padding:7px 14px;margin:4px;border:
 PA=P.replace('border:1px solid #e9c46a;','background:#e9c46a;').replace('color:#e9c46a','color:#1d1b19')
 COLS=[c for c in ['2026','2025','2024','2023','2022'] if any(k[0]==c for k in W)]+['All time']
 aid=lambda c:'mine-'+sl(c)
-h='<h2 id="mine">Top Picks: Special Awards</h2><p style="color:#6b665f;margin:0 0 12px">My top picks of each year by category, plus all time.</p>'
+h='<h2 id="mine">Top Picks: Special Awards</h2>'
 h+='<div style="background:#1d1b19;border-radius:14px;padding:12px 10px;margin:0 0 20px;text-align:center">'+''.join((PA if i==0 else P)%(aid(c),c) for i,c in enumerate(COLS))+P%('y2026','Mirage Awards')+P%('covers','Covers')+'</div>'
 for c in COLS:
   ts=[tile(cat,x) for cat in CATS for x in W.get((c,cat),[])]
   if ts: h+=f'<h3 id="{aid(c)}" style="margin:22px 0 10px">{E(c)}</h3>'+ROW+''.join(ts)+'</div>'
 ind=[x for x in L['awards-industry-2026']['items'] if x.get('title') and x.get('quote')]
-h+='<h2 id="y2026" style="margin-top:34px">The 2026 Mirage Awards</h2><p style="color:#6b665f;margin:0 0 12px">Industry awards, given every year and decided by reader votes and my own judgment. Voting is open at the top of this page.</p>'+ROW+''.join(tile(x['award'],x) for x in ind)+'</div>'
+h+='<h2 id="y2026" style="margin-top:34px">The 2026 Mirage Awards</h2>'+ROW+''.join(tile(x['award'],x) for x in ind)+'</div>'
 h+='<div style="margin-top:28px">'+open('../drafts/covers-section.html').read()+'</div>'
 h+='<p style="margin:24px 0 0">Which book would you give an award to this year, and for what? Tell me in the comments.</p>'
 open('../drafts/my-awards.html','w').write(h)

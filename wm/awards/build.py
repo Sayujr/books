@@ -56,7 +56,7 @@ if hx:
   hero=(f'<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:linear-gradient(120deg,#1d1b19,#2f2a24);color:#fff;border-radius:22px;padding:30px;margin:0 0 30px">'
    f'<img src="{E(cover(hx))}" alt="{E(hx["title"])}" style="width:200px;height:300px;object-fit:cover;border-radius:8px;box-shadow:0 24px 40px -18px rgba(0,0,0,.8)"/>'
    f'<div style="flex:1;min-width:260px"><p style="margin:0 0 8px;font-size:.8em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffd28a">2025 Special Awards · Top of the pile</p><p style="margin:0;font-size:2.6em;line-height:1.05;font-weight:600">{E(hx["title"])}</p><p style="margin:8px 0 18px;font-size:1.1em;color:#e9e4da">{E(hx.get("author") or "")}</p>'
-   f'<div style="display:flex;gap:12px;flex-wrap:wrap">{strip}</div><p style="margin:16px 0 0"><a href="#y2025" style="color:#ffd28a;font-weight:700;text-decoration:none">All {len(wins)} awards for 2025 →</a></p></div></div>')
+   f'<div style="display:flex;gap:12px;flex-wrap:wrap">{strip}</div><p style="margin:16px 0 0"><a href="#mine-2025" style="color:#ffd28a;font-weight:700;text-decoration:none">All {len(wins)} awards for 2025 →</a></p></div></div>')
 h=hero+'<h2 id="mine">Top Picks: Special Awards</h2>'
 h+='<div style="background:#1d1b19;border-radius:14px;padding:12px 10px;margin:0 0 20px;text-align:center">'+''.join((PA if i==0 else P)%(aid(c),c) for i,c in enumerate(COLS))+P%('y2026','Mirage Awards')+P%('covers','Covers')+'</div>'
 for c in COLS:

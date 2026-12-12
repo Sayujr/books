@@ -31,7 +31,7 @@ select{border:1px solid #d9d4cb;border-radius:12px;padding:12px;font:inherit;bac
 
 /* fun kids theme */
 body{background:linear-gradient(180deg,#fff6d8 0,#ffe9f1 45%,#e6f4ff 100%) fixed;font-family:Nunito,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffd28a 2px,transparent 2.5px),radial-gradient(#ffb3c7 2px,transparent 2.5px),radial-gradient(#9fd4ff 2px,transparent 2.5px);background-size:120px 120px,170px 170px,210px 210px;background-position:0 0,40px 60px,90px 20px;opacity:.6;z-index:-1}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffc04d 4px,transparent 4.5px),radial-gradient(#ff8fb0 4px,transparent 4.5px),radial-gradient(#6fbfff 4px,transparent 4.5px);background-size:90px 90px,130px 130px,160px 160px;background-position:0 0,40px 60px,90px 20px;opacity:1;z-index:-1}
 .top b{font:700 24px Fredoka,sans-serif}
 h1{font:700 52px/1.05 Fredoka,sans-serif;color:#2b2160;margin:26px 0 16px}
 h2{font:700 30px Fredoka,sans-serif;color:#2b2160}
@@ -55,7 +55,7 @@ h2{font:700 30px Fredoka,sans-serif;color:#2b2160}
 .pair{display:block;padding:18px;text-align:center}
 .pc{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
 .pair .pc img,.pair .pc .cv{width:110px!important;border-radius:10px;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
-.pair .ar{font:700 40px Fredoka,sans-serif!important;color:#2b2160}
+.pair .ar{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:14px;background:#e2457a;color:#fff!important;font:700 34px Fredoka,sans-serif!important;border:3px solid #2b2160;box-shadow:0 3px 0 #2b2160;transform:rotate(-8deg)}
 .pl{font:700 12px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6a5acd;margin-top:6px}
 .px{font:700 22px/1.15 Fredoka,sans-serif;color:#2b2160}
 .py{font:700 22px/1.15 Fredoka,sans-serif;color:#e2457a}
@@ -89,7 +89,7 @@ function render(){
 }
 function by(t){return D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())}
 function drawPairs(){const r=$('#age').value;const ps=D.pairs.filter(p=>!r||(p.age&&fits({age:p.age},r)));
- $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}"><div class="pc">${cov(by(p.x))}<span class="ar">→</span>${cov(by(p.y))}</div><div class="pl">Loved</div><div class="px">${esc(p.x)}</div><div class="pl">Try</div><div class="py">${esc(p.y)}</div>${p.age?`<div class="pm">Ages ${p.age[0]} to ${p.age[1]}</div>`:''}<div class="pgo">See more like this →</div></div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}
+ $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}"><div class="pc">${cov(by(p.x))}<span class="ar" title="Try this instead">⇄</span>${cov(by(p.y))}</div><div class="pl">Loved</div><div class="px">${esc(p.x)}</div><div class="pl">Try</div><div class="py">${esc(p.y)}</div>${p.age?`<div class="pm">Ages ${p.age[0]} to ${p.age[1]}</div>`:''}<div class="pgo">See more like this →</div></div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}
 function ageChips(){const v=$('#age').value;$('#ages').innerHTML=[['','Any age'],['0-2','0 to 2'],['3-5','3 to 5'],['6-8','6 to 8'],['9-12','9 to 12']].map(([k,l])=>`<span class="chip${v===k?' on':''}" data-g="${k}">${l}</span>`).join('')}
 function chips(){$('#aps').innerHTML=AP.map(a=>`<span class="chip${sel.has(a)?' on':''}" data-a="${a}">${a}</span>`).join('')}
 function pick(t){cur=D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())||null;if(cur){sel=new Set(cur.ap);$('#q').value=cur.t;history.replaceState(null,'','?book='+encodeURIComponent(cur.t))}chips();render()}

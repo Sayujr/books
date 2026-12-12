@@ -47,13 +47,23 @@ P='<a href="#%s" style="display:inline-block;padding:7px 14px;margin:4px;border:
 PA=P.replace('border:1px solid #e9c46a;','background:#e9c46a;').replace('color:#e9c46a','color:#1d1b19')
 COLS=[c for c in ['2026','2025','2024','2023','2022'] if any(k[0]==c for k in W)]+['All time']
 aid=lambda c:'mine-'+sl(c)
-h='<h2 id="mine">Top Picks: Special Awards</h2>'
+hx=W.get(('2025','Top of the pile'),[None])[0]
+hero=''
+if hx:
+  wins=[c for (y,c),v in W.items() if y=='2025']
+  others=[(c,W[('2025',c)][0]) for c in CATS if ('2025',c) in W and c!='Top of the pile'][:6]
+  strip=''.join(f'<div style="width:86px;text-align:center"><img src="{E(cover(x))}" alt="{E(x["title"])}" style="width:86px;height:129px;object-fit:cover;border-radius:5px;display:block;box-shadow:0 8px 14px -8px rgba(0,0,0,.6)"/><p style="margin:6px 0 0;font-size:11px;line-height:1.25;color:#e9e4da">{E(c)}</p></div>' for c,x in others)
+  hero=(f'<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:linear-gradient(120deg,#1d1b19,#2f2a24);color:#fff;border-radius:22px;padding:30px;margin:0 0 30px">'
+   f'<img src="{E(cover(hx))}" alt="{E(hx["title"])}" style="width:200px;height:300px;object-fit:cover;border-radius:8px;box-shadow:0 24px 40px -18px rgba(0,0,0,.8)"/>'
+   f'<div style="flex:1;min-width:260px"><p style="margin:0 0 8px;font-size:.8em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffd28a">2025 Special Awards · Top of the pile</p><p style="margin:0;font-size:2.6em;line-height:1.05;font-weight:600">{E(hx["title"])}</p><p style="margin:8px 0 18px;font-size:1.1em;color:#e9e4da">{E(hx.get("author") or "")}</p>'
+   f'<div style="display:flex;gap:12px;flex-wrap:wrap">{strip}</div><p style="margin:16px 0 0"><a href="#y2025" style="color:#ffd28a;font-weight:700;text-decoration:none">All {len(wins)} awards for 2025 →</a></p></div></div>')
+h=hero+'<h2 id="mine">Top Picks: Special Awards</h2>'
 h+='<div style="background:#1d1b19;border-radius:14px;padding:12px 10px;margin:0 0 20px;text-align:center">'+''.join((PA if i==0 else P)%(aid(c),c) for i,c in enumerate(COLS))+P%('y2026','Mirage Awards')+P%('covers','Covers')+'</div>'
 for c in COLS:
   ts=[tile(cat,x) for cat in CATS for x in W.get((c,cat),[])]
   if ts: h+=f'<h3 id="{aid(c)}" style="margin:22px 0 10px">{E(c)}</h3>'+ROW+''.join(ts)+'</div>'
 ind=[x for x in L['awards-industry-2026']['items'] if x.get('title') and x.get('quote')]
-h+='<h2 id="y2026" style="margin-top:34px">The 2026 Mirage Awards</h2>'+ROW+''.join(tile(x['award'],x) for x in ind)+'</div>'
+h+='<h2 id="y2026" style="margin-top:34px">The 2026 Mirage Awards</h2>'+'<p style="margin:0 0 12px"><a href="https://wanderingmirages.wordpress.com/my-awards/vote/" style="display:inline-block;background:#ffd28a;color:#1d1b19;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.9em;text-decoration:none">Vote in the 2026 Mirage Awards →</a></p>'+ROW+''.join(tile(x['award'],x) for x in ind)+'</div>'
 h+='<div style="margin-top:28px">'+open('../drafts/covers-section.html').read()+'</div>'
 h+='<p style="margin:24px 0 0">Which book would you give an award to this year, and for what? Tell me in the comments.</p>'
 open('../drafts/my-awards.html','w').write(h)

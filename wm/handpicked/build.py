@@ -13,13 +13,13 @@ PAL=['#ffe8a8','#ffd9c9','#cce3fd','#caecc8','#e4deff','#ffd1e3','#f6e3c6','#bfe
 OVR=json.load(open('picks.json')) if __import__('os').path.exists('picks.json') else {}
 used=set();built={};T={t['slug']:t for t in HP['topics']}
 for slug in ['sci-fi','books-about-books','india','economics','history-civilizations','translated','philosophy','classics']:
-  t=T[slug];pick=[];auth=set()
+  t=T[slug];pick=[];auth=set();pre=set()
   books=sorted(t['books'],key=lambda b:(-b[3],-b[5],b[0]))
   if slug in OVR:books=[b for g in OVR[slug] for b in t['books'] if b[4]==g]+books
   for b in books:
     a=b[1].split(',')[0].strip()
-    if b[0] in used or a in auth:continue
-    used.add(b[0]);auth.add(a);pick.append(b)
+    if b[0] in used or a in auth or b[0][:16] in pre:continue
+    used.add(b[0]);auth.add(a);pre.add(b[0][:16]);pick.append(b)
     if len(pick)==5:break
   built[slug]=pick
 pages=[];cards=''

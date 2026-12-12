@@ -59,7 +59,8 @@ h+='<p style="margin:24px 0 0">Which book would you give an award to this year, 
 open('../drafts/my-awards.html','w').write(h)
 KC=['Best read-aloud','Best picture book','Best chapter book','Most requested again','Best bedtime book','Made us laugh most','Best new book','Best book to screen']
 k=[x for c in KC for x in L['awards-kids-2026']['items'] if x.get('title') and x['award']==c]
-open('../drafts/kids-awards-section.html','w').write('<h3 id="awards">Children\'s Special Awards 2026</h3>'+ROW+''.join(tile(x['award'],x) for x in k)+'</div>')
+ka=[x for c in KC for x in L['awards-kids-alltime']['items'] if x.get('title') and x['award']==c]
+open('../drafts/kids-awards-section.html','w').write('<h3 id="awards">Children\'s Special Awards 2026</h3>'+ROW+''.join(tile(x['award'],x) for x in k)+'</div><h3 id="awards-all-time" style="margin-top:22px">Children\'s Special Awards: all time</h3>'+ROW+''.join(tile(x['award'],x) for x in ka)+'</div>')
 print(len(h),{c:sum(1 for k in W if k[0]==c) for c in COLS})
 SP={c:[{'cat':cat,'title':x['title'],'author':x.get('author',''),'cover':cover(x)} for cat in CATS for x in W.get((c,cat),[])] for c in COLS}
 json.dump(SP,open('../../special.json','w'),ensure_ascii=False)

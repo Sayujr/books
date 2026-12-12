@@ -894,5 +894,61 @@
     "cover": "https://covers.openlibrary.org/b/id/14841341-M.jpg"
    }
   ]
+ },
+ {
+  "id": "awards-kids-alltime",
+  "name": "Children's Special Awards: all time",
+  "kind": "awards",
+  "items": [
+   {
+    "award": "Best read-aloud",
+    "title": "The Lion, the Witch and the Wardrobe",
+    "author": "C. S. Lewis",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/10626869-M.jpg"
+   },
+   {
+    "award": "Best picture book",
+    "title": "Where the Wild Things Are",
+    "author": "Maurice Sendak",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/12720683-M.jpg"
+   },
+   {
+    "award": "Best chapter book",
+    "title": "The Lion, the Witch and the Wardrobe",
+    "author": "C. S. Lewis",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/10626869-M.jpg"
+   },
+   {
+    "award": "Most requested again",
+    "title": "Frozen Storybook Collection",
+    "author": "Disney",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/8443787-M.jpg"
+   },
+   {
+    "award": "Best bedtime book",
+    "title": "Goodnight Moon",
+    "author": "Margaret Wise Brown",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/35556-M.jpg"
+   },
+   {
+    "award": "Made us laugh most",
+    "title": "The Gruffalo",
+    "author": "Julia Donaldson",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/8561698-M.jpg"
+   },
+   {
+    "award": "Best book to screen",
+    "title": "The Wild Robot",
+    "author": "Peter Brown",
+    "quote": "",
+    "cover": "https://covers.openlibrary.org/b/id/7443301-M.jpg"
+   }
+  ]
  }
 ]

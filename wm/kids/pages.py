@@ -32,7 +32,8 @@ def by_band(bs):
     rest=[b for b in bs if b['t'] not in seen]
     if rest:out+='<h3>All ages</h3>'+grid(rest)
     return out
-KBOX=f'<p style="text-align:right;margin:0 0 12px"><a href="{PICK}" style="display:inline-block;background:#1d1b19;color:#fff;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:700">Loved a book? <span style="display:inline-block;margin-left:8px;background:#caecc8;color:#1d1b19;border-radius:99px;padding:5px 12px;font-size:.9em">Find their next one →</span></a></p>'
+_fan=''.join(f'<span style="display:inline-block;width:34px;margin-left:{0 if k==0 else -10}px;transform:rotate({(k-1)*10}deg);vertical-align:middle">{ccov(BY[t.lower()],"34px")}</span>' for k,t in enumerate(["The Gruffalo","The Wild Robot","Charlotte's Web"]) if t.lower() in BY)
+KBOX=f'<p style="text-align:right;margin:0 0 12px"><a href="{PICK}" style="display:inline-flex;align-items:center;gap:12px;background:linear-gradient(120deg,#ffe8a8,#ffc9de 50%,#bfe3ff);color:#1d1b19;border-radius:22px;padding:10px 16px;text-decoration:none;font-weight:700;box-shadow:0 8px 18px -10px rgba(0,0,0,.35)"><span>{_fan}</span><span style="font-size:1.05em">Loved a book?</span><span style="background:#1d1b19;color:#ffd28a;border-radius:99px;padding:7px 14px;font-size:.9em">Find their next one →</span></a></p>'
 P=[]
 def page(slug,title,desc,body):P.append(dict(slug=slug,title=title,desc=desc[:155],html=KBOX+body))
 # genre and occasion pages

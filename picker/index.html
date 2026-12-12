@@ -18,6 +18,9 @@ h1{font:500 44px/1.1 Newsreader,serif;margin:26px 0 14px}h2{font:500 28px Newsre
 .cv{width:74px;flex:none;aspect-ratio:2/3;object-fit:cover;border-radius:5px;box-shadow:0 6px 12px -6px rgba(0,0,0,.45)}
 .t{font:500 20px/1.2 Newsreader,serif}.m{font-size:12px;color:#6b665f;margin:3px 0 6px}
 .st{color:#b3261e;letter-spacing:2px;font-size:13px}.why{font-size:12px;font-weight:600;color:#6b665f;margin-top:6px}
+
+.buy{display:inline-block;margin:7px 0 0 8px;font-size:12px;font-weight:700;color:#1d1b19;background:#ffd28a;border-radius:99px;padding:3px 10px;cursor:pointer}
+.disc{font-size:12px;color:#8a8276;margin-top:28px}
 .rv{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:#b3261e}
 </style></head><body><div class="w">
 <div class="top"><a href="https://wanderingmirages.wordpress.com/"><b>Wandering Mirages</b></a><span><a href="/">My books</a> · <a href="/#all">My reading life</a> · <a href="/kids/">Children's book picker</a></span></div>
@@ -25,15 +28,16 @@ h1{font:500 44px/1.1 Newsreader,serif;margin:26px 0 14px}h2{font:500 28px Newsre
 <input id="q" list="titles" placeholder="Type a book you loved" autocomplete="off"><datalist id="titles"></datalist>
 <div class="lab">Or start from a shelf</div><div id="sh"></div>
 <div id="out"></div>
+<p class="disc">Buy links go to Bookshop.org, which supports independent bookshops. I earn a small commission on purchases.</p>
 </div>
 <script>
-let D,M,cur=null,shelf=null;const $=s=>document.querySelector(s);
+let D,M,I={},cur=null,shelf=null;const $=s=>document.querySelector(s);
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cov=b=>b[4]?`https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/${b[4]}._SY180_.jpg`:'';
 const gid=b=>b[4]?b[4].split('/').pop():'';
 const SKIP=/^(to-be-reviewed-soon|single-quote-reviews|yearly-top-picks|sb-|better-read-again|never|on-a-break|kindle|audio|owned|library|abandoned|dnf)/;
 function card(b,why){const r=M[gid(b)];const url=r?r[1]:'https://www.goodreads.com/book/show/'+gid(b);
- return `<a class="card" href="${url}" target="_blank" rel="noopener"><img class="cv" src="${cov(b)}" alt="${esc(b[0])}" loading="lazy"><div><div class="t">${esc(b[0])}</div><div class="m">${esc(b[1])}</div><div class="st">${'★'.repeat(b[2])}${'☆'.repeat(5-b[2])}</div>${b[5]>1?`<div class="why">Read ${b[5]} times</div>`:''}${why?`<div class="why">${why}</div>`:''}${r?'<span class="rv">Read my review →</span>':''}</div></a>`}
+ return `<a class="card" href="${url}" target="_blank" rel="noopener"><img class="cv" src="${cov(b)}" alt="${esc(b[0])}" loading="lazy"><div><div class="t">${esc(b[0])}</div><div class="m">${esc(b[1])}</div><div class="st">${'★'.repeat(b[2])}${'☆'.repeat(5-b[2])}</div>${b[5]>1?`<div class="why">Read ${b[5]} times</div>`:''}${why?`<div class="why">${why}</div>`:''}${r?'<span class="rv">Read my review →</span>':''}${I['gr:'+gid(b)]?`<span class="buy" data-u="https://bookshop.org/a/133102/${I['gr:'+gid(b)]}">Buy at Bookshop.org</span>`:''}</div></a>`}
 function render(){
  let pool=D.books.filter(b=>b[2]>=4&&b!==cur&&b[4]);let rows;
  if(cur){const cs=new Set(cur[6].filter(i=>!SKIP.test(D.shelves[i])));
@@ -43,7 +47,7 @@ function render(){
   $('#out').innerHTML=`<h2>Best of ${esc(D.shelves[shelf])}</h2><div class="res">${rows.map(b=>card(b,'')).join('')}</div>`}
  else $('#out').innerHTML='';
 }
-Promise.all([fetch('/all-books.json').then(r=>r.json()),fetch('/reviews-map.json').then(r=>r.json())]).then(([d,m])=>{D=d;M=m;
+Promise.all([fetch('/all-books.json').then(r=>r.json()),fetch('/reviews-map.json').then(r=>r.json()),fetch('/isbn.json').then(r=>r.json())]).then(([d,m,i])=>{D=d;M=m;I=i;
  const seen=new Set();$('#titles').innerHTML=D.books.filter(b=>b[2]>=3&&!seen.has(b[0])&&seen.add(b[0])).map(b=>`<option value="${esc(b[0])}">${esc(b[1])}</option>`).join('');
  const cnt=D.shelves.map((s,i)=>[s,i,D.books.filter(b=>b[6].includes(i)&&b[2]>=4).length]).filter(x=>!SKIP.test(x[0])&&x[2]>=8).sort((a,b)=>b[2]-a[2]);
  $('#sh').innerHTML=cnt.map(([s,i])=>`<span class="chip" data-i="${i}">${s.replace(/-/g,' ')}</span>`).join('');
@@ -51,5 +55,6 @@ Promise.all([fetch('/all-books.json').then(r=>r.json()),fetch('/reviews-map.json
 });
 function pick(t){cur=D.books.find(b=>b[0].toLowerCase()===t.toLowerCase())||null;shelf=null;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));if(cur)history.replaceState(null,'','?book='+encodeURIComponent(cur[0]));render()}
 $('#q').addEventListener('change',e=>pick(e.target.value));
+document.addEventListener('click',e=>{const b=e.target.closest('.buy');if(b){e.preventDefault();window.open(b.dataset.u,'_blank','noopener')}});
 $('#sh').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;cur=null;$('#q').value='';shelf=+i;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e.target));render()});
 </script></body></html>

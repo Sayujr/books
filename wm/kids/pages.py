@@ -90,8 +90,7 @@ PAN='flex:1 1 260px;border-radius:14px;padding:14px;text-decoration:none;color:#
 strip=lambda bs:'<div style="display:flex;gap:8px;margin-top:10px">'+''.join(f'<div style="width:64px">{ccov(b,"64px")}</div>' for b in bs)+'</div>'
 pr=R['pairings'][:2]
 hub+='<div style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 24px">'
-hub+=f'<a href="{HUB}before-the-film/" style="{PAN};background:#fff3dc"><b style="font-size:1.2em">Read it before the film</b>{strip(FILM[:3])}</a>'
-hub+=f'<a href="{PICK}" style="{PAN};background:#e7f5ea"><b style="font-size:1.2em">If they loved this, try that</b><div style="display:flex;gap:6px;align-items:center;margin-top:10px">'+'<span>→</span>'.join(f'<div style="width:48px">{ccov(BY[p[k].lower()],"48px")}</div>' for p in pr for k in ('x','y'))+'</div></a></div>'
+hub+=f'<a href="{HUB}before-the-film/" style="{PAN};background:#fff3dc"><b style="font-size:1.2em">Read it before the film</b>{strip(FILM[:10])}</a></div>'
 PC=['#ffe8a8','#ffd9c9','#cce3fd','#caecc8','#e4deff','#ffd1e3']
 hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">If they loved…</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:0 0 8px">'+''.join(f'<a href="{HUB}books-like-{sl(p["x"])}/" style="display:block;background:{PC[n%6]};border-radius:16px;padding:14px;text-decoration:none;color:#1d1b19"><div style="display:flex;align-items:center;justify-content:center;gap:10px"><div style="width:64px;flex:none">{ccov(BY[p["x"].lower()],"64px")}</div><span style="font-size:1.4em">→</span><div style="width:64px;flex:none">{ccov(BY[p["y"].lower()],"64px")}</div></div><p style="margin:10px 0 0;font-size:.85em;line-height:1.35;text-align:center">Loved <b>{E(p["x"])}</b>?<br>Try <b>{E(p["y"])}</b></p></a>' for n,p in enumerate(R['pairings']))+'</div>'+CTA()
 hub+='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Our shelf</h2>'

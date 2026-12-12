@@ -60,8 +60,8 @@ def tile(cat,x,w=196,mode='special',yr=''):
   seal=f'<div style="position:absolute;right:-12px;top:-12px;width:50px;height:50px;border-radius:50%;background:#f2c14e;box-shadow:inset 0 0 0 3px #fff8,0 4px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;text-align:center;font:800 7.5px/1.15 sans-serif;letter-spacing:.05em;color:#1d1b19">★<br>WINNER</div>'
   im=f'<div style="position:relative;width:118px;margin:8px auto 0"><img src="{E(c)}" alt="{E(x["title"])}" style="width:118px;height:177px;object-fit:cover;border-radius:3px;display:block;box-shadow:0 8px 14px -8px rgba(0,0,0,.55)"/></div>' if c else ''
   q=f'<p style="margin:6px 0 0;font-size:11px;line-height:1.35;color:{sub};font-style:italic">{E(x["quote"])}</p>' if x.get('quote') else ''
-  head=(f'<div title="{E(DEF.get(cat,str()))}" style="position:relative;width:180px;height:103px;margin:0 auto">{wreath(lc)}'
-   f'<div style="position:absolute;inset:12px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center">'
+  head=(f'<div title="{E(DEF.get(cat,str()))}" style="position:relative;width:180px;height:103px;margin:0 auto"><img src="https://cdn.jsdelivr.net/gh/Sayujr/books@{SHA}/wm/awards/img/{'laurel-gold' if dark else 'laurel-copper'}.svg" alt="" style="position:absolute;left:-2px;top:0;width:184px;height:105px"/>'
+   f'<div style="position:absolute;top:12px;left:36px;right:36px;bottom:12px;display:flex;flex-direction:column;align-items:center;justify-content:center">'
    f'<div style="font-size:7.5px;font-weight:800;letter-spacing:.13em;color:{lc}">{E(tag)}</div>'
    f'<div style="font-family:Georgia,\'Newsreader\',serif;font-weight:700;font-size:{15 if len(cat)<18 else 13}px;line-height:1.08;margin-top:4px">{E(cat)}</div></div></div>')
   return (f'<div style="width:{w}px;background:{bg};border:1px solid {bd};border-radius:12px;padding:12px 8px 14px;box-sizing:border-box;text-align:center;color:{fg}">'

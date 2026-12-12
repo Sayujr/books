@@ -42,10 +42,17 @@ for g in GEN:
     bs=list({b['t']:b for b in bs}.values())
     others=''.join(pill(x,HUB+sl(x)+'/',x==g) for x in GEN)
     page(sl(g),f"{g} books for kids",f"Children's {g.lower()} books by age, from picture books to middle grade, with a line on each.",crumb('Genre',g)+f'<p style="margin:0 0 6px;font-size:.75em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8276">Other genres</p><p>{others}</p>'+by_band(bs)+CTA())
-FILM=[BY[b['title'].lower()] for b in R['before_the_film']]
+def ages(v):
+    n=[int(z) for z in re.findall(r'\d+',v or '')]
+    return [n[0],n[-1]] if n else None
+_OLDF={b['title'].lower()[:20]:b.get('cover') for b in R['before_the_film']}
+FILM=[]
+for x in json.load(open('/Users/sayuj/projects/wanderingmirages/research/kids-films-2027.json'))['items']:
+    c=x.get('cover') or next((v for k,v in _OLDF.items() if k and x['title'].lower().startswith(k[:12])),'') or ''
+    FILM.append(dict(t=x['title'],a=x.get('author',''),age=ages(x.get('age','')),ap=[],s=x.get('summary',''),c=c,film=(x.get('platform','')+', '+x.get('date','')).strip(', '),conf=x['date_confidence']))
 for o in OCC:
     if o=='Before the film':
-        body=crumb('Occasion',o)+'<p>Books coming to cinemas and streaming soon, so children can read them first.</p>'+grid(FILM,lambda b:E(b.get('film','')))+CTA();page('before-the-film','Read it before the film: children\'s books coming to the screen','Children\'s books with films and series on the way, with dates, so kids can read them first.',body);continue
+        body=crumb('Occasion',o)+'<h2>Coming with a date</h2>'+grid([b for b in FILM if b['conf']!='announced, no date'],lambda b:E(b.get('film','')))+'<h2>Announced, no date yet</h2>'+grid([b for b in FILM if b['conf']=='announced, no date'],lambda b:E(b.get('film','')))+CTA();page('before-the-film','Read it before the film: children\'s books coming to the screen','Children\'s books with films and series on the way, with dates, so kids can read them first.',body);continue
     bs=[BY[x['t'].lower()] for x in CAT if o in x.get('o',[])]+[b for b in CAT if set(b['ap'])&set(O2A.get(o,[])) and o not in b.get('o',[])]
     bs=list({b['t']:b for b in bs}.values())
     others=''.join(pill(x,HUB+sl(x)+'/' if x!='Before the film' else HUB+'before-the-film/',x==o) for x in OCC)

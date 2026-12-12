@@ -51,7 +51,7 @@ hx=W.get(('2025','Top of the pile'),[None])[0]
 hero=''
 if hx:
   wins=[c for (y,c),v in W.items() if y=='2025']
-  others=[(c,W[('2025',c)][0]) for c in CATS if ('2025',c) in W and c!='Top of the pile'][:6]
+  others=[(c,W[('2025',c)][0]) for c in CATS if ('2025',c) in W and c!='Top of the pile' and W[('2025',c)][0]['title']!=hx['title']][:6]
   strip=''.join(f'<div style="width:86px;text-align:center"><img src="{E(cover(x))}" alt="{E(x["title"])}" style="width:86px;height:129px;object-fit:cover;border-radius:5px;display:block;box-shadow:0 8px 14px -8px rgba(0,0,0,.6)"/><p style="margin:6px 0 0;font-size:11px;line-height:1.25;color:#e9e4da">{E(c)}</p></div>' for c,x in others)
   hero=(f'<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;background:linear-gradient(120deg,#1d1b19,#2f2a24);color:#fff;border-radius:22px;padding:30px;margin:0 0 30px">'
    f'<img src="{E(cover(hx))}" alt="{E(hx["title"])}" style="width:200px;height:300px;object-fit:cover;border-radius:8px;box-shadow:0 24px 40px -18px rgba(0,0,0,.8)"/>'

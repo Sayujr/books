@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>If they loved this, try that: a children's book picker | Wandering Mirages</title>
 <meta name="description" content="Pick a book your child loved, their age and what they liked about it, and get children's books to read next, with the reason for each match.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#fffdf8;font-family:Inter,sans-serif;color:#1d1b19}
 .w{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
@@ -28,9 +28,31 @@ select{border:1px solid #d9d4cb;border-radius:12px;padding:12px;font:inherit;bac
 .buy{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#1d1b19;background:#ffd28a;border-radius:99px;padding:3px 10px;text-decoration:none}
 .disc{font-size:12px;color:#8a8276;margin-top:28px}
 .pair.on{outline:3px solid #1d1b19}.pm{font-size:11px;color:#6b665f;display:block;margin-top:2px}
+
+/* fun kids theme */
+body{background:linear-gradient(180deg,#fff6d8 0,#ffe9f1 45%,#e6f4ff 100%) fixed;font-family:Nunito,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffd28a 2px,transparent 2.5px),radial-gradient(#ffb3c7 2px,transparent 2.5px),radial-gradient(#9fd4ff 2px,transparent 2.5px);background-size:120px 120px,170px 170px,210px 210px;background-position:0 0,40px 60px,90px 20px;opacity:.6;z-index:-1}
+.top b{font:700 24px Fredoka,sans-serif}
+h1{font:700 52px/1.05 Fredoka,sans-serif;color:#2b2160;margin:26px 0 16px}
+h2{font:700 30px Fredoka,sans-serif;color:#2b2160}
+.lab{color:#6a5acd}
+.chip{font-family:Fredoka,sans-serif;font-size:15px;font-weight:600;padding:9px 16px;border:2px solid #2b2160;background:#fff;box-shadow:0 3px 0 #2b2160;transition:transform .1s}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:#ff6b9a;border-color:#2b2160;color:#fff}
+#q{border:3px solid #2b2160;border-radius:20px;font-size:19px;box-shadow:0 4px 0 #2b2160;font-family:Nunito,sans-serif}
+.pairs{gap:16px}
+.pair{border-radius:22px;padding:12px;border:2px solid #2b2160;box-shadow:0 5px 0 #2b2160;transition:transform .12s}
+.pair:hover{transform:translateY(-3px) rotate(-.5deg)}
+.pair:nth-child(6n+1){background:#ffe27a}.pair:nth-child(6n+2){background:#ffc2d4}.pair:nth-child(6n+3){background:#b9e3ff}.pair:nth-child(6n+4){background:#c4f0b8}.pair:nth-child(6n+5){background:#dccbff}.pair:nth-child(6n+6){background:#ffd3a8}
+.pair img,.pair .cv{width:58px;border-radius:8px;transform:rotate(-3deg)}.pair img:last-child,.pair .cv:last-child{transform:rotate(3deg)}
+.pair span{font-size:14px;font-weight:600;color:#2b2160}.pair b{font-weight:800}
+.card{border-radius:22px;border:2px solid #2b2160;box-shadow:0 5px 0 #2b2160;background:#fff}
+.t{font:700 22px/1.15 Fredoka,sans-serif;color:#2b2160}
+.why{color:#e2457a}
+.buy{border:2px solid #2b2160;box-shadow:0 2px 0 #2b2160}
 </style></head><body><div class="w">
 <div class="top"><a href="https://wanderingmirages.wordpress.com/childrens-books/"><b>Wandering Mirages</b></a><span><a href="https://wanderingmirages.wordpress.com/childrens-books/">Children's books</a> · <a href="/">My books</a> · <a href="/picker/">Book picker for grown-ups</a></span></div>
-<h1>Loved a book? Find the next one</h1>
+<h1>Loved a book? Find the next one <span style="display:inline-block;transform:rotate(12deg)">📚</span></h1>
 <div class="lab">Age</div><div id="ages"></div>
 <h2 style="margin-top:14px">Parents often ask</h2><div class="pairs" id="pairs"></div>
 <h2>Or start from any book they loved</h2>

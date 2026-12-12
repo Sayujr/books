@@ -22,7 +22,7 @@ for x in LL['kids']['items']:
     gs=[g.strip() for g in x['genres'].split(',') if g.strip()];os_=[o.strip() for o in x['occasions'].split(',') if o.strip()]
     ap=[a for g in gs for a in G2A.get(g,[])]+[a for o in os_ for a in O2A.get(o,[])]
     c=x.get('cover') or (f"https://covers.openlibrary.org/b/id/{C[x['title']]}-M.jpg" if C.get(x['title']) else '')
-    add(x['title'],x['author'],ages(x['age']),ap,x['note'],c,lib=x.get('tags',[]),g=gs,o=os_)
+    add(x['title'],x['author'],ages(x['age']),ap,re.sub(r'<[^>]+>|Read my review','',x['note']).strip(),c,lib=x.get('tags',[]),g=gs,o=os_)
 PAGES=[]
 for name,bs in R['age_pages'].items():
     for b in bs:

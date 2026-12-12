@@ -52,7 +52,7 @@ function render(){
   $('#out').innerHTML=`<h2>${cur?'Try these after '+esc(cur.t):'Try these'}</h2>`+(sc.length?'<div class="res">'+sc.map(({b,sh})=>{const p=cur&&D.pairs.find(p=>p.x.toLowerCase()===cur.t.toLowerCase()&&p.y.toLowerCase()===b.t.toLowerCase());return `<div class="card">${cov(b)}<div><div class="t">${esc(b.t)}</div><div class="m">${esc(b.a)}${b.age?' · '+ageTxt(b):''}${b.aw?' · '+esc(b.aw):''}</div><div class="s">${esc(b.s)}</div><div class="why">${p?esc(p.why):(sh.length?'Also: '+sh.join(', '):'')}${cur&&b.a===cur.a?' · same author':''}</div></div></div>`}).join('')+'</div>':'<p class="empty">Nothing matches yet. Try fewer choices or another age.</p>');
 }
 function by(t){return D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())}
-function drawPairs(){const r=$('#age').value;const ps=D.pairs.filter(p=>fits({age:p.age},r));
+function drawPairs(){const r=$('#age').value;const ps=D.pairs.filter(p=>!r||(p.age&&fits({age:p.age},r)));
  $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}">${cov(by(p.x))}<span>If they loved <b>${esc(p.x)}</b>, try <b>${esc(p.y)}</b>${p.age?`<span class="pm">Ages ${p.age[0]} to ${p.age[1]}</span>`:''}</span>${cov(by(p.y))}</div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}
 function ageChips(){const v=$('#age').value;$('#ages').innerHTML=[['','Any age'],['0-2','0 to 2'],['3-5','3 to 5'],['6-8','6 to 8'],['9-12','9 to 12']].map(([k,l])=>`<span class="chip${v===k?' on':''}" data-g="${k}">${l}</span>`).join('')}
 function chips(){$('#aps').innerHTML=AP.map(a=>`<span class="chip${sel.has(a)?' on':''}" data-a="${a}">${a}</span>`).join('')}

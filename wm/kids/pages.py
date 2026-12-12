@@ -32,8 +32,9 @@ def by_band(bs):
     rest=[b for b in bs if b['t'] not in seen]
     if rest:out+='<h3>All ages</h3>'+grid(rest)
     return out
+KBOX=f'<p style="text-align:right;margin:0 0 12px"><a href="{PICK}" style="display:inline-block;background:#1d1b19;color:#fff;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:700">Loved a book? <span style="display:inline-block;margin-left:8px;background:#caecc8;color:#1d1b19;border-radius:99px;padding:5px 12px;font-size:.9em">Find their next one →</span></a></p>'
 P=[]
-def page(slug,title,desc,body):P.append(dict(slug=slug,title=title,desc=desc[:155],html=body))
+def page(slug,title,desc,body):P.append(dict(slug=slug,title=title,desc=desc[:155],html=KBOX+body))
 # genre and occasion pages
 for g in GEN:
     bs=[BY[x['t'].lower()] for x in CAT if g in x.get('g',[])]+[b for b in CAT if set(b['ap'])&set(G2A.get(g,[])) and g not in b.get('g',[])]
@@ -69,7 +70,7 @@ json.dump(P,open('../drafts/kids-pages.json','w'),ensure_ascii=False)
 H2='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">'
 CARD='flex:1 1 150px;border-radius:14px;padding:12px;text-decoration:none;color:#1d1b19;display:block'
 AGEC=['#ffe8a8','#ffd9c9','#cce3fd','#caecc8','#e4deff','#ffd1e3']
-hub='<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Books of the month</h2><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
+hub=KBOX+'<h2 style="font-size:1.7em;margin:1.4em 0 .5em">Books of the month</h2><div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px">'
 hub+=botm('Chapter book',"The Magician's Nephew",'C. S. Lewis','8 to 12 · Fantasy · Before the film',"How Narnia began. Greta Gerwig's film comes out on 12 February 2027.",'#1f2f4d')
 hub+=botm('Picture book','How the Grinch Stole Christmas!','Dr. Seuss','3 to 5 · Funny · Holidays','The Grinch steals the Whos\' presents and learns that Christmas does not depend on gifts.','#7a2a22')
 hub+=botm('New pick','All the Blues in the Sky','Renée Watson','8 to 12 · Kindness and feelings','Sage, 13, joins a grief group after her best friend dies. It won the 2026 Newbery Medal.','#23392d')+'</div>'

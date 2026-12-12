@@ -50,6 +50,17 @@ h2{font:700 30px Fredoka,sans-serif;color:#2b2160}
 .t{font:700 22px/1.15 Fredoka,sans-serif;color:#2b2160}
 .why{color:#e2457a}
 .buy{border:2px solid #2b2160;box-shadow:0 2px 0 #2b2160}
+
+.pairs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.pair{display:block;padding:18px;text-align:center}
+.pc{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.pair .pc img,.pair .pc .cv{width:110px!important;border-radius:10px;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+.ar{font:700 34px Fredoka,sans-serif;color:#2b2160}
+.pl{font:700 12px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6a5acd;margin-top:6px}
+.px{font:700 22px/1.15 Fredoka,sans-serif;color:#2b2160}
+.py{font:700 22px/1.15 Fredoka,sans-serif;color:#e2457a}
+.pair .pm{font-size:13px;margin-top:6px;color:#2b2160}
+.pgo{display:inline-block;margin-top:12px;background:#2b2160;color:#fff;border-radius:99px;padding:7px 16px;font:700 14px Fredoka,sans-serif}
 </style></head><body><div class="w">
 <div class="top"><a href="https://wanderingmirages.wordpress.com/childrens-books/"><b>Wandering Mirages</b></a><span><a href="https://wanderingmirages.wordpress.com/childrens-books/">Children's books</a> · <a href="/">My books</a> · <a href="/picker/">Book picker for grown-ups</a></span></div>
 <h1>Loved a book? Find the next one <span style="display:inline-block;transform:rotate(12deg)">📚</span></h1>
@@ -78,7 +89,7 @@ function render(){
 }
 function by(t){return D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())}
 function drawPairs(){const r=$('#age').value;const ps=D.pairs.filter(p=>!r||(p.age&&fits({age:p.age},r)));
- $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}">${cov(by(p.x))}<span>If they loved <b>${esc(p.x)}</b>, try <b>${esc(p.y)}</b>${p.age?`<span class="pm">Ages ${p.age[0]} to ${p.age[1]}</span>`:''}</span>${cov(by(p.y))}</div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}
+ $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}"><div class="pc">${cov(by(p.x))}<span class="ar">→</span>${cov(by(p.y))}</div><div class="pl">Loved</div><div class="px">${esc(p.x)}</div><div class="pl">Try</div><div class="py">${esc(p.y)}</div>${p.age?`<div class="pm">Ages ${p.age[0]} to ${p.age[1]}</div>`:''}<div class="pgo">See more like this →</div></div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}
 function ageChips(){const v=$('#age').value;$('#ages').innerHTML=[['','Any age'],['0-2','0 to 2'],['3-5','3 to 5'],['6-8','6 to 8'],['9-12','9 to 12']].map(([k,l])=>`<span class="chip${v===k?' on':''}" data-g="${k}">${l}</span>`).join('')}
 function chips(){$('#aps').innerHTML=AP.map(a=>`<span class="chip${sel.has(a)?' on':''}" data-a="${a}">${a}</span>`).join('')}
 function pick(t){cur=D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())||null;if(cur){sel=new Set(cur.ap);$('#q').value=cur.t;history.replaceState(null,'','?book='+encodeURIComponent(cur.t))}chips();render()}

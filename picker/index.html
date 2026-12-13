@@ -48,9 +48,9 @@ h1{font:500 40px/1.1 Newsreader,serif;margin:22px 0 18px}h2{font:500 28px Newsre
 .row6 a{flex:none}.row6 img{width:92px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 6px 12px -6px rgba(0,0,0,.45);display:block}
 .warn{display:flex;gap:6px;align-items:flex-start;margin-top:8px;padding:6px 9px;background:#fff3e0;border-radius:8px;font-size:12px;font-weight:600;color:#8a4b00;line-height:1.3}.warn i{font-size:16px;flex:none;color:#d97706}
 .card.tr .cv,.trc img{filter:grayscale(1);opacity:.75}.card.tr{background:#f6f3ee}
-.grey{color:#8a8276}.row6.grey{align-items:flex-start}.trc{flex:none}.trc .trt{font:500 14px/1.2 Newsreader,serif;margin-top:6px;color:#6b665f}.trc .m{margin:2px 0}
+.grey{color:#8a8276}.row6.grey{align-items:flex-start}.trc{flex:none;width:92px}.trc .trt{font:500 14px/1.2 Newsreader,serif;margin-top:6px;color:#6b665f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.trc .m{margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row6 a.nc{width:92px;aspect-ratio:2/3;border-radius:4px;background:#ece6dc;display:flex;align-items:center;justify-content:center;padding:8px;box-sizing:border-box;font:500 13px/1.2 Newsreader,serif;color:#6b665f;text-align:center;overflow:hidden}.row6 a.nc::after{content:attr(data-t)}.row6 a.nc img{display:none}
 .row6 a.cw{position:relative}.cb{position:absolute;right:4px;top:4px;font-size:22px;color:#d97706;background:#fff3e0;border-radius:50%;padding:2px}
-@media(min-width:760px){.rtop{grid-template-columns:1.25fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}.row6 img{width:130px}h1{font-size:44px}}
+@media(min-width:760px){.rtop{grid-template-columns:1.25fr 1fr}.tiles{grid-template-columns:repeat(3,1fr)}.row6 img{width:130px}.trc,.row6 a.nc{width:130px}h1{font-size:44px}}
 @media(max-width:480px){h1{font-size:34px}.card.big{flex-direction:column}.card.big .cv{width:120px}}
 </style></head><body><div class="w">
 <div class="top"><a href="https://wanderingmirages.wordpress.com/"><b>Wandering Mirages</b></a><span id="nav"><a href="/">My books</a> · <a href="/#all">My reading life</a> · <a href="/kids/">Children's book picker</a></span><button id="again" type="button">Start again</button></div>
@@ -242,6 +242,12 @@ function reason(e,mood,gdefs,x){const p=[];
   else if(x&&x.sx&&x.sx.same)p.push('Same author')}
  return p}
 async function compute(){
+ if(S.mood==='surprise'){ /* no questions: weighted random draw (5 stars twice as likely as 4) from read books, seeded so the URL reproduces it */
+  const key=(e,t)=>Math.pow(Math.max(hash(e.k+S.surprise+t),1e-9),1/(e.b[2]>=5?2:1));
+  const pool=U.filter(e=>e.b[2]>=4&&e.b[4]).map(e=>({e,k:key(e,'')})).sort((a,b)=>b.k-a.k).slice(0,9);
+  const fin=(e,tr)=>{const p=[];if(!tr){p.push(e.b[2]+' stars');if(e.reads>1)p.push(reads(e.reads))}return{b:e.b,why:p.join(' \u00b7 '),craved:e.craved,tr}};
+  const tr=TR.map(e=>({e,k:key(e,'t')})).sort((a,b)=>b.k-a.k).slice(0,4);
+  return{rows:pool.map(x=>fin(x.e,false)),toread:tr.map(x=>fin(x.e,true))}}
  const gdefs=S.genres.filter(g=>g!=='anything').map(g=>GENRES[g]);
  let seedMap=null,seedKey=null;
  if(S.seed){seedKey=S.seed.key;const vec=S.seed.vec;
@@ -291,11 +297,11 @@ function step3(){setStep(3);
  show(`<h1>Short and light, or long and deep?</h1><div class="step"><div class="tiles row">${Object.entries(PACES).map(([k,m])=>`<button type="button" class="tile${S.pace===k?' on':''}" data-p="${k}"><i class="ph-duotone ph-${m.icon}"></i>${m.label}</button>`).join('')}</div><button class="go" type="button" id="done">Show my picks</button></div>`)}
 function resultsHTML(data,note){const rows=data.rows;
  let h=`<h1>What to read next</h1>`;if(note)h+=`<p class="msg">${esc(note)}</p>`;
- const cover=x=>`<a class="${x.craved?'cw':''}" href="${linkOf(x.b)}" target="_blank" rel="noopener" title="${esc(clean(x.b[0]))}"><img src="${cov(x.b)}" alt="${esc(clean(x.b[0]))}" loading="lazy" onerror="this.style.visibility='hidden'">${x.craved?'<i class="ph-duotone ph-warning cb"></i>':''}</a>`;
+ const cover=x=>`<a class="${x.craved?'cw':''}" href="${linkOf(x.b)}" target="_blank" rel="noopener" title="${esc(clean(x.b[0]))}" data-t="${esc(clean(x.b[0]))}"><img src="${cov(x.b)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('nc')" onload="if(this.naturalWidth<20)this.parentNode.classList.add('nc')">${x.craved?'<i class="ph-duotone ph-warning cb"></i>':''}</a>`;
  h+=`<div class="rtop">${card(rows[0],true)}<div><h2 style="margin-top:0">Two more I'd suggest</h2><div class="two">${rows.slice(1,3).map(x=>card(x)).join('')}</div></div></div>`;
  if(rows.length>3)h+=`<h2>More like these</h2><div class="row6">${rows.slice(3,9).map(cover).join('')}</div>`;
  if(data.toread.length)h+=`<h2 class="grey">On my to-read list</h2><div class="row6 grey">${data.toread.map(x=>`<div class="trc">${cover(x)}<div class="trt">${esc(clean(x.b[0]))}</div><div class="m">${esc(x.b[1])}</div>${x.craved?warn(x):''}</div>`).join('')}</div>`;
- return h+`<button class="go alt" type="button" id="restart" style="max-width:240px">Start again</button>`}
+ return h+(S.mood==='surprise'?`<button class="go" type="button" id="resurp" style="max-width:240px;margin-right:10px">Surprise me again</button>`:'')+`<button class="go alt" type="button" id="restart" style="max-width:240px">Start again</button>`}
 async function results(note){
  setStep(0);$('#cnt').style.display='none';url();const my=++token;
  const data=await compute();if(my!==token)return;
@@ -338,7 +344,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('.buy');if(b){e.preventDefault();window.open(b.dataset.u,'_blank','noopener');return}
  const m=e.target.closest('[data-m]');if(m){const k=m.dataset.m;S.mood=k;
   if(k==='like'){document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===m));$('#sgw').classList.add('open');$('#q').focus();return}
-  S.seed=null;if(k==='surprise')S.surprise=Math.floor(Math.random()*9999);step2();return}
+  S.seed=null;if(k==='surprise'){S.surprise=Math.floor(Math.random()*9999);S.genres=[];S.pace=null;results();return}step2();return}
  const g=e.target.closest('[data-g]');if(g){const k=g.dataset.g;
   if(k==='anything')S.genres=S.genres.includes('anything')?[]:['anything'];
   else{S.genres=S.genres.filter(x=>x!=='anything');S.genres=S.genres.includes(k)?S.genres.filter(x=>x!==k):[...S.genres,k]}
@@ -348,6 +354,7 @@ document.addEventListener('click',e=>{
  if(e.target.id==='done'){results();return}
  if(e.target.id==='goseed'){S.genres=[];S.pace=null;results();return}
  if(e.target.id==='narrow'){step2();return}
+ if(e.target.id==='resurp'){S.surprise=Math.floor(Math.random()*9999);results();return}
  if(e.target.id==='again'||e.target.id==='restart'){restart();return}
  if(!e.target.closest('#sgw'))closeSg()});
 Promise.all([fetch('/picker-books.json').then(r=>r.json()),fetch('/reviews-map.json').then(r=>r.json()),fetch('/isbn.json').then(r=>r.json()),fetch('/book-meta.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('/tags.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,m,i,mt,tg])=>{

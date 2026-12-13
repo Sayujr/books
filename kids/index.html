@@ -84,9 +84,17 @@ function render(){
   const r=$('#age').value;let pool=D.books.filter(b=>b!==cur&&fits(b,r));
   if(!sel.size&&!cur){$('#out').innerHTML='';return}
   const pair=cur?D.pairs.filter(p=>p.x.toLowerCase()===cur.t.toLowerCase()).map(p=>p.y.toLowerCase()):[];
-  let sc=pool.map(b=>{const sh=b.ap.filter(a=>sel.has(a));const ag=(cur&&cur.age&&b.age)?((b.age[0]<=cur.age[1]+1&&b.age[1]>=cur.age[0]-1)?3:-4):0;return{b,sh,s:sh.length*3+ag+(pair.includes(b.t.toLowerCase())?100:0)+(b.lib&&b.lib.includes('fav')?1:0)+(cur&&b.a===cur.a?1:0)}}).filter(x=>x.s>0).sort((x,y)=>y.s-x.s).slice(0,8);
+  let sc=pool.map(b=>{const sh=b.ap.filter(a=>sel.has(a));const ag=(cur&&cur.age&&b.age)?((b.age[0]<=cur.age[1]+1&&b.age[1]>=cur.age[0]-1)?3:-4):0;return{b,sh,s:sh.length*3+ag+(pair.includes(b.t.toLowerCase())?100:0)+(b.lib&&b.lib.includes('fav')?1:0)+(cur&&b.a===cur.a?1:0)}}).filter(x=>x.s>0).sort((x,y)=>(y.s>=100)-(x.s>=100)||y.sh.length-x.sh.length||y.s-x.s);sc=spread(sc).slice(0,8);
   $('#out').innerHTML=`<h2>${cur?'Try these after '+esc(cur.t):'Try these'}</h2>`+(sc.length?'<div class="res">'+sc.map(({b,sh})=>{const p=cur&&D.pairs.find(p=>p.x.toLowerCase()===cur.t.toLowerCase()&&p.y.toLowerCase()===b.t.toLowerCase());return `<div class="card">${cov(b)}<div><div class="t">${esc(b.t)}</div><div class="m">${esc(b.a)}${b.age?' · '+ageTxt(b):''}${b.aw?' · '+esc(b.aw):''}</div><div class="s">${esc(b.s)}</div><div class="why">${p?esc(p.why):(sh.length?'Also: '+sh.join(', '):'')}${cur&&b.a===cur.a?' · same author':''}</div>${I['k:'+b.t.toLowerCase()]?`<a class="buy" href="https://bookshop.org/a/133102/${I['k:'+b.t.toLowerCase()]}" target="_blank" rel="noopener">Buy at Bookshop.org</a>`:''}</div></div>`}).join('')+'</div>':'<p class="empty">Nothing matches yet. Try fewer choices or another age.</p>');
 }
+/* within each match-count tier, take turns between the chosen tags so a thin tag (science) is not crowded out by a big one (funny) */
+function spread(list){const out=[],seen=new Set();let i=0;
+ while(i<list.length){let j=i;const top=list[i].s>=100,n=list[i].sh.length;while(j<list.length&&(list[j].s>=100)===top&&list[j].sh.length===n)j++;
+  const tier=list.slice(i,j);i=j;
+  if(top||n===0||sel.size<2){out.push(...tier);continue}
+  const qs=[...sel].map(t=>tier.filter(x=>x.sh.includes(t)));
+  for(let r=0;out.length<list.length;r++){let any=false;qs.forEach(q=>{const x=q[r];if(x&&!seen.has(x)){seen.add(x);out.push(x);any=true}});if(!any)break}}
+ return out}
 function by(t){return D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())}
 function drawPairs(){const r=$('#age').value;const ps=D.pairs.filter(p=>!r||(p.age&&fits({age:p.age},r)));
  $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}"><div class="pc">${cov(by(p.x))}<span class="ar" title="Try this instead">⇄</span>${cov(by(p.y))}</div><div class="pl">Loved</div><div class="px">${esc(p.x)}</div><div class="pl">Try</div><div class="py">${esc(p.y)}</div>${p.age?`<div class="pm">Ages ${p.age[0]} to ${p.age[1]}</div>`:''}<div class="pgo">See more like this →</div></div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}

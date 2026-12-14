@@ -3,6 +3,7 @@
 <title>If they loved this, try that: a children's book picker | Wandering Mirages</title>
 <meta name="description" content="Pick a book your child loved, their age and what they liked about it, and get children's books to read next, with the reason for each match.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <style>
 body{margin:0;background:#fffdf8;font-family:Inter,sans-serif;color:#1d1b19}
 .w{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
@@ -61,53 +62,258 @@ h2{font:700 30px Fredoka,sans-serif;color:#2b2160}
 .py{font:700 22px/1.15 Fredoka,sans-serif;color:#e2457a}
 .pair .pm{font-size:13px;margin-top:6px;color:#2b2160}
 .pgo{display:inline-block;margin-top:12px;background:#2b2160;color:#fff;border-radius:99px;padding:7px 16px;font:700 14px Fredoka,sans-serif}
+
+/* picker v2 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;font:700 18px Fredoka,sans-serif;padding:12px 24px;border:3px solid #2b2160;box-shadow:0 4px 0 #2b2160;cursor:pointer;text-decoration:none;user-select:none;background:#fff;color:#2b2160}
+.btn.pink{background:#ff6b9a;color:#fff}.btn.dark{background:#2b2160;color:#fff}.btn.yel{background:#ffd86b;color:#2b2160}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #2b2160}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hide{display:none!important}
+h1 i{display:inline-block;transform:rotate(12deg);color:#e2457a}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 18px 22px;display:flex;gap:10px;background:linear-gradient(180deg,rgba(255,249,238,0),#fff7ec 35%);z-index:5}.bar .btn{flex:1}.bar .btn.nx{flex:none;background:#fff;color:#2b2160}
+.start{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #2b2160;border-radius:99px;padding:5px 14px 5px 6px;font:600 14px Fredoka,sans-serif;box-shadow:0 3px 0 #2b2160;margin-top:12px}.start img{width:22px;height:33px;object-fit:cover;border-radius:3px}
+.guide{min-height:80vh;padding-bottom:120px}.guide h1{font-size:40px;margin-top:20px}
+.card .cv{align-self:flex-start;height:auto}.fav{display:inline-flex;align-items:center;gap:6px}.fav i{font-size:16px}
+.bdg{display:inline-block;border-radius:99px;padding:3px 11px;font:700 12px Nunito,sans-serif;margin:6px 6px 0 0}.bdg.r{background:#ffe3ec;color:#c02b5f}.bdg.f{background:#fff0c2;color:#8a5a00}.bdg.p{background:#e3f3ea;color:#1f6b45}
+.len{font:700 13px Nunito,sans-serif;color:#6a5acd;margin-top:6px}.ser{font:700 13px Nunito,sans-serif;margin-top:8px;color:#2b2160}.ser span{color:#6a5acd}
+.buy{display:inline-flex;align-items:center;gap:5px}
+.lad{display:flex;gap:8px;align-items:stretch;margin-top:10px;max-width:620px}.lad .st{flex:0 1 160px;min-width:0;background:rgba(255,255,255,.7);border:2px solid #2b2160;border-radius:16px;padding:8px 4px;text-align:center;font:700 12px/1.2 Fredoka,sans-serif;box-shadow:0 3px 0 #2b2160;color:#2b2160}.lad img,.lad .cv{width:54px;height:81px;object-fit:cover;border-radius:5px;display:flex;margin:0 auto 5px;box-shadow:0 6px 10px -5px rgba(0,0,0,.5);padding:2px;font-size:9px}.lad small{display:block;font:600 11px Nunito,sans-serif;color:#6a5acd;margin-top:2px}.lad>i{align-self:center;color:#e2457a;font-size:18px;flex:none}
+.favs{margin-top:10px}.favs .chip i{margin-left:4px}
+#pp{display:none}
+@media print{
+ @page{size:A4;margin:0}
+ body.pp{background:#fffdf6!important}body.pp:before{display:none}
+ body.pp .w{display:none}
+ body.pp #pp{display:block}
+ #pp{width:210mm;height:297mm;position:relative;overflow:hidden;color:#2b2160;font-family:Nunito,sans-serif}
+ #pp .fr{position:absolute;inset:8mm;border:4px solid #2b2160;border-radius:28px;padding:12mm 13mm}
+ #pp h1{font:700 52px/1 Fredoka,sans-serif;margin:4px 0 0;color:#2b2160}
+ #pp .tp{display:flex;justify-content:space-between;align-items:center}#pp .tp i{font-size:64px;color:#e2457a}
+ #pp .nm{display:flex;align-items:flex-end;gap:14px;margin-top:34px;font:600 24px Fredoka,sans-serif}#pp .nm div{flex:1;border-bottom:3px solid #2b2160;height:30px}
+ #pp .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+ #pp .bx{height:124px;border:3px dashed #b9a9e8;border-radius:22px;position:relative;display:flex;align-items:center;justify-content:center;font-size:46px;color:#eadff6}#pp .bx span{position:absolute;left:12px;top:8px;font:700 18px Fredoka,sans-serif;color:#b9a9e8}
+ #pp .ft{position:absolute;left:13mm;right:13mm;bottom:10mm;display:flex;justify-content:space-between;align-items:center;font:600 18px Fredoka,sans-serif}#pp .ft img{height:46px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:600px){h1{font-size:40px}.top{flex-direction:column;align-items:flex-start;gap:6px}}
 </style></head><body><div class="w">
 <div class="top"><a href="https://wanderingmirages.wordpress.com/childrens-books/"><b>Wandering Mirages</b></a><span><a href="https://wanderingmirages.wordpress.com/childrens-books/">Children's books</a> · <a href="/">My books</a> · <a href="/picker/">Book picker for grown-ups</a></span></div>
-<h1>Loved a book? Find the next one <span style="display:inline-block;transform:rotate(12deg)">📚</span></h1>
+
+<div id="home">
+<h1>Loved a book? Find the next one <i class="ph-bold ph-books"></i></h1>
 <div class="lab">Age</div><div id="ages"></div>
-<h2 style="margin-top:14px">Parents often ask</h2><div class="pairs" id="pairs"></div>
+<div id="afterAge" class="hide">
+<div id="pairsBox"><h2 style="margin-top:14px">Parents often ask</h2><div class="pairs" id="pairs"></div></div>
+<h2 id="momH">Or pick a moment</h2><div id="moments"></div>
+<div style="margin-top:6px"><button class="btn yel" id="surprise" type="button"><i class="ph-bold ph-sparkle"></i> Surprise me</button></div>
 <h2>Or start from any book they loved</h2>
-<div class="row"><input id="q" list="titles" placeholder="Type a book they loved" autocomplete="off"><datalist id="titles"></datalist>
-<input type="hidden" id="age" value=""></div>
+<div class="row"><input id="q" list="titles" placeholder="Type a book they loved" autocomplete="off" aria-label="A book they loved"><datalist id="titles"></datalist></div>
 <div class="lab">What they liked about it</div><div id="aps"></div>
+<div class="btns"><button class="btn pink" id="show" type="button">Show books</button><button class="btn dark" id="help" type="button">Help me choose</button></div>
+</div>
+</div>
+
+<div id="guide" class="guide hide">
+<div id="startChip"></div>
+<h1 id="gq"></h1>
+<div id="gbody"></div>
+<div class="bar"><button class="btn nx" id="gnext" type="button">Next</button><button class="btn pink" id="gshow" type="button">Show books</button></div>
+</div>
+
+<div id="resv" class="hide">
 <div id="out"></div>
+<div class="btns"><button class="btn dark" id="again" type="button"><i class="ph-bold ph-arrow-counter-clockwise"></i> Start over</button><button class="btn yel" id="print" type="button"><i class="ph-bold ph-printer"></i> Print reading passport</button></div>
+</div>
 <p class="disc">Buy links go to Bookshop.org, which supports independent bookshops. I earn a small commission on purchases.</p>
 </div>
+<div id="pp"><div class="fr"><div class="tp"><h1>My reading passport</h1><i class="ph-duotone ph-stamp"></i></div><div class="nm">Name<div></div></div><div class="g" id="ppg"></div><div class="ft"><img src="wm-logo-red.png" alt=""><span>Wandering Mirages</span></div></div></div>
 <script>
-let D,I={},sel=new Set(),cur=null;const $=s=>document.querySelector(s);
+let D,I={},sel=new Set(),cur=null,age=null,occ=null,mode=null,ints=new Set(),favs=[];let gstep=0,steps=[];const $=s=>document.querySelector(s);
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cov=(b,w)=>b&&b.c?`<img class="cv" src="${b.c}" alt="${esc(b.t)}" loading="lazy">`:`<div class="cv">${esc(b?b.t:'')}</div>`;
 const AP=['animals','friendship','family','funny','adventure','magic','mystery','feelings','bravery','nature','science','history','sports','school','short chapters','rhyme','bedtime calm','read-aloud','first reader','graphic novel','India','folk tale','true story'];
+const AGES=[['','Any age'],['0-2','0 to 2'],['3-5','3 to 5'],['6-8','6 to 8'],['9-12','9 to 12']];
 const ageTxt=b=>b.age?`Ages ${b.age[0]} to ${b.age[1]}`:'';
-function fits(b,r){if(!r||!b.age)return true;const[a,z]=r.split('-').map(Number);return b.age[0]<=z&&b.age[1]>=a}
-function render(){
-  const r=$('#age').value;let pool=D.books.filter(b=>b!==cur&&fits(b,r));
-  if(!sel.size&&!cur){$('#out').innerHTML='';return}
-  const pair=cur?D.pairs.filter(p=>p.x.toLowerCase()===cur.t.toLowerCase()).map(p=>p.y.toLowerCase()):[];
-  let sc=pool.map(b=>{const sh=b.ap.filter(a=>sel.has(a));const ag=(cur&&cur.age&&b.age)?((b.age[0]<=cur.age[1]+1&&b.age[1]>=cur.age[0]-1)?3:-4):0;return{b,sh,s:sh.length*3+ag+(pair.includes(b.t.toLowerCase())?100:0)+(b.lib&&b.lib.includes('fav')?1:0)+(cur&&b.a===cur.a?1:0)}}).filter(x=>x.s>0).sort((x,y)=>(y.s>=100)-(x.s>=100)||y.sh.length-x.sh.length||y.s-x.s);sc=spread(sc).slice(0,8);
-  $('#out').innerHTML=`<h2>${cur?'Try these after '+esc(cur.t):'Try these'}</h2>`+(sc.length?'<div class="res">'+sc.map(({b,sh})=>{const p=cur&&D.pairs.find(p=>p.x.toLowerCase()===cur.t.toLowerCase()&&p.y.toLowerCase()===b.t.toLowerCase());return `<div class="card">${cov(b)}<div><div class="t">${esc(b.t)}</div><div class="m">${esc(b.a)}${b.age?' · '+ageTxt(b):''}${b.aw?' · '+esc(b.aw):''}</div><div class="s">${esc(b.s)}</div><div class="why">${p?esc(p.why):(sh.length?'Also: '+sh.join(', '):'')}${cur&&b.a===cur.a?' · same author':''}</div>${I['k:'+b.t.toLowerCase()]?`<a class="buy" href="https://bookshop.org/a/133102/${I['k:'+b.t.toLowerCase()]}" target="_blank" rel="noopener">Buy at Bookshop.org</a>`:''}</div></div>`}).join('')+'</div>':'<p class="empty">Nothing matches yet. Try fewer choices or another age.</p>');
-}
-/* within each match-count tier, take turns between the chosen tags so a thin tag (science) is not crowded out by a big one (funny) */
-function spread(list){const out=[],seen=new Set();let i=0;
+const lc=b=>b.t.toLowerCase();
+const has=(b,k,v)=>(b[k]||[]).some(x=>x.toLowerCase().includes(v.toLowerCase()));
+/* a book fits a band when its ages overlap the band by at least 2 years (0 to 2: it starts at 0 or 1); a book with no age is kept but ranked after every book that has one */
+function fitsAge(a,r){const[x,z]=r.split('-').map(Number);return x===0?a[0]<=1:Math.min(a[1],z)-Math.max(a[0],x)>=2}
+function fits(b,r){if(!r||!b.age)return true;return fitsAge(b.age,r)}
+function inside(b,r){if(!r||!b.age)return false;const[x,z]=r.split('-').map(Number);return b.age[0]>=x&&b.age[1]<=z}
+/* reading level, derived from the book's shelf, tags and age; a few titles with no usable data are set by hand */
+const LV=['Board book','Picture book','Early reader','First chapter book','Chapter book','Middle grade','Young adult'];
+const LV_SET={"charlotte's web":4,"animal tales from india":3,"the magic drum and other favourite stories":3,"pete the cat: i love my white shoes":2,"the cat in the hat":2,"amelia bedelia":2,"dog man":4,"the bad guys":3,"junie b. jones and the stupid smelly bus":3,"lola levine is not mean!":3,"harry potter and the sorcerer's stone":5,"nevermoor: the trials of morrigan crow":5,"aru shah and the end of time":5,"chicka chicka boom boom":1,"anne of green gables":5,"betsy-tacy":4,"among the hidden":5,"wings of fire: the dragonet prophecy":5,"dragon rider":5,"goosebumps: welcome to dead house":4,"coraline":5,"the hobbit":5,"the girl who drank the moon":5,"little women":6,"the penderwicks":5,"the wonderful wizard of oz":4,"alice's adventures in wonderland":5,"hatchet":5,"my side of the mountain":5,"the bfg":4,"the iron man":3,"curious george":1,"petunia":1,"the lorax":1,"the great kapok tree":1,"parts":1,"the cricket in times square":4,"mrs. frisby and the rats of nimh":5,"where the sidewalk ends":3,"the new kid on the block":3};
+const NOLAD=new Set(["where the sidewalk ends","the new kid on the block","aesop's fables","grimm tales: for young and old","panchatantra (puffin classics)","animal tales from india","the magic drum and other favourite stories"]);
+function lvl(b){if(b.film)return null;const k=lc(b);if(k in LV_SET)return LV_SET[k];const pg=(b.pg||[]).join(' '),ap=b.ap||[],lo=b.age?b.age[0]:null;
+ if(/Board/.test(pg))return 0;if(ap.includes('first reader'))return 2;if(/First chapter/.test(pg))return 3;if(ap.includes('graphic novel')||/Graphic/.test(pg)||/Chapter books/.test(pg))return 4;if(/Middle grade/.test(pg))return 5;
+ if(lo===null)return null;if(lo>=12)return 6;if(lo>=9)return 5;if(lo>=8)return 4;if(ap.includes('short chapters')&&lo<=7)return 3;if(lo<=6)return 1;return 2}
+const LV_AGE={0:[0,2],1:[3,6],2:[5,8],3:[6,9],4:[7,11],5:[9,13],6:[12,14]};
+const ageOf=b=>b.age||LV_AGE[lvl(b)]||null;
+/* the next title in a series is shown as text only; each entry was checked on the Wikipedia page named beside it */
+const SERIES={
+"harry potter and the sorcerer's stone":"Harry Potter and the Chamber of Secrets", // en.wikipedia.org/wiki/Harry_Potter
+"the lightning thief":"The Sea of Monsters", // en.wikipedia.org/wiki/Percy_Jackson_%26_the_Olympians
+"the lion, the witch and the wardrobe":"Prince Caspian", // en.wikipedia.org/wiki/The_Chronicles_of_Narnia
+"the hunger games":"Catching Fire", // en.wikipedia.org/wiki/The_Hunger_Games_(novel_series)
+"nevermoor: the trials of morrigan crow":"Wundersmith: The Calling of Morrigan Crow", // en.wikipedia.org/wiki/Nevermoor:_The_Trials_of_Morrigan_Crow
+"aru shah and the end of time":"Aru Shah and the Song of Death", // en.wikipedia.org/wiki/Aru_Shah_and_the_End_of_Time
+"magic tree house: dinosaurs before dark":"The Knight at Dawn", // en.wikipedia.org/wiki/Magic_Tree_House
+"wings of fire: the dragonet prophecy":"The Lost Heir", // en.wikipedia.org/wiki/Wings_of_Fire_(novel_series)
+"amulet: the stonekeeper":"The Stonekeeper's Curse", // en.wikipedia.org/wiki/Amulet_(comics)
+"bone: out from boneville":"The Great Cow Race", // en.wikipedia.org/wiki/Bone_(comics)
+"frog and toad are friends":"Frog and Toad Together", // en.wikipedia.org/wiki/Frog_and_Toad
+"mercy watson to the rescue":"Mercy Watson Goes for a Ride", // en.wikipedia.org/wiki/Mercy_Watson
+"dog man":"Dog Man: Unleashed", // en.wikipedia.org/wiki/Dog_Man_(book_series)
+"a bear called paddington":"More About Paddington", // en.wikipedia.org/wiki/Paddington_Bear
+"nate the great":"Nate the Great Goes Undercover", // en.wikipedia.org/wiki/Nate_the_Great
+"anne of green gables":"Anne of Avonlea", // en.wikipedia.org/wiki/Anne_of_Green_Gables
+"winnie-the-pooh":"The House at Pooh Corner", // en.wikipedia.org/wiki/Winnie-the-Pooh_(book)
+"the boxcar children":"Surprise Island", // en.wikipedia.org/wiki/The_Boxcar_Children
+"goosebumps: welcome to dead house":"Stay Out of the Basement", // en.wikipedia.org/wiki/List_of_Goosebumps_books
+"the princess in black":"The Princess in Black and the Perfect Princess Party", // en.wikipedia.org/wiki/The_Princess_in_Black
+"pippi longstocking":"Pippi Goes on Board" // en.wikipedia.org/wiki/Pippi_Longstocking
+};
+const RX=(r,b)=>r.test(b.s||'');
+/* explicit tags: a book can be marked for a moment or interest in the data itself (m, i) instead of relying on words in its summary */
+const tg=(b,k,v)=>(b[k]||[]).includes(v);
+/* interests: tags and words in the book's own summary; a chip only shows when the data has enough books for it */
+const INTERESTS=[
+ {k:'animals',l:'Animals',t:b=>b.ap.includes('animals')},
+ {k:'dino',l:'Dinosaurs and dragons',t:b=>RX(/\bdinosaurs?\b|\bdragons?\b/i,b)},
+ {k:'space',l:'Space',t:b=>RX(/\bspace\b|\bplanets?\b|\bmoon\b|astronaut|galaxy|rocket|\bstars\b|stargaz|alien/i,b)},
+ {k:'go',l:'Trucks and things that go',t:b=>RX(/\btrucks?\b|\btrains?\b|\bbus\b|\bboats?\b|motorcycle|\bcars?\b|tractor|digger|\bplane\b|bicycle/i,b)},
+ {k:'magic',l:'Fairies and magic',t:b=>b.ap.includes('magic')},
+ {k:'hero',l:'Superheroes',t:b=>tg(b,'i','hero')||RX(/superhero|super hero|\bcapes?\b|villain|\bheroes\b/i,b)},
+ {k:'sport',l:'Sports',t:b=>tg(b,'i','sport')||b.ap.includes('sports')||RX(/cricket|football|soccer|baseball|basketball|\bsports?\b|roller derby|swimm|skat|tennis/i,b)},
+ {k:'bugs',l:'Bugs',t:b=>RX(/\bbugs?\b|insects?|spiders?|caterpillar|\bants?\b|beetle|butterfl|\bbees?\b/i,b)},
+ {k:'ocean',l:'Ocean',t:b=>RX(/ocean|\bsea\b|whale|squid|shark|beach|pirate|mermaid|lighthouse|\bswim|\bfish\b/i,b)&&!/Kolkata/.test(b.s)}
+];
+/* moments and occasions */
+const OCCS=[
+ {k:'school',l:'First day of school',h:'Books for the first day of school',t:b=>RX(/first day|new school|kindergarten|starts school|starting school/i,b)||(b.ap.includes('school')&&(lvl(b)||0)<=3)},
+ {k:'pet',l:'Losing a pet',h:'Books about losing a pet',t:b=>tg(b,'m','pet')||RX(/\b(pet|dog|cat|hamster|goldfish)\b.{0,40}\b(dies|died|death|lost|missing)\b|\b(dies|died|death)\b.{0,40}\b(pet|dog|cat)\b/i,b)},
+ {k:'move',l:'Moving house',h:'Books about moving house',t:b=>tg(b,'m','move')||RX(/moves? house|moving house|new home|new house|new town|new neighbou?rhood/i,b)},
+ {k:'sib',l:'A new sibling',h:'Books about a new sibling',t:b=>tg(b,'m','sib')||RX(/new baby|baby (brother|sister)|new (brother|sister)|big (brother|sister)/i,b)},
+ {k:'bed',l:'Bedtime',h:'Bedtime books',t:b=>has(b,'o','Bedtime')||b.ap.includes('bedtime calm')||has(b,'pg','Bedtime')},
+ {k:'car',l:'Long car ride',h:'Books for a long car ride',t:b=>has(b,'o','Long car')},
+ {k:'laugh',l:'A good laugh',h:'Books for a good laugh',t:b=>b.ap.includes('funny')||has(b,'o','Funny')||has(b,'g','Funny')},
+ {k:'feel',l:'Big feelings',h:'Books about big feelings',t:b=>b.ap.includes('feelings')||has(b,'g','feelings')||has(b,'pg','big feelings')},
+ {k:'learn',l:'Learning something',h:'Books for learning something',t:b=>['science','history','true story','nature'].some(a=>b.ap.includes(a))||has(b,'g','True stories')||has(b,'g','History')||has(b,'pg','Nonfiction')},
+ {k:'chap',l:'First chapter book',h:'First chapter books',t:b=>lvl(b)===3||has(b,'o','First book to read alone')},
+ {k:'film',l:'Before the film',h:'Books to read before the film',t:b=>has(b,'o','Before the film')||!!b.film}
+];
+const MODES=[
+ {k:'aloud',l:'Aloud together',t:b=>b.ap.includes('read-aloud')},
+ {k:'own',l:'On their own',t:b=>(lvl(b)||0)>=2}
+ /* Audiobook is left out: the data has no audio field */
+];
+let COUNT={};
+function counts(){[...INTERESTS,...OCCS,...MODES].forEach(x=>COUNT[x.k]=D.books.filter(x.t).length)}
+const okI=x=>COUNT[x.k]>=4,okO=x=>COUNT[x.k]>=3;
+const ageName=r=>r?r.replace('-',' to '):'';
+const dedupe=a=>[...new Set(a)];
+function criteria(){const c=[];sel.forEach(t=>c.push({id:'t:'+t,l:t,t:b=>b.ap.includes(t)}));
+ ints.forEach(k=>{const x=INTERESTS.find(i=>i.k===k);if(x)c.push({id:'i:'+k,l:x.l.toLowerCase(),t:x.t})});
+ if(occ){const x=OCCS.find(o=>o.k===occ);if(x)c.push({id:'o:'+occ,l:x.l.toLowerCase(),t:x.t})}
+ if(mode){const x=MODES.find(o=>o.k===mode);if(x)c.push({id:'m:'+mode,l:x.l.toLowerCase(),t:x.t})}
+ /* tags the recent favourites share, or all of them if there is only one */
+ if(favs.length){const n={};favs.forEach(f=>f.ap.forEach(a=>n[a]=(n[a]||0)+1));const need=favs.length>1?2:1;Object.keys(n).filter(a=>n[a]>=need&&!sel.has(a)).forEach(t=>c.push({id:'t:'+t,l:t,t:b=>b.ap.includes(t)}))}
+ return c}
+function rank(r){
+ const crit=criteria();const exclude=new Set([cur,...favs].filter(Boolean));let pool=D.books.filter(b=>!exclude.has(b)&&fits(b,r));
+ const anchors=[cur,...favs].filter(Boolean);
+ const pair=anchors.flatMap(a=>D.pairs.filter(p=>p.x.toLowerCase()===lc(a)).map(p=>p.y.toLowerCase()));
+ if(!crit.length&&!anchors.length){const mid=r?(r.split('-').map(Number).reduce((a,b)=>a+b)/2):null;
+  return pool.map(b=>{const m=b.age?(b.age[0]+b.age[1])/2:null;const d=(mid!==null&&m!==null)?Math.abs(m-mid):(mid!==null?6:0);return{b,sh:[],s:(inside(b,r)?4:0)+(has(b,'lib','fav')?3:0)+(has(b,'lib','reread')?2:0)+(b.aw?1:0)-d*.5}}).filter(x=>!x.b.film).sort((x,y)=>(!!y.b.age-!!x.b.age)||y.s-x.s||x.b.t.localeCompare(y.b.t)).slice(0,8)}
+ const ref=cur||favs[0]||null;
+ let sc=pool.map(b=>{const sh=crit.filter(c=>c.t(b)).map(c=>c.l);const ag=(ref&&ref.age&&b.age)?((b.age[0]<=ref.age[1]+1&&b.age[1]>=ref.age[0]-1)?3:-4):0;
+  return{b,sh,s:sh.length*3+ag+(pair.includes(lc(b))?100:0)+(has(b,'lib','fav')?1:0)+(cur&&b.a===cur.a?1:0)}}).filter(x=>x.s>0).sort((x,y)=>(y.s>=100)-(x.s>=100)||(!!y.b.age-!!x.b.age)||y.sh.length-x.sh.length||(inside(y.b,r)-inside(x.b,r))||y.s-x.s);
+ return spread(sc,crit).slice(0,8)}
+/* within each match-count tier, take turns between the chosen criteria so a thin one (science) is not crowded out by a big one (funny) */
+function spread(list,crit){const out=[],seen=new Set();let i=0;
  while(i<list.length){let j=i;const top=list[i].s>=100,n=list[i].sh.length;while(j<list.length&&(list[j].s>=100)===top&&list[j].sh.length===n)j++;
   const tier=list.slice(i,j);i=j;
-  if(top||n===0||sel.size<2){out.push(...tier);continue}
-  const qs=[...sel].map(t=>tier.filter(x=>x.sh.includes(t)));
-  for(let r=0;out.length<list.length;r++){let any=false;qs.forEach(q=>{const x=q[r];if(x&&!seen.has(x)){seen.add(x);out.push(x);any=true}});if(!any)break}}
+  if(top||n===0||crit.length<2){out.push(...tier);continue}
+  const qs=crit.map(c=>tier.filter(x=>x.sh.includes(c.l)));
+  for(let r=0;;r++){let any=false;qs.forEach(q=>{const x=q[r];if(x&&!seen.has(x)){seen.add(x);out.push(x);any=true}});if(!any)break}}
  return out}
+/* next step up: each step is a higher reading level than everything shown above it and never a book already shown */
+function ladder(shown,r){
+ const lv=shown.map(x=>lvl(x.b)).filter(v=>v!==null);if(!lv.length)return[];
+ let prev=Math.max(...lv);const used=new Set(shown.map(x=>x.b));[cur,...favs].filter(Boolean).forEach(b=>used.add(b));
+ const refHi=r?+r.split('-')[1]:Math.min(12,Math.max(...shown.map(x=>x.b.age?x.b.age[1]:6),6));
+ const tags=new Set([...sel,...shown.flatMap(x=>x.b.ap)]);
+ const cands=D.books.filter(b=>{const l=lvl(b);if(l===null||b.film||NOLAD.has(lc(b)))return false;const a=ageOf(b);return a&&a[0]<=refHi+2});
+ const out=[];
+ for(let n=0;n<3;n++){
+  const up=cands.filter(b=>!used.has(b)&&lvl(b)>prev);if(!up.length)break;
+  const L=Math.min(...up.map(lvl));const pool=up.filter(b=>lvl(b)===L);
+  const best=pool.map(b=>({b,s:b.ap.filter(a=>tags.has(a)).length*2+(has(b,'lib','fav')?1:0)+(has(b,'lib','reread')?1:0)-Math.abs(ageOf(b)[0]-refHi)*.3})).sort((x,y)=>y.s-x.s||x.b.t.localeCompare(y.b.t))[0].b;
+  out.push(best);used.add(best);prev=L}
+ return out}
+/* read-aloud time only from a verified word count (data.words, source in data.wsrc); 120 words a minute; no count, no line */
+const lenTxt=b=>{if(b.film||!b.words)return '';const m=b.words/120;
+ if(lvl(b)>=3&&m>=60){const h=Math.round(m/60*2)/2;return 'About '+h+(h===1?' hour':' hours')+' to read aloud'}
+ const n=Math.max(1,Math.round(m));return 'About '+n+(n===1?' minute':' minutes')+' to read aloud'};
+function card({b,sh}){const p=cur&&D.pairs.find(p=>p.x.toLowerCase()===lc(cur)&&p.y.toLowerCase()===lc(b));const ser=SERIES[lc(b)];const l=lenTxt(b);
+ return `<div class="card">${cov(b)}<div><div class="t">${esc(b.t)}</div><div class="m">${esc(b.a)}${b.age?' · '+ageTxt(b):''}${b.aw?' · '+esc(b.aw):''}</div>${l?`<div class="len">${l}</div>`:''}${b.src==='popular'?'<span class="bdg p">Loved by young readers</span>':''}${has(b,'lib','fav')?'<span class="bdg f">A family favourite</span>':''}${has(b,'lib','reread')?'<span class="bdg r">We read this one over and over</span>':''}<div class="s">${esc(b.s)}</div><div class="why">${p?esc(p.why):(sh.length?'Also: '+sh.join(', '):'')}${cur&&b.a===cur.a?' · same author':''}</div>${ser?`<div class="ser"><span>Next in the series</span> ${esc(ser)}</div>`:''}${I['k:'+lc(b)]?`<a class="buy" href="https://bookshop.org/a/133102/${I['k:'+lc(b)]}" target="_blank" rel="noopener"><i class="ph-bold ph-shopping-bag"></i> Buy at Bookshop.org</a>`:''}</div></div>`}
+function heading(){const a=age?' for ages '+ageName(age):'';
+ if(cur)return 'Try these after '+cur.t;
+ if(favs.length)return 'Try these after '+favs.map(f=>f.t).join(favs.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1');
+ const o=occ&&OCCS.find(x=>x.k===occ);if(o)return o.h+a;
+ return age?'Try these for ages '+ageName(age):'What to try next'}
+function showResults(items,title){
+ const r=age||'';const sc=items||rank(r);
+ let h=`<h2 style="margin-top:22px">${esc(title||heading())}</h2>`+(sc.length?'<div class="res">'+sc.map(card).join('')+'</div>':'<p class="empty">Nothing matches yet. Try fewer choices or another age.</p>');
+ const lad=ladder(sc,r);
+ if(lad.length)h+=`<h2>Next step up</h2><div class="lad">`+lad.map((b,i)=>(i?'<i class="ph-bold ph-caret-right"></i>':'')+`<div class="st" data-lv="${lvl(b)}">${cov(b)}${LV[lvl(b)]}<small>${esc(b.t)}</small></div>`).join('')+'</div>';
+ $('#out').innerHTML=h;view('resv');window.scrollTo(0,0);window.__last={shown:sc.map(x=>x.b.t),ladder:lad.map(b=>b.t)}}
+function view(v){['home','guide','resv'].forEach(x=>$('#'+x).classList.toggle('hide',x!==v))}
 function by(t){return D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())}
-function drawPairs(){const r=$('#age').value;const ps=D.pairs.filter(p=>!r||(p.age&&fits({age:p.age},r)));
- $('#pairs').innerHTML=ps.length?ps.map(p=>`<div class="pair${cur&&cur.t.toLowerCase()===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}"><div class="pc">${cov(by(p.x))}<span class="ar" title="Try this instead">⇄</span>${cov(by(p.y))}</div><div class="pl">Loved</div><div class="px">${esc(p.x)}</div><div class="pl">Try</div><div class="py">${esc(p.y)}</div>${p.age?`<div class="pm">Ages ${p.age[0]} to ${p.age[1]}</div>`:''}<div class="pgo">See more like this →</div></div>`).join(''):'<p class="empty">No common pairs for this age yet. Search any book below.</p>'}
-function ageChips(){const v=$('#age').value;$('#ages').innerHTML=[['','Any age'],['0-2','0 to 2'],['3-5','3 to 5'],['6-8','6 to 8'],['9-12','9 to 12']].map(([k,l])=>`<span class="chip${v===k?' on':''}" data-g="${k}">${l}</span>`).join('')}
+function drawPairs(){const r=age;const ps=D.pairs.filter(p=>{if(!r)return true;const x=by(p.x),y=by(p.y);return [x,y].some(b=>b&&ageOf(b)&&fitsAge(ageOf(b),r))});
+ $('#pairsBox').classList.toggle('hide',!ps.length);
+ $('#pairs').innerHTML=ps.map(p=>`<div class="pair${cur&&lc(cur)===p.x.toLowerCase()?' on':''}" data-t="${esc(p.x)}"><div class="pc">${cov(by(p.x))}<span class="ar" title="Try this instead"><i class="ph-bold ph-arrows-left-right"></i></span>${cov(by(p.y))}</div><div class="pl">Loved</div><div class="px">${esc(p.x)}</div><div class="pl">Try</div><div class="py">${esc(p.y)}</div>${p.age?`<div class="pm">Ages ${p.age[0]} to ${p.age[1]}</div>`:''}<div class="pgo">See more like this <i class="ph-bold ph-arrow-right"></i></div></div>`).join('')}
+function ageChips(){$('#ages').innerHTML=AGES.map(([k,l])=>`<span class="chip${age===k?' on':''}" data-g="${k}">${l}</span>`).join('');$('#afterAge').classList.toggle('hide',age===null)}
 function chips(){$('#aps').innerHTML=AP.map(a=>`<span class="chip${sel.has(a)?' on':''}" data-a="${a}">${a}</span>`).join('')}
-function pick(t){cur=D.books.find(b=>b.t.toLowerCase()===t.toLowerCase())||null;if(cur){sel=new Set(cur.ap);$('#q').value=cur.t;history.replaceState(null,'','?book='+encodeURIComponent(cur.t))}chips();render()}
+function drawMoments(){$('#moments').innerHTML=OCCS.filter(o=>['school','pet','move','sib','bed','car','film'].includes(o.k)&&okO(o)).map(o=>`<span class="chip" data-m="${o.k}">${o.l}</span>`).join('');$('#momH').classList.toggle('hide',!$('#moments').innerHTML)}
+function pick(t){cur=D.books.find(b=>lc(b)===t.toLowerCase())||null;if(cur){sel=new Set(cur.ap);$('#q').value=cur.t;history.replaceState(null,'','?book='+encodeURIComponent(cur.t))}if(age===null){age='';ageChips();drawPairs()}chips()}
+/* guided questions */
+function buildSteps(){steps=[];
+ const I2=INTERESTS.filter(okI),O2=OCCS.filter(o=>['bed','car','laugh','feel','learn','chap'].includes(o.k)&&okO(o)),M2=MODES.filter(okO);
+ if(I2.length)steps.push({q:'What are they into right now?',kind:'int',items:I2});
+ if(O2.length)steps.push({q:"What's it for?",kind:'occ',items:O2});
+ if(M2.length)steps.push({q:'How will you read it?',kind:'mode',items:M2});
+ steps.push({q:'Recent favourites',kind:'fav'})}
+function drawGuide(){const s=steps[gstep];$('#gq').textContent=s.q;
+ $('#startChip').innerHTML=cur?`<div class="start">${cur.c?`<img src="${cur.c}" alt="">`:''}Starting from ${esc(cur.t)}</div>`:'';
+ let h='';
+ if(s.kind==='fav'){h=`<div class="row"><input id="fq" list="titles" placeholder="Type a book they loved lately" autocomplete="off" aria-label="A recent favourite"></div><div class="favs">${favs.map((f,i)=>`<span class="chip on" data-rm="${i}">${esc(f.t)} <i class="ph-bold ph-x"></i></span>`).join('')}</div>`}
+ else h=s.items.map(x=>{const on=s.kind==='int'?ints.has(x.k):s.kind==='occ'?occ===x.k:mode===x.k;return `<span class="chip${on?' on':''}" data-gk="${x.k}">${x.l}</span>`}).join('');
+ $('#gbody').innerHTML=h;$('#gnext').classList.toggle('hide',gstep>=steps.length-1)}
+function startGuide(){buildSteps();gstep=0;drawGuide();view('guide');window.scrollTo(0,0)}
+function resetAll(){sel=new Set();cur=null;occ=null;mode=null;ints=new Set();favs=[];$('#q').value='';history.replaceState(null,'',location.pathname);chips();drawPairs();view('home')}
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('/isbn.json').then(r=>r.json())]).then(([d,i])=>{D=d;I=i;
   $('#titles').innerHTML=D.books.map(b=>`<option value="${esc(b.t)}">`).join('');
-  D.pairs.forEach(p=>{const x=by(p.x),y=by(p.y);p.age=(x&&x.age)||(y&&y.age)||null;if(x&&!x.age&&p.age)x.age=p.age});drawPairs();ageChips();
-  chips();const u=new URLSearchParams(location.search).get('book');if(u)pick(u);
+  D.pairs.forEach(p=>{const x=by(p.x),y=by(p.y);p.age=(x&&x.age)||(y&&y.age)||null;if(x&&!x.age&&p.age)x.age=p.age});counts();drawMoments();ageChips();drawPairs();
+  chips();const u=new URLSearchParams(location.search).get('book');if(u){pick(u);if(cur)showResults()}
+  window.__ready=true;
 });
 $('#q').addEventListener('change',e=>pick(e.target.value));
-$('#ages').addEventListener('click',e=>{const g=e.target.dataset.g;if(g===undefined)return;$('#age').value=g;ageChips();drawPairs();render()});
-$('#aps').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;sel.has(a)?sel.delete(a):sel.add(a);chips();render()});
-$('#pairs').addEventListener('click',e=>{const p=e.target.closest('.pair');if(p){pick(p.dataset.t);drawPairs();$('#out').scrollIntoView({behavior:'smooth'})}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){pick(e.target.value);showResults()}});
+$('#ages').addEventListener('click',e=>{const g=e.target.dataset.g;if(g===undefined)return;age=g;ageChips();drawPairs()});
+$('#aps').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;sel.has(a)?sel.delete(a):sel.add(a);chips()});
+$('#pairs').addEventListener('click',e=>{const p=e.target.closest('.pair');if(p){pick(p.dataset.t);showResults()}});
+$('#moments').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;cur=null;sel=new Set();$('#q').value='';occ=m;showResults()});
+$('#surprise').addEventListener('click',()=>{const r=age||'';const pool=D.books.filter(b=>!b.film&&b.c&&b!==(window.__sp||null)&&(!r||(b.age&&fitsAge(b.age,r))));if(!pool.length)return;const b=pool[Math.floor(Math.random()*pool.length)];window.__sp=b;showResults([{b,sh:[]}],'Try this one')});
+$('#show').addEventListener('click',()=>{const v=$('#q').value.trim();if(v&&(!cur||lc(cur)!==v.toLowerCase()))pick(v);showResults()});
+$('#help').addEventListener('click',()=>{const v=$('#q').value.trim();if(v&&(!cur||lc(cur)!==v.toLowerCase()))pick(v);startGuide()});
+$('#gshow').addEventListener('click',()=>showResults());
+$('#gnext').addEventListener('click',()=>{if(gstep<steps.length-1){gstep++;drawGuide();window.scrollTo(0,0)}});
+$('#gbody').addEventListener('click',e=>{const k=e.target.closest('[data-gk]'),rm=e.target.closest('[data-rm]');const s=steps[gstep];
+ if(k){const v=k.dataset.gk;if(s.kind==='int')ints.has(v)?ints.delete(v):ints.add(v);else if(s.kind==='occ')occ=occ===v?null:v;else mode=mode===v?null:v;drawGuide()}
+ if(rm){favs.splice(+rm.dataset.rm,1);drawGuide()}});
+$('#gbody').addEventListener('change',e=>{if(e.target.id==='fq'){const b=by(e.target.value);if(b&&!favs.includes(b)&&favs.length<3){favs.push(b);drawGuide();const f=$('#fq');f&&f.focus()}else e.target.value=''}});
+$('#again').addEventListener('click',()=>{resetAll();window.scrollTo(0,0)});
+$('#print').addEventListener('click',()=>{document.body.classList.add('pp');window.print()});
+window.addEventListener('afterprint',()=>document.body.classList.remove('pp'));
+$('#ppg').innerHTML=Array.from({length:20},(_,i)=>`<div class="bx"><i class="ph-duotone ph-stamp"></i><span>${i+1}</span></div>`).join('');
 </script></body></html>

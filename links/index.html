@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wandering Mirages</title>
+<meta name="description" content="Books, movies and everything worth talking about">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Newsreader:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f6efe5;color:#1c1917;font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.4}
+main{max-width:480px;margin:0 auto;padding:28px 16px 40px;overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #b3261e;outline-offset:2px}
+img{display:block;max-width:100%}
+header{text-align:center;margin-bottom:24px}
+.avatar{width:96px;height:96px;border-radius:50%;border:4px solid #fff;margin:0 auto 12px;object-fit:cover;background:#fff}
+h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:34px;margin:0;line-height:1.1}
+h1 em{color:#b3261e;font-style:italic}
+.tag{margin:8px 0 0;color:#57534e;font-size:15px}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b3261e;font-weight:800;margin:26px 0 10px}
+.card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;width:100%;text-align:left;border:0;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.list{display:grid;gap:10px}
+.thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:#eee}
+.card b{display:block;font-weight:800;line-height:1.25}
+.card small{display:block;color:#57534e;font-size:13px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{display:block;border:0;padding:0;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:#fff;cursor:pointer;position:relative;width:100%}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:11px;font-weight:800;line-height:1.2;text-align:left}
+.cover{width:56px;height:84px;border-radius:6px;object-fit:cover;flex:none}
+.bar{height:8px;border-radius:4px;background:#ece7e0;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9622b,#6a9a4a)}
+.teaser{display:block;background:linear-gradient(120deg,#ffe3c4,#f9c9de 55%,#cfe0fb);border-radius:18px;padding:14px}
+.teaser .row{display:flex;gap:12px;align-items:center}
+.btn{display:block;text-align:center;background:#1c1917;color:#fff;border-radius:999px;padding:13px;font-weight:800;margin-top:12px}
+.pill{display:block;width:100%;text-align:center;background:#fff;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:800;margin-top:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.badge{display:inline-block;background:#b3261e;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;margin:0 2px;vertical-align:1px}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:30px;font-size:14px;font-weight:600;color:#57534e}
+footer a{text-decoration:underline;padding:6px 0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10}
+.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 16px 24px;z-index:11;transform:translateY(100%);transition:transform .2s;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet h3{margin:0 0 12px;font-size:17px;font-weight:800;padding-right:60px}
+.sheet a.opt{display:block;background:#f6efe5;border-radius:14px;padding:12px 14px;margin-top:8px}
+.sheet a.opt b{display:block;font-weight:800}
+.sheet a.opt small{color:#57534e;font-size:13px}
+.close{position:absolute;top:12px;right:12px;border:0;background:#f6efe5;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img class="avatar" src="img/avatar.png" alt="Wandering Mirages logo" width="96" height="96">
+  <h1>Wandering <em>Mirages</em></h1>
+  <p class="tag">Books, movies and everything worth talking about</p>
+</header>
+<div id="app"></div>
+<footer id="social" aria-label="Social links"></footer>
+</main>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <button class="close" id="close" type="button">Close</button>
+  <h3 id="sheetTitle"></h3>
+  <div id="opts"></div>
+</div>
+<script>
+const $=(t,a={},h)=>{const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else e.setAttribute(k,a[k])}if(h!=null)e.textContent=h;return e};
+const ext=u=>/^https?:/.test(u)?{rel:'noopener'}:{};
+const sheet=document.getElementById('sheet'),scrim=document.getElementById('scrim');
+let opener=null;
+function openSheet(p,from){
+  opener=from;
+  document.getElementById('sheetTitle').textContent=p.title;
+  const o=document.getElementById('opts');o.replaceChildren();
+  p.links.forEach(l=>{const a=$('a',{class:'opt',href:l.url,...ext(l.url)});a.append($('b',{},l.label),$('small',{},l.to));o.append(a)});
+  sheet.classList.add('on');scrim.classList.add('on');
+  document.getElementById('close').focus();
+}
+function closeSheet(){sheet.classList.remove('on');scrim.classList.remove('on');if(opener)opener.focus()}
+scrim.onclick=closeSheet;document.getElementById('close').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function postEl(p,grid){
+  const multi=p.links.length>1;
+  let el;
+  if(multi){el=$('button',{type:'button',class:grid?'tile':'card','aria-haspopup':'dialog'});el.onclick=()=>openSheet(p,el)}
+  else el=$('a',{class:grid?'tile':'card',href:p.links[0].url,...ext(p.links[0].url)});
+  const img=$('img',{src:p.image,alt:p.alt||'',loading:'lazy'});
+  if(grid){img.removeAttribute('class');el.append(img,$('span',{},p.title))}
+  else{img.className='thumb';const d=$('div');d.append($('b',{},p.title),$('small',{},p.source||''));el.append(img,d)}
+  return el;
+}
+function sec(app,title){app.append($('h2',{},title))}
+fetch('links.json').then(r=>r.json()).then(c=>{
+  const app=document.getElementById('app');
+  const grid=c.postsView==='grid';
+  sec(app,grid?c.postsTitleGrid:c.postsTitleList);
+  const box=$('div',{class:grid?'grid':'list'});
+  c.posts.forEach(p=>box.append(postEl(p,grid)));app.append(box);
+  const r=c.reading;
+  if(r&&r.show){
+    sec(app,r.heading);
+    const a=$('a',{class:'card',href:r.url,...ext(r.url)});
+    const d=$('div',{style:'flex:1'});
+    d.append($('b',{},r.title),$('small',{},r.author));
+    const bar=$('div',{class:'bar',role:'progressbar','aria-valuenow':r.progress,'aria-valuemin':0,'aria-valuemax':100,'aria-label':'Reading progress'});
+    bar.append($('i',{style:'width:'+r.progress+'%'}));d.append(bar);
+    a.append($('img',{class:'cover',src:r.cover,alt:'Cover of '+r.title}),d);app.append(a);
+  }
+  const t=c.teaser;
+  if(t&&t.show&&(!t.until||new Date().toISOString().slice(0,10)<=t.until)){
+    sec(app,t.heading);
+    const a=$('a',{class:'teaser',href:t.url,...ext(t.url)});
+    const row=$('div',{class:'row'});const d=$('div');
+    d.append($('b',{},t.title),$('small',{style:'display:block;color:#44403c;font-size:14px'},t.line));
+    row.append($('img',{class:'thumb',src:t.image,alt:t.alt||''}),d);
+    a.append(row,$('span',{class:'btn'},t.button));app.append(a);
+  }
+  const m=c.more;
+  sec(app,m.heading);
+  const aw=$('a',{class:'card',href:m.awards.url,...ext(m.awards.url)});
+  const ad=$('div');ad.append($('b',{},m.awards.title),$('small',{},m.awards.line));aw.append(ad);app.append(aw);
+  m.buttons.forEach(b=>app.append($('a',{class:'pill',href:b.url,...ext(b.url)},b.label)));
+  const bc=m.bookClub;
+  if(bc&&bc.show){
+    const a=$('a',{class:'pill',href:bc.url,...ext(bc.url)});
+    a.append(document.createTextNode(bc.label+' '),$('span',{class:'badge'},bc.badge),document.createTextNode(' '+bc.suffix));
+    app.append(a);
+  }
+  sec(app,c.pinned.heading);
+  c.pinned.items.forEach(b=>app.append($('a',{class:'pill',href:b.url,...ext(b.url)},b.label)));
+  const f=document.getElementById('social');
+  c.social.forEach(s=>f.append($('a',{href:s.url,...ext(s.url)},s.label)));
+});
+</script>
+</body>
+</html>

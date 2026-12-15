@@ -1,0 +1,90 @@
+{
+  "postsView": "list",
+  "postsTitleList": "Latest",
+  "postsTitleGrid": "Tap the post you saw",
+  "posts": [
+    {
+      "title": "The Psychology of Money: my review",
+      "source": "Goodreads and Bookshop",
+      "image": "img/post-psychology-of-money.jpg",
+      "alt": "Book review cover for The Psychology of Money",
+      "links": [
+        { "label": "Read my full review", "to": "Goodreads", "url": "https://www.goodreads.com/review/show/3727503627" },
+        { "label": "Get the book", "to": "Bookshop", "url": "https://bookshop.org/a/133102/9780857197689" }
+      ]
+    },
+    {
+      "title": "The picture books every 80s and 90s kid remembers",
+      "source": "Wandering Mirages blog",
+      "image": "img/post-kids-8090.jpg",
+      "alt": "Covers of classic picture books from the 80s and 90s",
+      "links": [
+        { "label": "Read the post", "to": "Wandering Mirages blog", "url": "https://wanderingmirages.wordpress.com/2026/12/14/80s-90s-picture-books/" }
+      ]
+    },
+    {
+      "title": "The Children's Special Awards 2026",
+      "source": "Wandering Mirages blog",
+      "image": "img/post-kids-awards.jpg",
+      "alt": "All winners of the Children's Special Awards 2026",
+      "links": [
+        { "label": "Read the post", "to": "Wandering Mirages blog", "url": "https://wanderingmirages.wordpress.com/?p=4121" }
+      ]
+    },
+    {
+      "title": "Agneepath, the path of fire",
+      "source": "Wandering Mirages blog",
+      "image": "img/post-agneepath.jpg",
+      "alt": "Poem card for Agneepath by Harivansh Rai Bachchan with English translation",
+      "links": [
+        { "label": "Read the post", "to": "Wandering Mirages blog", "url": "https://wanderingmirages.wordpress.com/?p=638" }
+      ]
+    }
+  ],
+  "reading": {
+    "show": true,
+    "heading": "What I'm reading now",
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "cover": "img/psych-cover.jpg",
+    "progress": 40,
+    "url": "https://www.goodreads.com/user/show/1651956"
+  },
+  "teaser": {
+    "show": true,
+    "heading": "Coming soon",
+    "title": "My first picture book",
+    "line": "Get an email the day it comes out",
+    "button": "Notify me",
+    "url": "mailto:hello@wanderingmirages.com?subject=Notify%20me%20about%20the%20picture%20book",
+    "image": "img/post-kids-8090.jpg",
+    "alt": "Picture books",
+    "until": "2027-03-31"
+  },
+  "more": {
+    "heading": "The Mirage Awards",
+    "awards": { "title": "The Mirage Awards", "line": "Winners and the shortlist", "url": "https://wanderingmirages.wordpress.com/my-awards/" },
+    "buttons": [
+      { "label": "Monthly email", "url": "https://wanderingmirages.wordpress.com/#subscribe" },
+      { "label": "Ask for a review", "url": "https://wanderingmirages.wordpress.com/about/" }
+    ],
+    "bookClub": { "show": true, "label": "Read with me", "badge": "live", "suffix": "(book club)", "url": "https://www.goodreads.com/group/show/7284245-the-mirage-reading-challenge-2027" }
+  },
+  "pinned": {
+    "heading": "Pinned",
+    "items": [
+      { "label": "Read the blog", "url": "https://wanderingmirages.wordpress.com/" },
+      { "label": "Join the 2027 Reading Challenge", "url": "https://challenges.wanderingmirages.com/" },
+      { "label": "Children's books", "url": "https://wanderingmirages.wordpress.com/childrens-books/" },
+      { "label": "Find your next book", "url": "https://books.wanderingmirages.com/picker/" },
+      { "label": "My best books", "url": "https://books.wanderingmirages.com/" }
+    ]
+  },
+  "social": [
+    { "label": "Goodreads", "url": "https://www.goodreads.com/user/show/1651956" },
+    { "label": "Facebook", "url": "https://www.facebook.com/Wandering.Mirages" },
+    { "label": "Instagram", "url": "https://www.instagram.com/wanderingmirages/" },
+    { "label": "Pinterest", "url": "https://www.pinterest.com/wanderingmirages/" },
+    { "label": "Email", "url": "mailto:hello@wanderingmirages.com" }
+  ]
+}

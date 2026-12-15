@@ -12,6 +12,20 @@
   "postsTitleGrid": "Tap the post you saw",
   "posts": [
     {
+      "title": "The picture books every 80s and 90s kid remembers",
+      "source": "Wandering Mirages blog",
+      "image": "img/post-kids-8090.jpg",
+      "alt": "Covers of classic picture books from the 80s and 90s",
+      "links": [
+        {
+          "label": "Read the post",
+          "to": "Wandering Mirages blog",
+          "url": "https://wanderingmirages.wordpress.com/2026/12/14/80s-90s-picture-books/"
+        }
+      ],
+      "show": true
+    },
+    {
       "title": "The Psychology of Money: my review",
       "source": "Goodreads and Bookshop",
       "image": "img/post-psychology-of-money.jpg",
@@ -26,20 +40,6 @@
           "label": "Get the book",
           "to": "Bookshop",
           "url": "https://bookshop.org/a/133102/9780857197689"
-        }
-      ],
-      "show": true
-    },
-    {
-      "title": "The picture books every 80s and 90s kid remembers",
-      "source": "Wandering Mirages blog",
-      "image": "img/post-kids-8090.jpg",
-      "alt": "Covers of classic picture books from the 80s and 90s",
-      "links": [
-        {
-          "label": "Read the post",
-          "to": "Wandering Mirages blog",
-          "url": "https://wanderingmirages.wordpress.com/2026/12/14/80s-90s-picture-books/"
         }
       ],
       "show": true

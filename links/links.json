@@ -153,6 +153,11 @@
         "label": "My best books",
         "url": "https://books.wanderingmirages.com/",
         "show": true
+      },
+      {
+        "label": "My Linktree",
+        "url": "https://linktr.ee/RikuSayuj",
+        "show": true
       }
     ],
     "show": true

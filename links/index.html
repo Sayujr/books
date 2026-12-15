@@ -108,8 +108,9 @@ fetch('links.json').then(r=>r.json()).then(c=>{
     const a=$('a',{class:'card',href:r.url,...ext(r.url)});
     const d=$('div',{style:'flex:1'});
     d.append($('b',{},r.title),$('small',{},r.author));
+    if(typeof r.progress==='number'){
     const bar=$('div',{class:'bar',role:'progressbar','aria-valuenow':r.progress,'aria-valuemin':0,'aria-valuemax':100,'aria-label':'Reading progress'});
-    bar.append($('i',{style:'width:'+r.progress+'%'}));d.append(bar);
+    bar.append($('i',{style:'width:'+r.progress+'%'}));d.append(bar);}
     a.append($('img',{class:'cover',src:r.cover,alt:'Cover of '+r.title}),d);app.append(a);
   }
   const t=c.teaser;

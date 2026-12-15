@@ -1,4 +1,12 @@
 {
+  "sectionOrder": [
+    "posts",
+    "reading",
+    "more",
+    "pinned",
+    "teaser"
+  ],
+  "postsShow": true,
   "postsView": "list",
   "postsTitleList": "Latest",
   "postsTitleGrid": "Tap the post you saw",
@@ -19,7 +27,8 @@
           "to": "Bookshop",
           "url": "https://bookshop.org/a/133102/9780857197689"
         }
-      ]
+      ],
+      "show": true
     },
     {
       "title": "The picture books every 80s and 90s kid remembers",
@@ -32,7 +41,8 @@
           "to": "Wandering Mirages blog",
           "url": "https://wanderingmirages.wordpress.com/2026/12/14/80s-90s-picture-books/"
         }
-      ]
+      ],
+      "show": true
     },
     {
       "title": "The Children's Special Awards 2026",
@@ -45,7 +55,8 @@
           "to": "Wandering Mirages blog",
           "url": "https://wanderingmirages.wordpress.com/?p=4121"
         }
-      ]
+      ],
+      "show": true
     },
     {
       "title": "Agneepath, the path of fire",
@@ -58,7 +69,8 @@
           "to": "Wandering Mirages blog",
           "url": "https://wanderingmirages.wordpress.com/?p=638"
         }
-      ]
+      ],
+      "show": true
     }
   ],
   "reading": {
@@ -82,54 +94,68 @@
     "until": "2027-03-31"
   },
   "more": {
+    "show": true,
     "heading": "The Mirage Awards",
-    "awards": {
-      "title": "The Mirage Awards",
-      "line": "Winners and the shortlist",
-      "url": "https://wanderingmirages.wordpress.com/my-awards/"
-    },
-    "buttons": [
+    "items": [
       {
+        "type": "card",
+        "show": true,
+        "title": "The Mirage Awards",
+        "line": "Winners and the shortlist",
+        "url": "https://wanderingmirages.wordpress.com/my-awards/"
+      },
+      {
+        "type": "pill",
+        "show": true,
         "label": "Monthly email",
         "url": "https://wanderingmirages.wordpress.com/#subscribe"
       },
       {
+        "type": "pill",
+        "show": true,
         "label": "Ask for a review",
         "url": "https://wanderingmirages.wordpress.com/about/"
+      },
+      {
+        "type": "club",
+        "show": true,
+        "label": "Read with me",
+        "badge": "live",
+        "suffix": "(book club)",
+        "url": "https://www.goodreads.com/group/show/7284245-the-mirage-reading-challenge-2027"
       }
-    ],
-    "bookClub": {
-      "show": true,
-      "label": "Read with me",
-      "badge": "live",
-      "suffix": "(book club)",
-      "url": "https://www.goodreads.com/group/show/7284245-the-mirage-reading-challenge-2027"
-    }
+    ]
   },
   "pinned": {
     "heading": "Pinned",
     "items": [
       {
         "label": "Read the blog",
-        "url": "https://wanderingmirages.wordpress.com/"
+        "url": "https://wanderingmirages.wordpress.com/",
+        "show": true
       },
       {
         "label": "Join the 2027 Reading Challenge",
-        "url": "https://challenges.wanderingmirages.com/"
+        "url": "https://challenges.wanderingmirages.com/",
+        "show": true
       },
       {
         "label": "Children's books",
-        "url": "https://wanderingmirages.wordpress.com/childrens-books/"
+        "url": "https://wanderingmirages.wordpress.com/childrens-books/",
+        "show": true
       },
       {
         "label": "Find your next book",
-        "url": "https://books.wanderingmirages.com/picker/"
+        "url": "https://books.wanderingmirages.com/picker/",
+        "show": true
       },
       {
         "label": "My best books",
-        "url": "https://books.wanderingmirages.com/"
+        "url": "https://books.wanderingmirages.com/",
+        "show": true
       }
-    ]
+    ],
+    "show": true
   },
   "social": [
     {

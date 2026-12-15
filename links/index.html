@@ -96,47 +96,69 @@ function postEl(p,grid){
   return el;
 }
 function sec(app,title){app.append($('h2',{},title))}
-fetch('links.json').then(r=>r.json()).then(c=>{
-  const app=document.getElementById('app');
+const SECS={
+posts(app,c){
+  if(c.postsShow===false)return;
   const grid=c.postsView==='grid';
   sec(app,grid?c.postsTitleGrid:c.postsTitleList);
   const box=$('div',{class:grid?'grid':'list'});
-  c.posts.forEach(p=>box.append(postEl(p,grid)));app.append(box);
+  c.posts.filter(p=>p.show!==false).forEach(p=>box.append(postEl(p,grid)));app.append(box);
+},
+reading(app,c){
   const r=c.reading;
-  if(r&&r.show){
-    sec(app,r.heading);
-    const a=$('a',{class:'card',href:r.url,...ext(r.url)});
-    const d=$('div',{style:'flex:1'});
-    d.append($('b',{},r.title),$('small',{},r.author));
-    if(typeof r.progress==='number'){
+  if(!(r&&r.show))return;
+  sec(app,r.heading);
+  const a=$('a',{class:'card',href:r.url,...ext(r.url)});
+  const d=$('div',{style:'flex:1'});
+  d.append($('b',{},r.title),$('small',{},r.author));
+  if(typeof r.progress==='number'){
     const bar=$('div',{class:'bar',role:'progressbar','aria-valuenow':r.progress,'aria-valuemin':0,'aria-valuemax':100,'aria-label':'Reading progress'});
     bar.append($('i',{style:'width:'+r.progress+'%'}));d.append(bar);}
-    a.append($('img',{class:'cover',src:r.cover,alt:'Cover of '+r.title}),d);app.append(a);
-  }
+  a.append($('img',{class:'cover',src:r.cover,alt:'Cover of '+r.title}),d);app.append(a);
+},
+teaser(app,c){
   const t=c.teaser;
-  if(t&&t.show&&(!t.until||new Date().toISOString().slice(0,10)<=t.until)){
-    sec(app,t.heading);
-    const a=$('a',{class:'teaser',href:t.url,...ext(t.url)});
-    const row=$('div',{class:'row'});const d=$('div');
-    d.append($('b',{},t.title),$('small',{style:'display:block;color:#44403c;font-size:14px'},t.line));
-    row.append($('img',{class:'thumb',src:t.image,alt:t.alt||''}),d);
-    a.append(row,$('span',{class:'btn'},t.button));app.append(a);
-  }
+  if(!(t&&t.show&&(!t.until||new Date().toISOString().slice(0,10)<=t.until)))return;
+  sec(app,t.heading);
+  const a=$('a',{class:'teaser',href:t.url,...ext(t.url)});
+  const row=$('div',{class:'row'});const d=$('div');
+  d.append($('b',{},t.title),$('small',{style:'display:block;color:#44403c;font-size:14px'},t.line));
+  row.append($('img',{class:'thumb',src:t.image,alt:t.alt||''}),d);
+  a.append(row,$('span',{class:'btn'},t.button));app.append(a);
+},
+more(app,c){
   const m=c.more;
+  if(!m||m.show===false)return;
   sec(app,m.heading);
-  const aw=$('a',{class:'card',href:m.awards.url,...ext(m.awards.url)});
-  const ad=$('div');ad.append($('b',{},m.awards.title),$('small',{},m.awards.line));aw.append(ad);app.append(aw);
-  m.buttons.forEach(b=>app.append($('a',{class:'pill',href:b.url,...ext(b.url)},b.label)));
-  const bc=m.bookClub;
-  if(bc&&bc.show){
-    const a=$('a',{class:'pill',href:bc.url,...ext(bc.url)});
-    a.append(document.createTextNode(bc.label+' '),$('span',{class:'badge'},bc.badge),document.createTextNode(' '+bc.suffix));
-    app.append(a);
-  }
+  m.items.filter(x=>x.show!==false).forEach(x=>{
+    if(x.type==='card'){
+      const aw=$('a',{class:'card',href:x.url,...ext(x.url)});
+      const ad=$('div');ad.append($('b',{},x.title),$('small',{},x.line));aw.append(ad);app.append(aw);
+    }else if(x.type==='club'){
+      const a=$('a',{class:'pill',href:x.url,...ext(x.url)});
+      a.append(document.createTextNode(x.label+' '),$('span',{class:'badge'},x.badge),document.createTextNode(' '+x.suffix));
+      app.append(a);
+    }else app.append($('a',{class:'pill',href:x.url,...ext(x.url)},x.label));
+  });
+},
+pinned(app,c){
+  if(!c.pinned||c.pinned.show===false)return;
   sec(app,c.pinned.heading);
-  c.pinned.items.forEach(b=>app.append($('a',{class:'pill',href:b.url,...ext(b.url)},b.label)));
-  const f=document.getElementById('social');
+  c.pinned.items.filter(b=>b.show!==false).forEach(b=>app.append($('a',{class:'pill',href:b.url,...ext(b.url)},b.label)));
+}};
+const DEF=['posts','reading','teaser','more','pinned'];
+function render(c){
+  const app=document.getElementById('app');app.replaceChildren();
+  const order=(c.sectionOrder||DEF);
+  order.concat(DEF.filter(k=>!order.includes(k))).forEach(k=>SECS[k]&&SECS[k](app,c));
+  const f=document.getElementById('social');f.replaceChildren();
   c.social.forEach(s=>f.append($('a',{href:s.url,...ext(s.url)},s.label)));
+}
+const PREVIEW=new URLSearchParams(location.search).get('preview')==='1';
+function draft(){try{return JSON.parse(localStorage.getItem('linksDraft'))}catch(e){return null}}
+fetch('links.json').then(r=>r.json()).then(c=>{
+  render(PREVIEW&&draft()||c);
+  if(PREVIEW)addEventListener('storage',e=>{if(e.key==='linksDraft'){const d=draft();if(d)render(d)}});
 });
 </script>
 </body>

@@ -94,3 +94,11 @@ a.gl{display:block}a.gl:hover h3{text-decoration:underline}
 .acc .sp{border-top:1px solid var(--line);padding-top:4px}.acc .sp .ahn{margin-top:10px!important}
 .acc .imh{margin-top:16px;font-size:13px;padding:6px 12px}.acc>li.me .imh{background:transparent;color:var(--ink);border:1px solid var(--wine)}
 @media(max-width:760px){.rh{padding:16px 14px;gap:12px}.rb,.acc>li.open .rb{padding-left:14px;padding-right:14px}.rh .tt b{font-size:18px}}
+/* Riku strip */
+.rk{margin:2px 0 18px;max-width:100%}
+.rk-s{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--acc);color:#1F1B16;font-weight:800;font-size:13px;letter-spacing:.3px;padding:6px 12px;border-radius:3px;cursor:pointer;list-style:none;position:relative}
+.rk-s::-webkit-details-marker{display:none}.rk-s::before,.rk-s::after{content:'';position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg)}.rk-s::before{left:-5px}.rk-s::after{right:-5px}
+div.rk .rk-s{cursor:default}.rk-l{min-width:0}.rk-m{font-weight:700}.stars{color:var(--wine);letter-spacing:1px}
+.rk-c{flex:none;width:7px;height:7px;border-right:2px solid #1F1B16;border-bottom:2px solid #1F1B16;transform:rotate(45deg);margin:-3px 2px 0 4px;transition:transform .2s}.rk[open] .rk-c{transform:rotate(-135deg);margin-top:3px}
+.rk-b{margin-top:8px;border-left:3px solid var(--acc);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:6px;font-size:15px}.rk-h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--mut)}.rk-b a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hero .rk-s::before,.hero .rk-s::after{background:var(--wine)}

@@ -80,3 +80,17 @@ a.gl{display:block}a.gl:hover h3{text-decoration:underline}
 .pc2 .ph .gh{display:table;margin-top:8px}
 .tk.lock{border-left-color:var(--wine)}.tk.lock .no{color:#e9b7a6}.tk.lock p a{color:var(--acc)}
 .cover{height:auto}.gd .cta{margin:0 0 18px}
+/* Part accordion */
+.acc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.acc>li{background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:4px}
+.acc>li.ahead{border-left-color:var(--line)}.acc>li.ahead .rh{opacity:.62}.acc>li.current{border-color:var(--acc)}
+.rh{font:inherit;color:inherit;background:transparent;border:0;width:100%;text-align:left;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;cursor:pointer}
+.rh .no{font-size:26px;font-weight:800;color:var(--acc);line-height:1;flex:none}.acc>li.ahead .rh .no{color:var(--mut)}
+.rh .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.rh .tt b{font-size:20px;line-height:1.2}.rh .gh,.rh .myp{align-self:flex-start;margin-top:4px}
+.rh .myp{display:none;font-style:normal;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--wine);color:var(--ink);padding:3px 8px;border-radius:3px}.acc>li.me .rh .myp{display:inline-block}
+.chev{flex:none;width:12px;height:12px;margin-top:8px;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(45deg);transition:transform .2s}.acc>li.open .chev{transform:rotate(-135deg);margin-top:12px}
+.rb{max-height:0;overflow:hidden;visibility:hidden;padding:0 20px}.acc>li.open .rb{max-height:none;visibility:visible;padding:0 20px 18px}
+.pre{background:#241f19;border:1px dashed var(--line);border-radius:4px;padding:14px 16px;margin-bottom:14px}.pre h4{color:var(--acc)!important;margin:0 0 8px!important;font-size:13px!important;letter-spacing:1.5px;text-transform:uppercase}.pre p{color:#e4d9c3;font-size:16px;margin-bottom:10px}.pre p:last-child{margin-bottom:0}.pre b{color:var(--ink)}
+.acc .sp{border-top:1px solid var(--line);padding-top:4px}.acc .sp .ahn{margin-top:10px!important}
+.acc .imh{margin-top:16px;font-size:13px;padding:6px 12px}.acc>li.me .imh{background:transparent;color:var(--ink);border:1px solid var(--wine)}
+@media(max-width:760px){.rh{padding:16px 14px;gap:12px}.rb,.acc>li.open .rb{padding-left:14px;padding-right:14px}.rh .tt b{font-size:18px}}

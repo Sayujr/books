@@ -51,3 +51,5 @@ footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}footer .li
 .hero.small .seats{display:flex;gap:3px;max-width:100%}.hero.small .seats i{flex:1 1 0;min-width:0}
 a{overflow-wrap:anywhere}html,body{overflow-x:clip}
 @media(max-width:600px){.hero.small .wrap{grid-template-columns:84px minmax(0,1fr)}.hero.small .cover{width:84px}.hero.small .cta,.hero.small .seats,.hero.small .pt{grid-column:1/-1}}
+
+.pace{font-size:13px;margin:4px 0 6px;opacity:.9}.pace.ahead{color:#E3A72F}.pace.behind{color:#e9b7a6}.pace.on{color:#cfc6b4}.sched{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}

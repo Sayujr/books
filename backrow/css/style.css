@@ -79,3 +79,4 @@ a.gl{display:block}a.gl:hover h3{text-decoration:underline}
 @media(max-width:760px){.gd .sh{flex-direction:row;flex-wrap:wrap;align-items:center}.pc2{padding:16px}.gd h1{font-size:34px}.stg li{padding-left:16px}}
 .pc2 .ph .gh{display:table;margin-top:8px}
 .tk.lock{border-left-color:var(--wine)}.tk.lock .no{color:#e9b7a6}.tk.lock p a{color:var(--acc)}
+.cover{height:auto}.gd .cta{margin:0 0 18px}

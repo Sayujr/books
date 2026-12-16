@@ -45,3 +45,9 @@ button.f{font:inherit;font-size:14px;font-weight:700;background:transparent;curs
 footer .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}footer .links a{text-decoration:underline}
 @media(max-width:760px){nav{row-gap:8px}}
 [hidden]{display:none!important}
+
+.hero.small .wrap{grid-template-columns:120px 1fr;gap:20px;align-items:center}.hero.small .cover{width:120px;height:auto}.hero.small h1{font-size:clamp(26px,5vw,40px)}@media(max-width:600px){.hero.small .wrap{display:grid;grid-template-columns:96px 1fr;gap:16px}.hero.small .cover{width:96px}.hero.small .cta{grid-column:1/-1}}
+.hero.small .wrap>*{min-width:0}.hero .cta{display:flex;flex-wrap:wrap;gap:12px}.hero .cta .btn{white-space:normal}
+.hero.small .seats{display:flex;gap:3px;max-width:100%}.hero.small .seats i{flex:1 1 0;min-width:0}
+a{overflow-wrap:anywhere}html,body{overflow-x:clip}
+@media(max-width:600px){.hero.small .wrap{grid-template-columns:84px minmax(0,1fr)}.hero.small .cover{width:84px}.hero.small .cta,.hero.small .seats,.hero.small .pt{grid-column:1/-1}}

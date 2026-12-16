@@ -1,5 +1,5 @@
 
-:root{--bg:#1F1B16;--ink:#F4EBD8;--mut:#b9ad98;--acc:#E3A72F;--wine:#7A1F2B;--pan:#2a251e;--line:#443b2f;--f:Rockwell,'Roboto Slab','Courier New',serif}
+:root{--bg:#1F1B16;--ink:#F4EBD8;--mut:#b9ad98;--acc:#E3A72F;--wine:#7A1F2B;--pan:#2a251e;--line:#443b2f;--f:Rockwell,'Roboto Slab',Georgia,serif}
 *{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f)}a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 header{border-bottom:4px solid var(--acc);background:var(--bg)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px}

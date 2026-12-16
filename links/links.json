@@ -130,6 +130,11 @@
     "heading": "Pinned",
     "items": [
       {
+        "label": "Read with me: Back Row Readers",
+        "url": "https://books.wanderingmirages.com/backrow/",
+        "show": true
+      },
+      {
         "label": "Read the blog",
         "url": "https://wanderingmirages.wordpress.com/",
         "show": true

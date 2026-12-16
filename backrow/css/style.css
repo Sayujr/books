@@ -102,3 +102,4 @@ div.rk .rk-s{cursor:default}.rk-l{min-width:0}.rk-m{font-weight:700}.stars{color
 .rk-c{flex:none;width:7px;height:7px;border-right:2px solid #1F1B16;border-bottom:2px solid #1F1B16;transform:rotate(45deg);margin:-3px 2px 0 4px;transition:transform .2s}.rk[open] .rk-c{transform:rotate(-135deg);margin-top:3px}
 .rk-b{margin-top:8px;border-left:3px solid var(--acc);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:6px;font-size:15px}.rk-h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--mut)}.rk-b a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hero .rk-s::before,.hero .rk-s::after{background:var(--wine)}
+.rk-so{display:flex;gap:8px;margin-top:4px}.rk-b .rk-so a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--acc);text-decoration:none}.rk-b .rk-so a:hover{border-color:var(--acc)}

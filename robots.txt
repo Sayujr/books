@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://books.wanderingmirages.com/sitemap.xml
 Sitemap: https://books.wanderingmirages.com/backrow/sitemap.xml

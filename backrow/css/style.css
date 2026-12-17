@@ -103,3 +103,15 @@ div.rk .rk-s{cursor:default}.rk-l{min-width:0}.rk-m{font-weight:700}.stars{color
 .rk-b{margin-top:8px;border-left:3px solid var(--acc);padding:4px 0 4px 12px;display:flex;flex-direction:column;gap:6px;font-size:15px}.rk-h{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--mut)}.rk-b a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hero .rk-s::before,.hero .rk-s::after{background:var(--wine)}
 .rk-so{display:flex;gap:8px;margin-top:4px}.rk-b .rk-so a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--acc);text-decoration:none}.rk-b .rk-so a:hover{border-color:var(--acc)}
+/* Tester round: tap targets, focus ring, Goodreads links, join list */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+nav a{min-height:44px;display:inline-flex;align-items:center}nav a.on{border-bottom-width:3px}
+footer .links a{min-height:44px;display:inline-flex;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px}
+.gd .crumb a{min-height:44px;display:inline-flex;align-items:center}.gd .crumb{align-items:center;margin-bottom:8px}
+.gd .toc a{min-height:44px;display:inline-flex;align-items:center}.sw{min-height:44px}.rv,.acc .imh{min-height:44px}
+.rk-s{min-height:44px}.rk-b a{min-height:44px;display:flex;align-items:center}.rk-b .rk-so a{width:44px;height:44px;min-height:44px}
+.sched,.tk.lock p a{display:inline-flex;align-items:center;min-height:44px}
+.grl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}.grl a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.jat{font-weight:700;color:#f0d9b8;margin-top:6px}.join .jat{color:var(--ink)}
+.join ol{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:16px}.join li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0}.join li span{flex-basis:100%;font-size:15px;color:#f0d9b8}
+.jl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;background:var(--acc);color:#1F1B16;font-weight:800}.jl.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}

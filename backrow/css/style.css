@@ -117,3 +117,10 @@ footer .links a{min-height:44px;display:inline-flex;align-items:center}footer a{
 .jl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;background:var(--acc);color:#1F1B16;font-weight:800}.jl.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .jump{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:14px;font-weight:800;color:var(--acc);text-decoration:underline;text-underline-offset:3px}.jump::after{content:'';width:7px;height:7px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);margin:-4px 0 0 8px}
 .rnotes{display:flex;flex-direction:column;gap:10px;margin-top:14px}.rnote{background:var(--pan);border:1px solid var(--line);border-left:6px solid var(--wine);border-radius:4px;padding:12px 16px}.rnote .no{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:#e9b7a6}.rnote p{margin:4px 0 0;color:#e4d9c3}
+/* Goodreads: group button with a small thread link under it */
+.grl{flex-direction:column;align-items:flex-start;gap:2px}.grl .btn{text-decoration:none;color:#1F1B16;min-height:44px;display:inline-flex;align-items:center}.grl a.thr,.join a.thr{font-size:14px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.join li a.thr{flex-basis:100%;color:var(--ink)}
+section .grl{margin-top:20px}
+/* Phone menu: only Now reading, Read with me, Get the book */
+@media(max-width:639px){nav a.dk{display:none}nav{gap:4px 18px}}
+@media(max-width:639px){nav{flex-wrap:nowrap;gap:0 14px;font-size:14px}nav a{white-space:nowrap}nav a.jn{padding:0 12px}}

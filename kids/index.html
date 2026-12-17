@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
 <title>If they loved this, try that: a children's book picker | Wandering Mirages</title>
 <meta name="description" content="Pick a book your child loved, their age and what they liked about it, and get children's books to read next, with the reason for each match.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -31,8 +31,8 @@ select{border:1px solid #d9d4cb;border-radius:12px;padding:12px;font:inherit;bac
 .pair.on{outline:3px solid #1d1b19}.pm{font-size:11px;color:#6b665f;display:block;margin-top:2px}
 
 /* fun kids theme */
-body{background:linear-gradient(180deg,#fff6d8 0,#ffe9f1 45%,#e6f4ff 100%) fixed;font-family:Nunito,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffc04d 4px,transparent 4.5px),radial-gradient(#ff8fb0 4px,transparent 4.5px),radial-gradient(#6fbfff 4px,transparent 4.5px);background-size:90px 90px,130px 130px,160px 160px;background-position:0 0,40px 60px,90px 20px;opacity:1;z-index:-1}
+html{color-scheme:only light}
+body{background-color:#fff6d8;background-image:radial-gradient(#ffc04d 4px,transparent 4.5px),radial-gradient(#ff8fb0 4px,transparent 4.5px),radial-gradient(#6fbfff 4px,transparent 4.5px),linear-gradient(180deg,#fff6d8 0,#ffe9f1 45%,#e6f4ff 100%);background-size:90px 90px,130px 130px,160px 160px,auto;background-position:0 0,40px 60px,90px 20px,0 0;background-attachment:fixed;font-family:Nunito,sans-serif}
 .top b{font:700 24px Fredoka,sans-serif}
 h1{font:700 52px/1.05 Fredoka,sans-serif;color:#2b2160;margin:26px 0 16px}
 h2{font:700 30px Fredoka,sans-serif;color:#2b2160}
@@ -76,6 +76,7 @@ h1 i{display:inline-block;transform:rotate(12deg);color:#e2457a}
 .bdg{display:inline-block;border-radius:99px;padding:3px 11px;font:700 12px Nunito,sans-serif;margin:6px 6px 0 0}.bdg.r{background:#ffe3ec;color:#c02b5f}.bdg.f{background:#fff0c2;color:#8a5a00}.bdg.p{background:#e3f3ea;color:#1f6b45}
 .len{font:700 13px Nunito,sans-serif;color:#6a5acd;margin-top:6px}.ser{font:700 13px Nunito,sans-serif;margin-top:8px;color:#2b2160}.ser span{color:#6a5acd}
 .buy{display:inline-flex;align-items:center;gap:5px}
+.cp{display:inline-block;margin:8px 0 0 8px;font:700 12px Nunito,sans-serif;color:#2b2160;text-decoration:underline;text-underline-offset:3px}
 .lad{display:flex;gap:8px;align-items:stretch;margin-top:10px;max-width:620px}.lad .st{flex:0 1 160px;min-width:0;background:rgba(255,255,255,.7);border:2px solid #2b2160;border-radius:16px;padding:8px 4px;text-align:center;font:700 12px/1.2 Fredoka,sans-serif;box-shadow:0 3px 0 #2b2160;color:#2b2160}.lad img,.lad .cv{width:54px;height:81px;object-fit:cover;border-radius:5px;display:flex;margin:0 auto 5px;box-shadow:0 6px 10px -5px rgba(0,0,0,.5);padding:2px;font-size:9px}.lad small{display:block;font:600 11px Nunito,sans-serif;color:#6a5acd;margin-top:2px}.lad>i{align-self:center;color:#e2457a;font-size:18px;flex:none}
 .favs{margin-top:10px}.favs .chip i{margin-left:4px}
 #pp{display:none}
@@ -255,7 +256,7 @@ const lenTxt=b=>{if(b.film||!b.words)return '';const m=b.words/120;
  if(lvl(b)>=3&&m>=60){const h=Math.round(m/60*2)/2;return 'About '+h+(h===1?' hour':' hours')+' to read aloud'}
  const n=Math.max(1,Math.round(m));return 'About '+n+(n===1?' minute':' minutes')+' to read aloud'};
 function card({b,sh}){const p=cur&&D.pairs.find(p=>p.x.toLowerCase()===lc(cur)&&p.y.toLowerCase()===lc(b));const ser=SERIES[lc(b)];const l=lenTxt(b);
- return `<div class="card">${cov(b)}<div><div class="t">${esc(b.t)}</div><div class="m">${esc(b.a)}${b.age?' · '+ageTxt(b):''}${b.aw?' · '+esc(b.aw):''}</div>${l?`<div class="len">${l}</div>`:''}${b.src==='popular'?'<span class="bdg p">Loved by young readers</span>':''}${has(b,'lib','fav')?'<span class="bdg f">A family favourite</span>':''}${has(b,'lib','reread')?'<span class="bdg r">We read this one over and over</span>':''}<div class="s">${esc(b.s)}</div><div class="why">${p?esc(p.why):(sh.length?'Also: '+sh.join(', '):'')}${cur&&b.a===cur.a?' · same author':''}</div>${ser?`<div class="ser"><span>Next in the series</span> ${esc(ser)}</div>`:''}${I['k:'+lc(b)]?`<a class="buy" href="https://bookshop.org/a/133102/${I['k:'+lc(b)]}" target="_blank" rel="noopener"><i class="ph-bold ph-shopping-bag"></i> Buy at Bookshop.org</a>`:''}</div></div>`}
+ return `<div class="card">${cov(b)}<div><div class="t">${esc(b.t)}</div><div class="m">${esc(b.a)}${b.age?' · '+ageTxt(b):''}${b.aw?' · '+esc(b.aw):''}</div>${l?`<div class="len">${l}</div>`:''}${b.src==='popular'?'<span class="bdg p">Loved by young readers</span>':''}${has(b,'lib','fav')?'<span class="bdg f">A family favourite</span>':''}${has(b,'lib','reread')?'<span class="bdg r">We read this one over and over</span>':''}<div class="s">${esc(b.s)}</div><div class="why">${p?esc(p.why):(sh.length?'Also: '+sh.join(', '):'')}${cur&&b.a===cur.a?' · same author':''}</div>${ser?`<div class="ser"><span>Next in the series</span> ${esc(ser)}</div>`:''}${I['k:'+lc(b)]?`<a class="buy" href="https://bookshop.org/a/133102/${I['k:'+lc(b)]}" target="_blank" rel="noopener"><i class="ph-bold ph-shopping-bag"></i> Buy at Bookshop.org</a> <a class="cp" href="/buy/?book=${I['k:'+lc(b)]}" target="_blank" rel="noopener">Check cheaper prices</a>`:''}</div></div>`}
 function heading(){const a=age?' for ages '+ageName(age):'';
  if(cur)return 'Try these after '+cur.t;
  if(favs.length)return 'Try these after '+favs.map(f=>f.t).join(favs.length>2?', ':' and ').replace(/, ([^,]*)$/,' and $1');

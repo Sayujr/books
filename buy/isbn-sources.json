@@ -1,0 +1,914 @@
+{
+ "Goodnight Moon": {
+  "isbn": "9780060094270",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Brown Bear, Brown Bear, What Do You See?": {
+  "isbn": "9780003707571",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Moo, Baa, La La La!": {
+  "isbn": "9780416454901",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Dear Santa": {
+  "isbn": "9780230739413",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Very Hungry Caterpillar": {
+  "isbn": "9780007161515",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Guess How Much I Love You": {
+  "isbn": "9780545231732",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Dear Zoo": {
+  "isbn": "9780027164404",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Llama Llama Red Pajama": {
+  "isbn": "9780142423424",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Gruffalo": {
+  "isbn": "9780142403877",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Lion & the Mouse": {
+  "isbn": "9780316013567",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Today I Will Fly!": {
+  "isbn": "9781406314670",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Frog and Toad Are Friends": {
+  "isbn": "9780007464388",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Nate the Great": {
+  "isbn": "9780307256171",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Rosa": {
+  "isbn": "9780312376024",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Boxcar Children": {
+  "isbn": "9780307258977",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Where the Sidewalk Ends": {
+  "isbn": "9780060256388",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Lion, the Witch and the Wardrobe": {
+  "isbn": "9780001016125",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Wild Robot": {
+  "isbn": "9780316316668",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Brown Girl Dreaming": {
+  "isbn": "9780147515827",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Hunger Games": {
+  "isbn": "9780439023481",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "A Good Girl's Guide to Murder": {
+  "isbn": "9780008621704",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Diary of a Young Girl": {
+  "isbn": "9780141007212",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Hate U Give": {
+  "isbn": "9780062498533",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Henry's Freedom Box": {
+  "isbn": "9780439777339",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Number the Stars": {
+  "isbn": "9780001841611",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Marie Curie (Little People, Big Dreams)": {
+  "isbn": "9781847809629",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hidden Figures: Young Readers' Edition": {
+  "isbn": "9780008201289",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "I Am Malala: Young Readers Edition": {
+  "isbn": "9781478902331",
+  "source": "Open Library search, work /works/OL24235073W; ISBN has an Open Library cover"
+ },
+ "A.P.J. Abdul Kalam in 100 Anecdotes": {
+  "isbn": "9780143455875",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Animal Tales from India": {
+  "isbn": "9781839944628",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Magic Drum and Other Favourite Stories": {
+  "isbn": "9780143330066",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Panchatantra (Puffin Classics)": {
+  "isbn": "9781980937777",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Three Little Pigs": {
+  "isbn": "9780317645798",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Anansi the Spider": {
+  "isbn": "9780030802348",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Grimm Tales: For Young and Old": {
+  "isbn": "9780141442228",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Giraffes Can't Dance": {
+  "isbn": "9780439287197",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Dot": {
+  "isbn": "9780545303033",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Wonder": {
+  "isbn": "9780141378244",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Out of My Mind": {
+  "isbn": "9780606256728",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Pat the Bunny": {
+  "isbn": "9780307120007",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Barnyard Dance!": {
+  "isbn": "9780761142942",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Peek-a-Who?": {
+  "isbn": "9780811826020",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Global Babies": {
+  "isbn": "9781623542986",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Tap the Magic Tree": {
+  "isbn": "9780062274458",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Where Is Baby's Belly Button?": {
+  "isbn": "9781416987338",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Little Blue Truck": {
+  "isbn": "9780152056612",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Besos for Baby": {
+  "isbn": "9780316230377",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Peekaboo Morning": {
+  "isbn": "9780399236020",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Black & White": {
+  "isbn": "9780688119188",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Yummy Yucky": {
+  "isbn": "9780744593389",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Snowy Day": {
+  "isbn": "9780140500189",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Corduroy": {
+  "isbn": "9780140501735",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Owl Babies": {
+  "isbn": "9780590582841",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "We're Going on a Bear Hunt": {
+  "isbn": "9780439316941",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Mr. Gumpy's Outing": {
+  "isbn": "9780030866128",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Elmer": {
+  "isbn": "9780099697206",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Rosie's Walk": {
+  "isbn": "9780020437505",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Blueberries for Sal": {
+  "isbn": "9780140501698",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Handa's Surprise": {
+  "isbn": "9780431022628",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hug": {
+  "isbn": "9780744582734",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Press Here": {
+  "isbn": "9780811879545",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Bear Snores On": {
+  "isbn": "9780439460989",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Last Stop on Market Street": {
+  "isbn": "9780141374185",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Knuffle Bunny": {
+  "isbn": "9780439801980",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Julián Is a Mermaid": {
+  "isbn": "9780763690458",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Madeline": {
+  "isbn": "9780140502077",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Make Way for Ducklings": {
+  "isbn": "9780140501711",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Swimmy": {
+  "isbn": "9780153159985",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Story of Ferdinand": {
+  "isbn": "9780140303285",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Sam and Dave Dig a Hole": {
+  "isbn": "9787533281786",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hello Lighthouse": {
+  "isbn": "9780316362382",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Wolf in the Snow": {
+  "isbn": "9781250076366",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Strega Nona": {
+  "isbn": "9780138515928",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Sulwe": {
+  "isbn": "9780241394328",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Stuart Little": {
+  "isbn": "9780001958265",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Mercy Watson to the Rescue": {
+  "isbn": "9780545991162",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Ivy + Bean": {
+  "isbn": "9780545002066",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Fantastic Mr Fox": {
+  "isbn": "9780001006904",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Dory Fantasmagory": {
+  "isbn": "9780147510679",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Mouse and the Motorcycle": {
+  "isbn": "9780060000561",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Mr. Popper's Penguins": {
+  "isbn": "9780006711216",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Magic Tree House: Dinosaurs Before Dark": {
+  "isbn": "9780307284174",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Clementine": {
+  "isbn": "9780340956960",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Ramona the Pest": {
+  "isbn": "9780061685644",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Because of Winn-Dixie": {
+  "isbn": "9780329248390",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Sideways Stories from Wayside School": {
+  "isbn": "9780062383181",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Flora & Ulysses": {
+  "isbn": "9780449015131",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Anna Hibiscus": {
+  "isbn": "9781406306552",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Stella Díaz Has Something to Say": {
+  "isbn": "9781250294104",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Year of Billy Miller": {
+  "isbn": "9780062268129",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Comet in Moominland": {
+  "isbn": "9781484406618",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Princess in Black": {
+  "isbn": "9780545812450",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Holes": {
+  "isbn": "9780007114511",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Esperanza Rising": {
+  "isbn": "9780030663512",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Inside Out and Back Again": {
+  "isbn": "9780606271264",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "When You Reach Me": {
+  "isbn": "9780375850868",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Westing Game": {
+  "isbn": "9780140349917",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Front Desk": {
+  "isbn": "9781338157796",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Merci Suárez Changes Gears": {
+  "isbn": "9780763690496",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Phantom Tollbooth": {
+  "isbn": "9780001846531",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Napping House": {
+  "isbn": "9780152010621",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Time for Bed": {
+  "isbn": "9780152010140",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Good Night, Gorilla": {
+  "isbn": "9780399224454",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Going to Bed Book": {
+  "isbn": "9780416455205",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Owl Moon": {
+  "isbn": "9780399214578",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Kitten's First Full Moon": {
+  "isbn": "9780060588281",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Bedtime for Frances": {
+  "isbn": "9780060223502",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Tell Me Something Happy Before I Go to Sleep": {
+  "isbn": "9780152017958",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Ten Minutes till Bedtime": {
+  "isbn": "9780670888146",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Sleep Like a Tiger": {
+  "isbn": "9780547641027",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hush! A Thai Lullaby": {
+  "isbn": "9780531071663",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "On the Night You Were Born": {
+  "isbn": "9780312601553",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Day the Crayons Quit": {
+  "isbn": "9780007513758",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "I Want My Hat Back": {
+  "isbn": "9780545571524",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Click, Clack, Moo: Cows That Type": {
+  "isbn": "9780439021562",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Stinky Cheese Man and Other Fairly Stupid Tales": {
+  "isbn": "9780140548969",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Interrupting Chicken": {
+  "isbn": "9780021232208",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Dragons Love Tacos": {
+  "isbn": "9780147515599",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Bark, George": {
+  "isbn": "9780062051851",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Book with No Pictures": {
+  "isbn": "9780141361796",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Tacky the Penguin": {
+  "isbn": "9780333583340",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Smile": {
+  "isbn": "9780545132053",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "New Kid": {
+  "isbn": "9780062691194",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hilda and the Troll": {
+  "isbn": "9781909263147",
+  "source": "Open Library, Hilda and the Troll (Nobrow), cover checked"
+ },
+ "El Deafo": {
+  "isbn": "9781419710209",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Nimona": {
+  "isbn": "9780062278227",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Real Friends": {
+  "isbn": "9780606399548",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Zita the Spacegirl": {
+  "isbn": "9781596434462",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Stargazing": {
+  "isbn": "9781250183873",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Bone: Out from Boneville": {
+  "isbn": "9780439706377",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Roller Girl": {
+  "isbn": "9780141378992",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Cardboard Kingdom": {
+  "isbn": "9781338540536",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Giant Squid": {
+  "isbn": "9781596435995",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Boy Who Harnessed the Wind (picture book edition)": {
+  "isbn": "9780007307401",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Older Than the Stars": {
+  "isbn": "9781570917875",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Boy Who Loved Math: The Improbable Life of Paul Erdős": {
+  "isbn": "9780545703055",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Counting on Katherine": {
+  "isbn": "9781250137524",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Parrots over Puerto Rico": {
+  "isbn": "9781620140048",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hidden Figures Young Readers' Edition": {
+  "isbn": "9781441743541",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Wangari's Trees of Peace": {
+  "isbn": "9780152065454",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Me...Jane": {
+  "isbn": "9780316045469",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Girl Who Drew Butterflies": {
+  "isbn": "9780358667933",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "How to Be an Elephant": {
+  "isbn": "9781626721784",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Muddy: The Story of Blues Legend Muddy Waters": {
+  "isbn": "9781481443494",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Gajapati Kulapati": {
+  "isbn": "9789350467671",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Tiger on a Tree": {
+  "isbn": "9780374375553",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Why-Why Girl": {
+  "isbn": "9788181460189",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Moin and the Monster": {
+  "isbn": "9780143335153",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Bookasura": {
+  "isbn": "9789351037064",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Rabbit Listened": {
+  "isbn": "9780525554820",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Color Monster": {
+  "isbn": "9780316574525",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Ruby Finds a Worry": {
+  "isbn": "9781338638288",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Invisible String": {
+  "isbn": "9780316486231",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "When Sadness Is at Your Door": {
+  "isbn": "9780525707189",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Wemberly Worried": {
+  "isbn": "9780061857768",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Grumpy Monkey": {
+  "isbn": "9780553537864",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Bad Seed": {
+  "isbn": "9780062954558",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Lilly's Purple Plastic Purse": {
+  "isbn": "9780061712791",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Heart and the Bottle": {
+  "isbn": "9780007182305",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Today I Feel Silly": {
+  "isbn": "9780002255288",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Alexander and the Terrible, Horrible, No Good, Very Bad Day": {
+  "isbn": "9780207153174",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Nevermoor: The Trials of Morrigan Crow": {
+  "isbn": "9780316439954",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Aru Shah and the End of Time": {
+  "isbn": "9780525587521",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Dog Man": {
+  "isbn": "9780545581608",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Bad Guys": {
+  "isbn": "9780545912402",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Pete the Cat: I Love My White Shoes": {
+  "isbn": "9780007553631",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Chicka Chicka Boom Boom": {
+  "isbn": "9780590259521",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Betsy-Tacy": {
+  "isbn": "9780060244156",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Among the Hidden": {
+  "isbn": "9780099402930",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Dragon Rider": {
+  "isbn": "9781338215557",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Goosebumps: Welcome to Dead House": {
+  "isbn": "9780439568289",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Hobbit": {
+  "isbn": "9780001046764",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Girl Who Drank the Moon": {
+  "isbn": "9780761196334",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Little Women": {
+  "isbn": "9780001660045",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Penderwicks": {
+  "isbn": "9780307284518",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Alice's Adventures in Wonderland": {
+  "isbn": "9780001004733",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The New Kid on the Block": {
+  "isbn": "9780061359439",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Junie B. Jones and the Stupid Smelly Bus": {
+  "isbn": "9780307754844",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Lola Levine Is Not Mean!": {
+  "isbn": "9780316258333",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Hatchet": {
+  "isbn": "9780025274037",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "My Side of the Mountain": {
+  "isbn": "9780099213314",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Iron Man": {
+  "isbn": "9780571141494",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Petunia": {
+  "isbn": "9780370006956",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Lorax": {
+  "isbn": "9780001954588",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "The Great Kapok Tree": {
+  "isbn": "9780152005207",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Amelia Bedelia": {
+  "isbn": "9780060201869",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Parts": {
+  "isbn": "9780140565331",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Mrs. Frisby and the Rats of NIMH": {
+  "isbn": "9780078260209",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Children of Blood and Bone": {
+  "isbn": "9781250170972",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Little House on the Prairie (series, season 2)": {
+  "isbn": "9780008505301",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Forever... (series, season 2)": {
+  "isbn": "9780027110302",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Geek Girl (series, season 2)": {
+  "isbn": "9780007489442",
+  "source": "books-site/isbn.json (existing site ISBN list)"
+ },
+ "Peter's Chair": {
+  "isbn": "9780060231118",
+  "source": "Open Library search, work /works/OL831062W; ISBN has an Open Library cover"
+ },
+ "Julius, the Baby of the World": {
+  "isbn": "9780688143886",
+  "source": "Open Library search, work /works/OL469279W; ISBN has an Open Library cover"
+ },
+ "A Baby Sister for Frances": {
+  "isbn": "9780060223359",
+  "source": "Open Library search, work /works/OL74291W; ISBN has an Open Library cover"
+ },
+ "The New Baby": {
+  "isbn": "9780307119421",
+  "source": "Open Library search, work /works/OL79021W; ISBN has an Open Library cover"
+ },
+ "The Berenstain Bears' Moving Day": {
+  "isbn": "9780679854302",
+  "source": "Open Library search, work /works/OL72966W; ISBN has an Open Library cover"
+ },
+ "Alexander, Who's Not (Do You Hear Me? I Mean It!) Going to Move": {
+  "isbn": "9781484436882",
+  "source": "Open Library search, work /works/OL28832405W (only English ISBN listed)"
+ },
+ "Other Words for Home": {
+  "isbn": "9780062747808",
+  "source": "Open Library search, work /works/OL19912651W; ISBN has an Open Library cover"
+ },
+ "The Tenth Good Thing About Barney": {
+  "isbn": "9780689206887",
+  "source": "Open Library search, work /works/OL1932033W; ISBN has an Open Library cover"
+ },
+ "I'll Always Love You": {
+  "isbn": "9780590427449",
+  "source": "Open Library search, work /works/OL454175W; ISBN has an Open Library cover"
+ },
+ "Dog Heaven": {
+  "isbn": "9780590417013",
+  "source": "Open Library search, work /works/OL15072712W; ISBN has an Open Library cover"
+ },
+ "Lunch Lady and the Cyborg Substitute": {
+  "isbn": "9780375946837",
+  "source": "Open Library search, work /works/OL5716277W; ISBN has an Open Library cover"
+ },
+ "Hilo: The Boy Who Crashed to Earth": {
+  "isbn": "9780141376929",
+  "source": "Open Library search, work /works/OL19671690W; ISBN has an Open Library cover"
+ },
+ "Brothers at Bat": {
+  "isbn": "9780547385570",
+  "source": "Open Library search, work /works/OL16568777W; ISBN has an Open Library cover"
+ },
+ "Wilma Unlimited": {
+  "isbn": "9780152020989",
+  "source": "Open Library search, work /works/OL441815W; ISBN has an Open Library cover"
+ },
+ "The Crossover": {
+  "isbn": "9780358064725",
+  "source": "Open Library search, work /works/OL17081974W; ISBN has an Open Library cover"
+ },
+ "Jabari Jumps": {
+  "isbn": "9781406374292",
+  "source": "Open Library search, work /works/OL19665373W; ISBN has an Open Library cover"
+ },
+ "All the Blues in the Sky": {
+  "isbn": "9781547605897",
+  "source": "Open Library search, work /works/OL42423703W; ISBN has an Open Library cover"
+ },
+ "The Magician's Nephew": {
+  "isbn": "9780140301922",
+  "source": "Open Library search, work /works/OL71042W; ISBN has an Open Library cover"
+ },
+ "Frozen Storybook Collection": {
+  "isbn": "9781484758731",
+  "source": "Open Library search, work /works/OL19332915W; ISBN has an Open Library cover"
+ },
+ "Goodnight, Goodnight, Construction Site": {
+  "isbn": "9780811877824",
+  "source": "Open Library search, work /works/OL16211256W; ISBN has an Open Library cover"
+ },
+ "Don't Let the Pigeon Stay Up Late!": {
+  "isbn": "9781406308129",
+  "source": "Open Library search, work /works/OL5759999W; ISBN has an Open Library cover"
+ },
+ "Hug Machine": {
+  "isbn": "9781442459359",
+  "source": "Open Library search, work /works/OL19983489W; ISBN has an Open Library cover"
+ },
+ "A Book of Sleep": {
+  "isbn": "9780375866180",
+  "source": "Open Library search, work /works/OL13655574W; ISBN has an Open Library cover"
+ },
+ "Hot Dog": {
+  "isbn": "9780593308448",
+  "source": "Open Library search, work /works/OL25453895W; ISBN has an Open Library cover"
+ },
+ "Mel Fell": {
+  "isbn": "9780062878014",
+  "source": "Open Library search, work /works/OL22004672W; ISBN has an Open Library cover"
+ },
+ "Knight Owl": {
+  "isbn": "9780316422468",
+  "source": "Open Library search, work /works/OL24748032W; ISBN has an Open Library cover"
+ },
+ "Have You Ever Seen a Flower?": {
+  "isbn": "9781452182704",
+  "source": "Open Library search, work /works/OL24606246W; ISBN has an Open Library cover"
+ },
+ "Watercress": {
+  "isbn": "9780823450541",
+  "source": "Open Library search, work /works/OL24368519W; ISBN has an Open Library cover"
+ },
+ "The Cat Man of Aleppo": {
+  "isbn": "9781984813787",
+  "source": "Open Library search, work /works/OL20756428W; ISBN has an Open Library cover"
+ },
+ "Jovita Wore Pants: The Story of a Mexican Freedom Fighter": {
+  "isbn": "9781338283419",
+  "source": "Open Library search, work /works/OL25957592W; ISBN has an Open Library cover"
+ },
+ "Up, Up, Ever Up! Junko Tabei: A Life in the Mountains": {
+  "isbn": "9780063242418",
+  "source": "Open Library search, work /works/OL37862167W; ISBN has an Open Library cover"
+ },
+ "Wonder Walkers": {
+  "isbn": "9780593109649",
+  "source": "Open Library search, work /works/OL24367207W; ISBN has an Open Library cover"
+ },
+ "Freewater": {
+  "isbn": "9780316056670",
+  "source": "Open Library search, work /works/OL25461255W; ISBN has an Open Library cover"
+ },
+ "The First State of Being": {
+  "isbn": "9780063337312",
+  "source": "Open Library search, work /works/OL37612294W; ISBN has an Open Library cover"
+ },
+ "Elf Dog and Owl Head": {
+  "isbn": "9781666634181",
+  "source": "Open Library search, work /works/OL28744222W; ISBN has an Open Library cover"
+ },
+ "Scary Stories for Young Foxes": {
+  "isbn": "9781250181428",
+  "source": "Open Library search, work /works/OL20109386W; ISBN has an Open Library cover"
+ }
+}

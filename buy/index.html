@@ -85,6 +85,8 @@ h1{font:500 34px/1.1 Newsreader,Georgia,serif;margin:22px 0 6px}
 .btn{flex:1;border-radius:99px;padding:13px;font-weight:600;border:1px solid var(--red);background:var(--card);color:var(--red)}
 .btn.p{background:var(--rb);color:#fff}
 .note{font-size:13px;color:var(--soft);margin:30px 0 40px}
+.card .eye{right:10px;top:10px}.card.fc .tt{padding-right:48px}
+.foc{margin:0 0 18px}.foc .grp{margin:0 0 8px}.foc .cards{margin-top:0}
 [hidden]{display:none!important}
 @media(min-width:700px){.row{gap:20px}.cv{width:84px}.lk.sup{width:auto}}
 </style>
@@ -94,6 +96,8 @@ h1{font:500 34px/1.1 Newsreader,Georgia,serif;margin:22px 0 6px}
 <main class="wrap">
 <h1>Where to buy these books</h1>
 <p class="lead">Buy new to support us, or find the cheapest new or used copy.</p>
+<section class="foc" id="v-focus" hidden><div class="grp">The book you were looking at</div><div class="cards" id="f-list"></div></section>
+<section class="foc" id="v-appwl" hidden><div class="grp">Your watchlist from the challenge app</div><div class="cards" id="a-list"></div><p class="lead" style="margin:10px 0 0;font-size:14px">Tap the eye on a book to keep it on this phone's watchlist.</p></section>
 <div class="seg" role="tablist" id="seg"><button role="tab" data-t="kids" aria-selected="true">Kids</button><button role="tab" data-t="grownup" aria-selected="false">Grown-up</button></div>
 
 <section id="v-kids">
@@ -269,8 +273,34 @@ function show(v){
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
 $('#wlb').onclick=()=>show($('#v-watch').hidden?'watch':'kids');
 
+/* books handed over from other pages: ?book= shows one book, ?watch= shows the reader's app watchlist. Display only; nothing is saved unless the eye is tapped. */
+const i13=x=>{x=String(x||'').replace(/[-\s]/g,'');if(/^\d{13}$/.test(x))return x;if(!/^\d{9}[\dXx]$/.test(x))return '';const b='978'+x.slice(0,9);let n=0;for(let k=0;k<12;k++)n+=+b[k]*(k%2?3:1);return b+((10-n%10)%10)};
+function ref(r){
+  r=String(r||'').trim();if(!r)return null;
+  const n=i13(r),all=D.kids.concat(D.grownup);
+  if(n){const f=all.find(b=>b.i===n);return f||{t:n,a:'',i:n,c:'https://covers.openlibrary.org/b/isbn/'+n+'-M.jpg?default=false',aw:[],g:'',n:0,_isbn:1}}
+  const p=r.split('|'),t=p[0].trim(),au=(p[1]||'').trim(),lt=t.toLowerCase();
+  const f=all.find(b=>b.t.toLowerCase()===lt&&(!au||b.a.toLowerCase()===au.toLowerCase()))||all.find(b=>b.t.toLowerCase()===lt);
+  return f||{t:t,a:au,i:'',c:'',aw:[],g:'',n:0};
+}
+function fcard(b,i,src){return '<div class="card fc"><div class="top"><img class="cv" alt="" loading="lazy" src="'+esc(b.c||'')+'" onerror="this.removeAttribute(\'src\')" style="width:64px"><div class="in"><h3 class="tt">'+esc(b.t)+'</h3><div class="au">'+esc(b.a)+'</div></div></div>'+chipsLinks(b)+eyeBtn(b,i,src)+'</div>'}
+function drawHanded(){
+  $('#f-list').innerHTML=D.focus.map((b,i)=>fcard(b,i,'focus')).join('');$('#v-focus').hidden=!D.focus.length;
+  $('#a-list').innerHTML=D.appwl.map((b,i)=>fcard(b,i,'appwl')).join('');$('#v-appwl').hidden=!D.appwl.length;
+}
+function handed(){
+  D.focus=[];D.appwl=[];
+  const bk=new URLSearchParams(location.search).get('book'),w=(location.search.match(/[?&]watch=([^&]*)/)||[])[1];
+  if(bk){const b=ref(bk);if(b)D.focus.push(b)}
+  if(w)w.split(',').forEach(x=>{let v;try{v=decodeURIComponent(x)}catch(e){v=x}const b=ref(v);if(b&&!D.appwl.some(y=>y.t===b.t&&y.a===b.a))D.appwl.push(b)});
+  drawHanded();
+  /* a book that is not in our lists: fetch its title and author from Open Library */
+  D.focus.concat(D.appwl).filter(b=>b._isbn).forEach(b=>{
+    fetch('https://openlibrary.org/api/books?bibkeys=ISBN:'+b.i+'&format=json&jscmd=data').then(r=>r.json()).then(d=>{const x=d['ISBN:'+b.i];if(!x)return;b.t=x.title||b.t;b.a=(x.authors||[]).map(y=>y.name).join(', ');drawHanded();refresh()}).catch(()=>{});
+  });
+}
 fetch('data.json').then(r=>r.json()).then(d=>{
-  D=d;kchips();krender();gchips();grender();refresh();
+  D=d;kchips();krender();gchips();grender();handed();refresh();
   const h=location.hash.slice(1);if(['grownup','watch'].includes(h))show(h);
 }).catch(()=>{$('#k-list').innerHTML='<p class="empty">The book list could not load. Please try again.</p>'});
 })();

@@ -124,3 +124,4 @@ section .grl{margin-top:20px}
 /* Phone menu: only Now reading, Read with me, Get the book */
 @media(max-width:639px){nav a.dk{display:none}nav{gap:4px 18px}}
 @media(max-width:639px){nav{flex-wrap:nowrap;gap:0 14px;font-size:14px}nav a{white-space:nowrap}nav a.jn{padding:0 12px}}
+.cp{margin:8px 0 0;font-size:14px;font-weight:700}.cp a,a.cp{color:inherit;text-decoration:underline;text-underline-offset:3px}.cta a.cp{margin:0;align-self:center}

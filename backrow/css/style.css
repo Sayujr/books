@@ -125,3 +125,4 @@ section .grl{margin-top:20px}
 @media(max-width:639px){nav a.dk{display:none}nav{gap:4px 18px}}
 @media(max-width:639px){nav{flex-wrap:nowrap;gap:0 14px;font-size:14px}nav a{white-space:nowrap}nav a.jn{padding:0 12px}}
 .cp{margin:8px 0 0;font-size:14px;font-weight:700}.cp a,a.cp{color:inherit;text-decoration:underline;text-underline-offset:3px}.cta a.cp{margin:0;align-self:center}
+.gnote{color:var(--mut);font-size:15px}.gloss dt{margin-top:12px}.gtag{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:3px}.faq .gdd{margin:4px 0 0}.faq .gdd .sp{border-top:0;padding-top:0}.faq .qs{margin:8px 0 0;padding-left:22px}.faq .qs li{margin-bottom:6px}
